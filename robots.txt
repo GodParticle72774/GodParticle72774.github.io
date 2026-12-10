@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://godparticle72774.github.io/sitemap.xml

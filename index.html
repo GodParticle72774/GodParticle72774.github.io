@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'self';">
+  <title>GodParticle 2026–2027 Compliance Validators — IRS 1099-NEC, 1099-DA &amp; Shopify Sunset</title>
+  <meta name="description" content="Free zero-egress browser validators for TY2026 IRS 1099-NEC 51-state CF/SF dead-zones, Form 1099-DA crypto lot splitting and de minimis cliffs, and Shopify March 1, 2027 ScriptTag &amp; Lemon Squeezy sunset.">
+  <link rel="canonical" href="https://godparticle72774.github.io/">
+  <meta property="og:title" content="GodParticle 2026–2027 Deterministic Compliance Validators">
+  <meta property="og:description" content="Test TY2026 1099-NEC state cliffs, Form 1099-DA crypto lot splitting, and Shopify March 2027 ScriptTag sunset 100% client-side with zero data egress.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://godparticle72774.github.io/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "GodParticle 2026-2027 Compliance Validators",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web, Windows, VS Code, GitHub Actions",
+        "url": "https://godparticle72774.github.io/",
+        "author": {"@type": "Person", "name": "M.A.B. (GodParticle)"},
+        "offers": [
+          {"@type": "Offer", "name": "TY2026 51-State 1099-NEC & 1099-K Compliance Pack", "price": "49.00", "priceCurrency": "USD", "url": "https://buy.polar.sh/polar_cl_gsz9TMlxqXOV3wIUFpUNJKu8BcwPqm9dpYkft0GjCxO"},
+          {"@type": "Offer", "name": "TY2026 IRS Form 1099-DA Crypto Lot-Splitter & IRIS Pack", "price": "59.00", "priceCurrency": "USD", "url": "https://buy.polar.sh/polar_cl_n4bVIJnOf8g3nLCsKUeEy60m3lHwzQAmL2IRG1QN5ur"},
+          {"@type": "Offer", "name": "ShopGuard VS Code Pro License", "price": "19.00", "priceCurrency": "USD", "url": "https://buy.polar.sh/polar_cl_SiC0WSswTPE6iMBmcb4iJEU5Q0h7LzfCLCPuV14vphh"}
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why do sub-$2,000 TY2026 Form 1099-NEC filings create a Combined Federal/State Filing (CF/SF) dead-zone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under OBBBA, the federal TY2026 Form 1099-NEC threshold rises to $2,000, while 8 states retain lower thresholds (DC, MS, MT, WI at $600; OK at $750; NJ at $1,000; MO at $1,200; AL at $1,500). Because no federal 1099-NEC is transmitted to IRS IRIS for sub-$2,000 payees, IRS CF/SF does not forward those records and payers must file directly with state portals."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do the TY2026 Form 1099-DA $10,000 stablecoin and $600 all-or-nothing PDAP cliffs work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under IRS Form 1099-DA instructions (Reg. 1.6045-1), optional qualifying stablecoin reporting exempts aggregate net proceeds of $10,000 or less and requires one aggregated return per token above $10,000. For PDAP sales, $600 is an all-or-nothing cliff: at $600.00 or less the customer is exempt, while at $600.01 or more 100% of that customer's PDAP sales become reportable."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What breaks on March 1, 2027 for Shopify ScriptTag and March 31, 2027 for Lemon Squeezy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Shopify removes legacy ScriptTag injection and checkout.liquid additional scripts on March 1, 2027 in favor of Web Pixels and Checkout UI Extensions. Lemon Squeezy shuts down on March 31, 2027, requiring SaaS teams to migrate checkouts, webhooks, and license validation to alternatives such as Polar.sh or Stripe."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do these interactive browser validators upload any payee, crypto, or code data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every check executes 100% client-side in your browser under a strict Content-Security-Policy (connect-src 'none'), guaranteeing zero network egress, zero tracking cookies, and zero third-party data transfer."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #131a2e;
+      --panel-2: #19223c;
+      --border: #2a375e;
+      --text: #e8eefc;
+      --muted: #9fb0d6;
+      --accent: #4f9cff;
+      --accent-2: #22d3a6;
+      --warn: #f59e0b;
+      --danger: #f87171;
+      --radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top right, #162244 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 28px;
+    }
+    .brand h1 { margin: 0; font-size: 1.75rem; letter-spacing: -0.02em; }
+    .brand p { margin: 6px 0 0; color: var(--muted); max-width: 720px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .badge {
+      display: inline-block; font-size: 0.78rem; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--accent-2);
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-block; padding: 10px 16px; border-radius: 8px; font-weight: 600;
+      font-size: 0.9rem; border: 1px solid var(--border); background: var(--panel-2);
+      color: var(--text); cursor: pointer; text-align: center;
+    }
+    .btn-primary { background: linear-gradient(135deg, #2563eb, #0ea5e9); border-color: #38bdf8; color: #fff; }
+    .btn-green { background: linear-gradient(135deg, #059669, #10b981); border-color: #34d399; color: #fff; }
+    .btn:hover { filter: brightness(1.08); text-decoration: none; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab {
+      padding: 10px 16px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--panel); color: var(--muted); font-weight: 600; cursor: pointer;
+    }
+    .tab.active { background: var(--panel-2); color: #fff; border-color: var(--accent); }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; margin-bottom: 24px;
+    }
+    .card h2 { margin-top: 0; font-size: 1.3rem; }
+    .sub { color: var(--muted); font-size: 0.93rem; margin-top: -6px; margin-bottom: 16px; }
+    textarea {
+      width: 100%; min-height: 112px; padding: 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: #0a0f1d; color: var(--text);
+      font-family: var(--mono); font-size: 0.88rem; resize: vertical;
+    }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 16px; align-items: center; }
+    .out {
+      background: #0a0f1d; border: 1px solid var(--border); border-radius: 8px;
+      padding: 14px; font-family: var(--mono); font-size: 0.85rem; overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    .pill-ok { color: var(--accent-2); font-weight: 700; }
+    .pill-warn { color: var(--warn); font-weight: 700; }
+    .pill-crit { color: var(--danger); font-weight: 700; }
+    .cta-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-top: 16px; padding: 14px 16px; border-radius: 10px;
+      background: linear-gradient(90deg, rgba(37,99,235,0.18), rgba(16,185,129,0.14));
+      border: 1px solid #33528c;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .mini { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .mini h3 { margin: 0 0 6px; font-size: 1.05rem; }
+    .mini p { margin: 0 0 10px; font-size: 0.88rem; color: var(--muted); }
+    .price { font-weight: 700; color: var(--accent-2); font-size: 0.92rem; }
+    .hidden { display: none; }
+    footer {
+      margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <h1>GodParticle 2026–2027 Compliance Validators</h1>
+        <p>Deterministic, zero-egress browser tools for TY2026 IRS 1099-NEC/K state dead-zones, Form 1099-DA crypto lot splitting, and Shopify March 1, 2027 ScriptTag &amp; Lemon Squeezy sunset.</p>
+        <div class="badges">
+          <span class="badge">Zero Egress (connect-src 'none')</span>
+          <span class="badge">Free 3-Row Browser Check</span>
+          <span class="badge">Polar.sh Instant Downloads &amp; Pro Keys</span>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a class="btn" href="https://github.com/GodParticle72774" target="_blank" rel="noopener">GitHub Profile</a>
+        <a class="btn" href="https://apify.com/godparticle" target="_blank" rel="noopener">9 Apify Actors</a>
+        <a class="btn" href="https://apps.microsoft.com/detail/9NQ0N96R7HM1" target="_blank" rel="noopener">Microsoft Store</a>
+        <a class="btn" href="/llms.txt">llms.txt</a>
+      </div>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="t1099nec" onclick="switchTab('t1099nec', this)">1. TY2026 1099-NEC / 1099-K State Cliffs</button>
+      <button class="tab" data-tab="t1099da" onclick="switchTab('t1099da', this)">2. TY2026 Form 1099-DA Crypto Lot Splitter</button>
+      <button class="tab" data-tab="tshopify" onclick="switchTab('tshopify', this)">3. Shopify Mar 2027 &amp; Lemon Squeezy Scanner</button>
+    </div>
+
+    <!-- TAB 1: 1099-NEC / 1099-K -->
+    <section id="t1099nec" class="card">
+      <h2>TY2026 Form 1099-NEC &amp; 1099-K State Dead-Zone Validator (Free 3-Row Check)</h2>
+      <p class="sub">Enter up to 3 payee rows as <code>STATE,FORM,AMOUNT</code> (e.g. <code>MO,NEC,1450</code> or <code>OK,NEC,850</code> or <code>MA,K,750</code>). Flags OBBBA $2,000 federal cliffs and all 8 sub-$2,000 CF/SF dead-zone states (DC, MS, MT, WI, OK, NJ, MO, AL).</p>
+      <textarea id="necInput">MO,NEC,1450
+OK,NEC,850
+MA,K,750</textarea>
+      <div class="controls">
+        <button class="btn btn-primary" onclick="runNec()">Validate 3 Rows Locally</button>
+        <button class="btn" onclick="loadNecSample()">Load Tri-State &amp; MT Sample</button>
+      </div>
+      <div id="necOut" class="out">Click "Validate 3 Rows Locally" to run deterministic TY2026 rules.</div>
+      <div class="cta-bar">
+        <div>
+          <strong>Need all 51 jurisdictions, IRIS/Pub 1220 direct-portal flags &amp; Python CLI + SARIF?</strong><br>
+          <span style="color:var(--muted);font-size:0.88rem;">Instant Polar.sh download ($49 one-time) or offline Windows app DockPack LocalVault.</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-green" href="https://buy.polar.sh/polar_cl_gsz9TMlxqXOV3wIUFpUNJKu8BcwPqm9dpYkft0GjCxO" target="_blank" rel="noopener">Buy Full 51-State Pack — $49</a>
+          <a class="btn" href="https://github.com/GodParticle72774/irs-1099-2026-state-thresholds" target="_blank" rel="noopener">MIT 5-State Repo</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 1099-DA -->
+    <section id="t1099da" class="card hidden">
+      <h2>TY2026 IRS Form 1099-DA 4-Bucket Lot Splitter &amp; De Minimis Checker (Free 3-Row Check)</h2>
+      <p class="sub">Enter up to 3 digital-asset dispositions as <code>ASSET_TYPE,SYMBOL,ACQ_DATE,SALE_DATE,PROCEEDS,FEES,BASIS,DTI</code> where <code>ASSET_TYPE</code> is <code>CRYPTO</code>, <code>STABLECOIN</code>, <code>PDAP</code>, or <code>NFT</code>. Enforces covered (&ge;2026-01-01) vs noncovered (&le;2025-12-31) splits, $10,000 stablecoin net cliff, and $600 all-or-nothing PDAP/NFT cliffs.</p>
+      <textarea id="daInput">CRYPTO,BTC,2025-11-10,2026-06-15,18500,50,12000,4H95J0R2X
+STABLECOIN,USDC,2026-02-01,2026-08-20,10150,200,10150,999999999
+PDAP,ETH,2026-03-01,2026-09-01,605,0,550,XJ95K1M2P</textarea>
+      <div class="controls">
+        <button class="btn btn-primary" onclick="runDa()">Run 1099-DA Rules Locally</button>
+        <button class="btn" onclick="loadDaSample()">Load Cliff Boundary Sample</button>
+      </div>
+      <div id="daOut" class="out">Click "Run 1099-DA Rules Locally" to evaluate TY2026 IRS Form 1099-DA rules.</div>
+      <div class="cta-bar">
+        <div>
+          <strong>Need full FIFO/HIFO/Specific-ID multi-lot splitting, 40 adversarial vectors, JSON Schema &amp; SARIF CI?</strong><br>
+          <span style="color:var(--muted);font-size:0.88rem;">Instant Polar.sh download ($59 one-time) — zero dependencies, Python 3.10+ stdlib.</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-green" href="https://buy.polar.sh/polar_cl_n4bVIJnOf8g3nLCsKUeEy60m3lHwzQAmL2IRG1QN5ur" target="_blank" rel="noopener">Buy Full 40-Vector Pack — $59</a>
+          <a class="btn" href="https://github.com/GodParticle72774/irs-1099-da-2026-crypto-iris-pack" target="_blank" rel="noopener">MIT 5-Vector Repo</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SHOPIFY & LEMON SQUEEZY -->
+    <section id="tshopify" class="card hidden">
+      <h2>Shopify March 1, 2027 ScriptTag &amp; Lemon Squeezy March 31, 2027 Scanner (Free 3-Snippet Check)</h2>
+      <p class="sub">Paste up to 3 lines of Liquid, HTML, JavaScript, or webhook URLs. Detects deprecated <code>ScriptTag</code> / <code>asyncLoad</code> / <code>checkout.liquid</code> patterns and Lemon Squeezy endpoints ahead of the March 2027 hard cutoffs.</p>
+      <textarea id="shopInput">&lt;script src="https://static.klaviyo.com/onsite/js/klaviyo.js"&gt;&lt;/script&gt;
+Shopify.Checkout.OrderStatus.addContentBox('thank you');
+fetch("https://api.lemonsqueezy.com/v1/licenses/validate", { method: "POST" });</textarea>
+      <div class="controls">
+        <button class="btn btn-primary" onclick="runShop()">Scan 3 Snippets Locally</button>
+        <button class="btn" onclick="loadShopSample()">Load Checkout &amp; Webhook Sample</button>
+      </div>
+      <div id="shopOut" class="out">Click "Scan 3 Snippets Locally" to detect March 2027 breaking patterns.</div>
+      <div class="cta-bar">
+        <div>
+          <strong>Scan entire repos automatically in VS Code (168+ downloads) &amp; GitHub Actions SARIF CI:</strong><br>
+          <span style="color:var(--muted);font-size:0.88rem;">Free open-source scanner up to 50 files; Polar Pro unlocks unlimited workspace &amp; CI org gates.</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-green" href="https://buy.polar.sh/polar_cl_SiC0WSswTPE6iMBmcb4iJEU5Q0h7LzfCLCPuV14vphh" target="_blank" rel="noopener">ShopGuard VS Code Pro — $19/mo</a>
+          <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_2DyySWmQvYiNVvV6o360T5vN4phk43H6Ui6wY2ZWVCa" target="_blank" rel="noopener">CI Team — $29/mo</a>
+          <a class="btn" href="https://marketplace.visualstudio.com/items?itemName=GodParticle.shopguard-vscode" target="_blank" rel="noopener">VS Code Marketplace</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FULL PORTFOLIO CATALOG -->
+    <section class="card">
+      <h2>Live Production Developer Tools, APIs, MCP Servers &amp; Apify Actors</h2>
+      <div class="grid">
+        <div class="mini">
+          <h3>DockPack LocalVault (Windows MSIX)</h3>
+          <p>Offline zero-egress desktop app for 2026 IRS 1099-NEC/K state splits &amp; Walmart SQEP/OTIF deduction scorecards. Certified on Microsoft Store.</p>
+          <div class="price">Free single-file · $79/mo Pro</div>
+          <p style="margin-top:8px;">
+            <a href="https://apps.microsoft.com/detail/9NQ0N96R7HM1" target="_blank" rel="noopener">Microsoft Store</a> ·
+            <a href="https://buy.polar.sh/polar_cl_a1jlff6ONZVin6Xe6QEdwNbVvlDva3SGYkKlK3AjXec" target="_blank" rel="noopener">Polar Pro ($79/mo)</a>
+          </p>
+        </div>
+        <div class="mini">
+          <h3>ShopGuard IDE &amp; CI/CD Suite</h3>
+          <p>38-app Shopify ScriptTag March 1, 2027 &amp; Lemon Squeezy March 31, 2027 static analyzer for VS Code, Open VSX, and GitHub Actions SARIF.</p>
+          <div class="price">MIT Free · $19–$49/mo Pro/Org</div>
+          <p style="margin-top:8px;">
+            <a href="https://open-vsx.org/extension/GodParticle/shopguard-vscode" target="_blank" rel="noopener">Open VSX</a> ·
+            <a href="https://github.com/marketplace/actions/shopguard-storefront-ci-gate" target="_blank" rel="noopener">GH Action</a> ·
+            <a href="https://buy.polar.sh/polar_cl_bvDmKzeX4StvPgnLHBBUElquVmM2W5SbQUVIQ0XWbAi" target="_blank" rel="noopener">CI Org ($49/mo)</a>
+          </p>
+        </div>
+        <div class="mini">
+          <h3>M2M x402 &amp; Official MCP Oracles</h3>
+          <p>Base Mainnet USDC HTTP 402 micropayment oracles ($0.015 NPI+OIG LEIE 84k rows, $0.020 Shopify ScriptTag) with Ed25519 receipts.</p>
+          <div class="price">$0.015–$0.020 USDC/call</div>
+          <p style="margin-top:8px;">
+            <a href="https://m2m-x402-oracles.godparticle.workers.dev/llms.txt" target="_blank" rel="noopener">Live Worker</a> ·
+            <a href="https://glama.ai/mcp/connectors/io.github.GodParticle72774/m2m-x402-oracles" target="_blank" rel="noopener">Glama MCP</a> ·
+            <a href="https://github.com/GodParticle72774/m2m-x402-oracles" target="_blank" rel="noopener">MIT Repo</a>
+          </p>
+        </div>
+        <div class="mini">
+          <h3>Apify Store (9 Zero-Proxy PPE + MCP Actors)</h3>
+          <p>GovCon SAM.gov/USAspending/Grants, SEC EDGAR Filings, NPI+OIG LEIE, OFAC SDN Sanctions, Domain SPF/DMARC, Shopify App &amp; Sunset Intel, Policy Gate, Agent Shield.</p>
+          <div class="price">$0.002–$0.005/event PPE</div>
+          <p style="margin-top:8px;">
+            <a href="https://apify.com/godparticle" target="_blank" rel="noopener">Browse All Actors on Apify</a>
+          </p>
+        </div>
+        <div class="mini">
+          <h3>RapidAPI, Zyla &amp; Postman Edge APIs</h3>
+          <p>Sub-10ms Cloudflare Worker compliance APIs for US 2026 Form 1099 thresholds and Shopify storefront sunset audits.</p>
+          <div class="price">Free tier · $19–$79/mo</div>
+          <p style="margin-top:8px;">
+            <a href="https://rapid-zyla-edge-api.godparticle.workers.dev/llms.txt" target="_blank" rel="noopener">API Spec</a> ·
+            <a href="https://www.postman.com/godparticle72774-8039174/godparticle-2026-compliance-apis/overview" target="_blank" rel="noopener">Postman Collections</a>
+          </p>
+        </div>
+        <div class="mini">
+          <h3>Policy Shield CI GitHub Action</h3>
+          <p>Deterministic pull-request gate scanning AGENTS.md, SKILL.md, mcp.json, and repo diffs for leaked secrets and prompt-injection patterns.</p>
+          <div class="price">MIT Free · Pro Team/Org</div>
+          <p style="margin-top:8px;">
+            <a href="https://github.com/marketplace/actions/policy-shield-pr-gate" target="_blank" rel="noopener">GitHub Marketplace</a> ·
+            <a href="https://github.com/GodParticle72774/policy-shield-action" target="_blank" rel="noopener">Source Repo</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Technical FAQ</h2>
+      <p><strong>Why do sub-$2,000 TY2026 Form 1099-NEC filings create a CF/SF dead-zone?</strong><br>
+      <span style="color:var(--muted);">Under OBBBA, the federal 1099-NEC threshold rises to $2,000 in TY2026, while 8 states keep lower thresholds (DC/MS/MT/WI $600, OK $750, NJ $1,000, MO $1,200, AL $1,500). Because IRS IRIS receives no federal 1099-NEC below $2,000, Combined Federal/State Filing (CF/SF) cannot forward them—requiring direct state portal exports.</span></p>
+      <p><strong>How do the TY2026 Form 1099-DA $10,000 stablecoin and $600 PDAP cliffs work?</strong><br>
+      <span style="color:var(--muted);">Under IRS Form 1099-DA instructions (Reg. 1.6045-1), optional qualifying stablecoin net proceeds &le; $10,000 are exempt (above $10,000 emit one aggregated return per token/DTI). PDAP sales use a $600 all-or-nothing cliff: &le; $600 is exempt, while $600.01+ makes 100% of that customer's PDAP sales reportable.</span></p>
+      <p><strong>Do these validators send data to any server?</strong><br>
+      <span style="color:var(--muted);">No. This page enforces <code>Content-Security-Policy: connect-src 'none'</code> so every check executes strictly in local browser memory with zero network egress.</span></p>
+    </section>
+
+    <footer>
+      <strong>Notice (IRS Circular 230 &amp; Engineering Disclaimer):</strong> These open-source validators and datasets are deterministic software engineering tools based on published 2026–2027 IRS, state, and platform documentation. They do not constitute tax, legal, or accounting advice; verify filings with a licensed CPA or counsel. Built by M.A.B. (GodParticle) · <a href="https://rapid-zyla-edge-api.godparticle.workers.dev/privacy" target="_blank" rel="noopener">Privacy</a>.
+    </footer>
+  </div>
+
+  <script>
+    function switchTab(id, btn) {
+      ['t1099nec', 't1099da', 'tshopify'].forEach(function(k) {
+        document.getElementById(k).classList.toggle('hidden', k !== id);
+      });
+      document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
+      btn.classList.add('active');
+    }
+
+    var NEC_STATES = {
+      DC: { nec: 600, k: 600, mode: 'DIRECT_PORTAL', note: 'Sub-$2,000 CF/SF dead-zone' },
+      MS: { nec: 600, k: 20000, mode: 'DIRECT_PORTAL', note: 'Sub-$2,000 CF/SF dead-zone (advisory)' },
+      MT: { nec: 600, k: 20000, mode: 'DIRECT_TAP_IRIS_XML', note: 'Direct MT TAP IRIS_XML required' },
+      WI: { nec: 600, k: 20000, mode: 'DIRECT_PORTAL', note: 'Sub-$2,000 CF/SF dead-zone' },
+      OK: { nec: 750, k: 20000, mode: 'DIRECT_PORTAL', note: 'Sub-$2,000 CF/SF dead-zone' },
+      NJ: { nec: 1000, k: 1000, mode: 'DIRECT_PORTAL', note: 'Sub-$2,000 CF/SF dead-zone' },
+      MO: { nec: 1200, k: 20000, mode: 'DIRECT_RSMO_143_591', note: 'RSMo 143.591 direct filing (due Mar 1, 2027)' },
+      AL: { nec: 1500, k: 20000, mode: 'DIRECT_PORTAL', note: 'Sub-$2,000 CF/SF dead-zone' },
+      MA: { nec: 2000, k: 600, mode: 'TIR_26_4_HYBRID', note: 'NEC $2,000 (TIR 26-4); 1099-K $600 direct' },
+      VA: { nec: 2000, k: 600, mode: 'HYBRID', note: 'NEC $2,000; 1099-K $600' },
+      MD: { nec: 2000, k: 2000, mode: 'CFSF_OK', note: 'Aligned $2,000' },
+      VT: { nec: 2000, k: 2000, mode: 'IRIS_XML', note: 'Aligned $2,000 (IRIS XML)' },
+      CA: { nec: 2000, k: 20000, mode: 'CFSF_OK', note: 'Aligned $2,000 NEC' },
+      AR: { nec: 2500, k: 20000, mode: 'STATE_ABOVE_FED', note: 'AR threshold $2,500 > Fed $2,000' },
+      TX: { nec: 0, k: 0, mode: 'NO_STATE_FILING', note: 'No state income tax' },
+      FL: { nec: 0, k: 0, mode: 'NO_STATE_FILING', note: 'No state income tax' }
+    };
+
+    function esc(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    function loadNecSample() {
+      document.getElementById('necInput').value = "MT,NEC,650\nAR,NEC,2100\nMO,NEC,1250";
+      runNec();
+    }
+
+    function runNec() {
+      var lines = document.getElementById('necInput').value.split(/\r?\n/).map(function(l){return l.trim();}).filter(Boolean);
+      var capped = lines.length > 3;
+      var rows = lines.slice(0, 3);
+      var html = '<table><tr><th>State</th><th>Form</th><th>Amount</th><th>Federal IRIS</th><th>State Filing Verdict</th><th>Statutory Note</th></tr>';
+      rows.forEach(function(line) {
+        var parts = line.split(',').map(function(x){return x.trim().toUpperCase();});
+        var st = parts[0] || '??', form = parts[1] || 'NEC', amt = parseFloat(parts[2] || '0');
+        var rule = NEC_STATES[st];
+        var fedThresh = form === 'K' ? 20000 : 2000;
+        var fedReq = amt >= fedThresh;
+        if (!rule) {
+          html += '<tr><td>'+esc(st)+'</td><td>'+esc(form)+'</td><td>$'+amt.toFixed(2)+'</td><td>'+(fedReq?'REQUIRED':'EXEMPT')+'</td><td class="pill-warn">FULL 51-STATE PACK NEEDED</td><td>Unlock all 51 jurisdictions in the $49 Polar pack</td></tr>';
+          return;
+        }
+        var stThresh = form === 'K' ? rule.k : rule.nec;
+        var stReq = stThresh > 0 && amt >= stThresh;
+        var verdict = 'NO STATE FILING';
+        var cls = 'pill-ok';
+        if (stReq && !fedReq) {
+          verdict = 'DEAD-ZONE: ' + rule.mode;
+          cls = 'pill-crit';
+        } else if (stReq && fedReq) {
+          verdict = 'STATE + FED (' + rule.mode + ')';
+          cls = 'pill-warn';
+        }
+        html += '<tr><td>'+esc(st)+'</td><td>1099-'+esc(form)+'</td><td>$'+amt.toFixed(2)+'</td><td>'+(fedReq?'REQUIRED (&ge;$'+fedThresh+')':'EXEMPT (&lt;$'+fedThresh+')')+'</td><td class="'+cls+'">'+esc(verdict)+'</td><td>'+esc(rule.note)+'</td></tr>';
+      });
+      html += '</table>';
+      if (capped) {
+        html += '<div style="margin-top:10px;color:#f59e0b;">Free browser check limited to 3 rows. Unlock unlimited batch + 51-state JSON/Python/SARIF pack ($49 Polar download).</div>';
+      }
+      document.getElementById('necOut').innerHTML = html;
+    }
+
+    function loadDaSample() {
+      document.getElementById('daInput').value = "CRYPTO,ETH,2026-01-10,2026-09-05,4200,25,3100,XJ95K1M2P\nSTABLECOIN,USDC,2026-01-05,2026-05-01,10500,50,10500,4H95J0R2X\nPDAP,SOL,2026-04-01,2026-04-02,600.01,0,590,999999999";
+      runDa();
+    }
+
+    function runDa() {
+      var lines = document.getElementById('daInput').value.split(/\r?\n/).map(function(l){return l.trim();}).filter(Boolean);
+      var capped = lines.length > 3;
+      var rows = lines.slice(0, 3);
+      var html = '<table><tr><th>Type</th><th>Symbol</th><th>Bucket</th><th>Net Proceeds</th><th>DTIF DTI</th><th>1099-DA Verdict</th></tr>';
+      rows.forEach(function(line) {
+        var p = line.split(',').map(function(x){return x.trim();});
+        var t = (p[0]||'CRYPTO').toUpperCase(), sym = (p[1]||'ASSET').toUpperCase();
+        var acq = p[2]||'2026-01-01', sale = p[3]||'2026-06-01';
+        var proc = parseFloat(p[4]||'0'), fees = parseFloat(p[5]||'0'), dti = (p[7]||'999999999').toUpperCase();
+        var net = Math.max(0, proc - fees);
+        var covered = acq >= '2026-01-01';
+        var days = Math.round((new Date(sale) - new Date(acq)) / 86400000);
+        var bucket = !covered ? 'NONCOVERED (Pre-2026, Box 9)' : (days > 365 ? 'COVERED LONG-TERM' : 'COVERED SHORT-TERM');
+        var dtiOk = /^[A-Z0-9]{9}$/.test(dti);
+        var dtiLabel = dti === '999999999' ? '999999999 (Unreg Fallback)' : (dtiOk ? dti + ' (Valid)' : 'INVALID DTI');
+        var verdict = 'REPORTABLE (Mandatory Basis)';
+        var cls = 'pill-warn';
+        if (!covered && t === 'CRYPTO') { verdict = 'REPORTABLE (Proceeds Only, Box 9)'; cls = 'pill-ok'; }
+        if (t === 'STABLECOIN') {
+          if (net <= 10000) { verdict = 'EXEMPT (<= $10k Optional Net)'; cls = 'pill-ok'; }
+          else { verdict = 'REPORT 1 AGGREGATED 1099-DA (> $10k)'; cls = 'pill-crit'; }
+        } else if (t === 'PDAP') {
+          if (proc <= 600) { verdict = 'EXEMPT (<= $600 PDAP Cliff)'; cls = 'pill-ok'; }
+          else { verdict = '100% ALL-OR-NOTHING REPORTABLE (> $600)'; cls = 'pill-crit'; }
+        } else if (t === 'NFT') {
+          if (net <= 600) { verdict = 'EXEMPT (<= $600 Specified NFT)'; cls = 'pill-ok'; }
+          else { verdict = 'REPORTABLE SPECIFIED NFT (> $600)'; cls = 'pill-crit'; }
+        }
+        html += '<tr><td>'+esc(t)+'</td><td>'+esc(sym)+'</td><td>'+esc(bucket)+'</td><td>$'+net.toFixed(2)+'</td><td>'+esc(dtiLabel)+'</td><td class="'+cls+'">'+esc(verdict)+'</td></tr>';
+      });
+      html += '</table>';
+      if (capped) {
+        html += '<div style="margin-top:10px;color:#f59e0b;">Free browser check limited to 3 rows. Unlock multi-lot FIFO/HIFO/SpecID + 40 vectors ($59 Polar download).</div>';
+      }
+      document.getElementById('daOut').innerHTML = html;
+    }
+
+    function loadShopSample() {
+      document.getElementById('shopInput').value = "asyncLoad('https://cdn.yotpo.com/loader.js');\n{% include 'checkout.liquid' %}\nhttps://checkout.lemonsqueezy.com/buy/abc123";
+      runShop();
+    }
+
+    function runShop() {
+      var lines = document.getElementById('shopInput').value.split(/\r?\n/).map(function(l){return l.trim();}).filter(Boolean);
+      var capped = lines.length > 3;
+      var rows = lines.slice(0, 3);
+      var RULES = [
+        { re: /ScriptTag|asyncLoad|checkout\.liquid|Shopify\.Checkout\.OrderStatus|additional_scripts/i, sev: 'CRITICAL', cliff: 'Mar 1, 2027 Shopify Sunset', fix: 'Migrate to Web Pixels / Checkout UI Extensions' },
+        { re: /klaviyo|yotpo|judge\.me|recharge|loox|privy|gorgias|hotjar|clarity|smile\.io|omnisend|attentive|okendo|stamped/i, sev: 'HIGH', cliff: 'Mar 1, 2027 App ScriptTag', fix: 'Verify App Embed / Web Pixel upgrade in Shopify Admin' },
+        { re: /lemonsqueezy\.com|@lemonsqueezy\/lemonsqueezy\.js|X-Signature/i, sev: 'CRITICAL', cliff: 'Mar 31, 2027 Lemon Squeezy Shutdown', fix: 'Migrate checkout, webhooks & license keys to Polar.sh / Stripe' }
+      ];
+      var html = '<table><tr><th>Line</th><th>Severity</th><th>Sunset Cliff</th><th>Remediation</th></tr>';
+      rows.forEach(function(line, idx) {
+        var matched = null;
+        for (var i = 0; i < RULES.length; i++) {
+          if (RULES[i].re.test(line)) { matched = RULES[i]; break; }
+        }
+        if (matched) {
+          var cls = matched.sev === 'CRITICAL' ? 'pill-crit' : 'pill-warn';
+          html += '<tr><td>#'+(idx+1)+'</td><td class="'+cls+'">'+matched.sev+'</td><td>'+esc(matched.cliff)+'</td><td>'+esc(matched.fix)+'</td></tr>';
+        } else {
+          html += '<tr><td>#'+(idx+1)+'</td><td class="pill-ok">PASS</td><td>None detected</td><td>No March 2027 sunset pattern in this snippet</td></tr>';
+        }
+      });
+      html += '</table>';
+      if (capped) {
+        html += '<div style="margin-top:10px;color:#f59e0b;">Free browser check limited to 3 snippets. Install ShopGuard VS Code / CI Action for full repo SARIF scans.</div>';
+      }
+      document.getElementById('shopOut').innerHTML = html;
+    }
+
+    runNec();
+  </script>
+</body>
+</html>
