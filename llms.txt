@@ -28,6 +28,10 @@
   - Org ($49/mo): https://buy.polar.sh/polar_cl_bvDmKzeX4StvPgnLHBBUElquVmM2W5SbQUVIQ0XWbAi
 - **Policy Shield CI GitHub Action (v1.1.0, AI Agent/MCP/Secret Guardrails):**
   - GitHub Marketplace: https://github.com/marketplace/actions/policy-shield-pr-gate
+- **TokenForge: APCA & Tailwind v4 Design Token Exporter (Figma Community Paid Plugin, $12 one-time, zero network egress):**
+  - Figma Community: https://www.figma.com/community/plugin/1712911881672639759
+  - Creator Profile: https://www.figma.com/@godparticle_dev
+  - Companion Docs & Issues (MIT): https://github.com/GodParticle72774/tokenforge-tailwind-v4-figma
 
 ## Edge APIs, MCP Servers & x402 Base Mainnet USDC Oracles
 - **M2M x402 Dual Compliance Oracles (US NPI+OIG LEIE $0.015 USDC & Shopify ScriptTag $0.020 USDC):**
