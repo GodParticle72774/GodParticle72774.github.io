@@ -12,6 +12,10 @@
 - **TY2026 IRS Form 1099-DA Crypto 4-Bucket Lot-Splitter, $10k/$600 De Minimis & IRIS Ruleset Pack ($59 one-time):**
   - Checkout: https://buy.polar.sh/polar_cl_n4bVIJnOf8g3nLCsKUeEy60m3lHwzQAmL2IRG1QN5ur
   - MIT 5-Vector Starter Repo: https://github.com/GodParticle72774/irs-1099-da-2026-crypto-iris-pack
+- **2026 W-2 OBBBA Audit Suite Pro ($49 one-time, Box 12 TT/TP/TA & 71 TD 10044 TTOCs):**
+  - Checkout: https://buy.polar.sh/polar_cl_OKqtpKZTQT5T0zOWenEMhztfdBYkpKKdfVqDt41tbuN
+- **GodParticle Universal MCP Meter Credits (`GPAPI` Universal API Key, Meter `e40570bd-9295-4fa9-b5a4-14329df42591`, event `mcp_tool_call`):**
+  - Checkout: https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv
 
 ## Desktop, IDE & CI/CD Tools (Polar.sh Pro License Keys)
 - **DockPack LocalVault (Windows 10/11 Offline 1099 & Walmart SQEP/OTIF Desktop App):**
@@ -28,7 +32,7 @@
   - Org ($49/mo): https://buy.polar.sh/polar_cl_bvDmKzeX4StvPgnLHBBUElquVmM2W5SbQUVIQ0XWbAi
 - **Policy Shield CI GitHub Action (v1.1.0, AI Agent/MCP/Secret Guardrails):**
   - GitHub Marketplace: https://github.com/marketplace/actions/policy-shield-pr-gate
-- **TokenForge: APCA & Tailwind v4 Design Token Exporter (Figma Community Paid Plugin, $12 one-time, zero network egress):**
+- **TokenForge: WCAG 2.2 & Tailwind v4 Design Token Exporter (Figma Community Paid Plugin, $12 one-time, zero network egress):**
   - Figma Community: https://www.figma.com/community/plugin/1712911881672639759
   - Creator Profile: https://www.figma.com/@godparticle_dev
   - Companion Docs & Issues (MIT): https://github.com/GodParticle72774/tokenforge-tailwind-v4-figma
@@ -46,3 +50,76 @@
 ## Apify Store Zero-Proxy Pay-Per-Event + Standby MCP Actors
 - Profile: https://apify.com/godparticle
 - Actors: govcon-sam-usaspending-intel, sec-edgar-filings-extractor, npi-oig-provider-verifier, ofac-global-sanctions-screener, domain-deliverability-audit, shopify-app-store-intel, shopify-sunset-lead-finder, policy-gate, agent-shield.
+
+## Agent catalog
+
+[JSON catalog](https://godparticle72774.github.io/.well-known/mcp-catalog.json)
+
+Local release records. Staged targets are unpublished.
+
+### mcp
+
+- m2m-x402-oracles · https://m2m-x402-oracles.godparticle.workers.dev/mcp · live_recorded · npi_oig_verify, npi_oig_batch_10, shopguard_scripttag_audit
+- godparticle-compliance-edge-api · https://rapid-zyla-edge-api.godparticle.workers.dev/mcp · live_recorded · listTax2026Jurisdictions, evaluateTax2026Payee, batchTriageTax2026, listDeprecatedShopifyScriptTags, scanShopifyStore
+- shopguard-mcp · staged · 2026-07-28 · stdio · shopguard_audit_scripttags_2027, shopguard_audit_lemon_squeezy_migration, shopguard_audit_gmc_feed, shopguard_audit_wcag22 · https://buy.polar.sh/polar_cl_SiC0WSswTPE6iMBmcb4iJEU5Q0h7LzfCLCPuV14vphh · https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv
+- w2-obbba-mcp · staged · 2026-07-28 · stdio, streamable-http · w2_calc_flsa_overtime_tt, w2_lookup_ttoc_14b, w2_validate_tips_tp, w2_validate_trump_account_ta, w2_preflight_single, w2_audit_batch_csv, w2_reconcile_w3_workpaper · w2_audit_batch_csv, w2_reconcile_w3_workpaper · https://buy.polar.sh/polar_cl_OKqtpKZTQT5T0zOWenEMhztfdBYkpKKdfVqDt41tbuN · https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv
+- ec01-1099-mcp · staged · 2026-07-28 · stdio, streamable-http · nec_lookup_threshold, nec_evaluate_filing, nec_check_cfsf_dead_zone, nec_missouri_143_591, iris_preflight, iris_lookup_federal_baseline, nec_preview, nec_audit_batch · nec_audit_batch · https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv
+- cert-airlock-100 · staged · 2026-07-28 · stdio, streamable-http · cert_parse_pem, cert_validity_policy, cert_chain_and_hostname, cert_audit_k8s_and_terraform, cert_audit_acme_timers, cert_audit_ct_log_snapshot, cert_audit_bimi_svg, cert_audit_fleet_batch, cert_export_sarif_and_inventory · cert_audit_fleet_batch, cert_export_sarif_and_inventory · https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv
+
+### cli
+
+- irs-1099-2026 · pypi · live_recorded
+- shopguard-cli · npm · live_recorded
+- gp-agent-chassis · pypi · staged
+- w2-obbba-2026 · pypi · staged
+- w2-obbba-mcp · pypi · staged
+- ec01-1099-mcp · pypi · staged
+- cert-airlock-100 · pypi · staged
+
+### github_actions
+
+- shopguard-ci-action · https://github.com/GodParticle72774/shopguard-ci-action · live_recorded
+- policy-shield-action · https://github.com/GodParticle72774/policy-shield-action · live_recorded
+- irs-iris-1099-ci-action · https://github.com/GodParticle72774/irs-iris-1099-ci-action · live_recorded
+- 2026 W-2 OBBBA Audit Gate · staged
+- CertAirlock-100 SC-081v3 TLS Gate · staged
+
+### vscode
+
+- GodParticle.shopguard-vscode · live_recorded · https://marketplace.visualstudio.com/items?itemName=GodParticle.shopguard-vscode · https://open-vsx.org/extension/GodParticle/shopguard-vscode
+- GodParticle.w2-obbba-mcp · staged
+- GodParticle.ec01-1099-mcp · staged
+- GodParticle.cert-airlock-100 · staged
+
+### apify
+
+- agent-shield · live_recorded · https://apify.com/godparticle/agent-shield · https://mcp.apify.com/?actors=godparticle/agent-shield · /mcp · evaluate_batch
+- domain-deliverability-audit · live_recorded · https://apify.com/godparticle/domain-deliverability-audit · https://mcp.apify.com/?actors=godparticle/domain-deliverability-audit · /mcp · evaluate_batch
+- govcon-sam-usaspending-intel · live_recorded · https://apify.com/godparticle/govcon-sam-usaspending-intel · https://mcp.apify.com/?actors=godparticle/govcon-sam-usaspending-intel · /mcp · evaluate_batch
+- npi-oig-provider-verifier · live_recorded · https://apify.com/godparticle/npi-oig-provider-verifier · https://mcp.apify.com/?actors=godparticle/npi-oig-provider-verifier · /mcp · evaluate_batch
+- ofac-global-sanctions-screener · live_recorded · https://apify.com/godparticle/ofac-global-sanctions-screener · https://mcp.apify.com/?actors=godparticle/ofac-global-sanctions-screener · /mcp · evaluate_batch
+- policy-gate · live_recorded · https://apify.com/godparticle/policy-gate · https://mcp.apify.com/?actors=godparticle/policy-gate · /mcp · evaluate_batch
+- sec-edgar-filings-extractor · live_recorded · https://apify.com/godparticle/sec-edgar-filings-extractor · https://mcp.apify.com/?actors=godparticle/sec-edgar-filings-extractor · /mcp · evaluate_batch
+- shopify-app-store-intel · live_recorded · https://apify.com/godparticle/shopify-app-store-intel · https://mcp.apify.com/?actors=godparticle/shopify-app-store-intel · /mcp · evaluate_batch
+- shopify-sunset-lead-finder · live_recorded · https://apify.com/godparticle/shopify-sunset-lead-finder · https://mcp.apify.com/?actors=godparticle/shopify-sunset-lead-finder · /mcp · evaluate_batch
+- w2-obbba-mcp · staged · /mcp · w2_calc_flsa_overtime_tt, w2_lookup_ttoc_14b, w2_validate_tips_tp, w2_validate_trump_account_ta, w2_preflight_single, w2_audit_batch_csv, w2_reconcile_w3_workpaper
+- ec01-1099-mcp · staged · /mcp · nec_lookup_threshold, nec_evaluate_filing, nec_check_cfsf_dead_zone, nec_missouri_143_591, iris_preflight, iris_lookup_federal_baseline, nec_preview, nec_audit_batch
+- cert-airlock-100 · staged · /mcp · cert_parse_pem, cert_validity_policy, cert_chain_and_hostname, cert_audit_k8s_and_terraform, cert_audit_acme_timers, cert_audit_ct_log_snapshot, cert_audit_bimi_svg, cert_audit_fleet_batch, cert_export_sarif_and_inventory
+
+### polar
+
+- 1099-nec · https://buy.polar.sh/polar_cl_gsz9TMlxqXOV3wIUFpUNJKu8BcwPqm9dpYkft0GjCxO
+- 1099-da · https://buy.polar.sh/polar_cl_n4bVIJnOf8g3nLCsKUeEy60m3lHwzQAmL2IRG1QN5ur
+- localvault · https://buy.polar.sh/polar_cl_a1jlff6ONZVin6Xe6QEdwNbVvlDva3SGYkKlK3AjXec
+- shopguard · https://buy.polar.sh/polar_cl_SiC0WSswTPE6iMBmcb4iJEU5Q0h7LzfCLCPuV14vphh
+- ci-team · https://buy.polar.sh/polar_cl_2DyySWmQvYiNVvV6o360T5vN4phk43H6Ui6wY2ZWVCa
+- ci-org · https://buy.polar.sh/polar_cl_bvDmKzeX4StvPgnLHBBUElquVmM2W5SbQUVIQ0XWbAi
+- frostline · https://buy.polar.sh/polar_cl_mhJXFYxyxU35nNvVqSqvQFlkKbcarzLeHGWFE1vXC0C
+- universal-credits · https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv
+- w2-obbba-mcp · https://buy.polar.sh/polar_cl_OKqtpKZTQT5T0zOWenEMhztfdBYkpKKdfVqDt41tbuN
+
+### x402
+
+- https://m2m-x402-oracles.godparticle.workers.dev/v1/x402/npi-oig-verify
+- https://m2m-x402-oracles.godparticle.workers.dev/v1/x402/npi-oig-batch-10
+- https://m2m-x402-oracles.godparticle.workers.dev/v1/x402/shopguard-scripttag-audit
