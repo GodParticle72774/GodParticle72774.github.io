@@ -1,14 +1,10 @@
 {
   "schema_version": 1,
-  "status_basis": "Local release records. Staged targets are unpublished.",
+  "status_basis": "Public listings checked 2026-12-22. Staged entries are unpublished.",
   "polar_universal_credits": {
-    "organization_id": "f4121c09-d927-4b20-a0cb-bf35d3f4c895",
     "meter_id": "e40570bd-9295-4fa9-b5a4-14329df42591",
     "meter_event_name": "mcp_tool_call",
     "meter_units_field": "units",
-    "credits_benefit_id": "4034848d-fc3c-4fab-b9a9-1cd146fc277f",
-    "universal_api_key_benefit_id": "607cb3e9-ff18-42bd-a315-b1c3f5730880",
-    "key_prefix": "GPAPI",
     "checkout_url": "https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv"
   },
   "mcp": [
@@ -20,6 +16,19 @@
         "npi_oig_verify",
         "npi_oig_batch_10",
         "shopguard_scripttag_audit"
+      ],
+      "registry_id": "io.github.GodParticle72774/m2m-x402-oracles",
+      "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fm2m-x402-oracles/versions/2.0.0",
+      "version": "2.0.0",
+      "protocol": "2026-07-28",
+      "transport": [
+        "streamable-http"
+      ],
+      "discovery": "https://m2m-x402-oracles.godparticle.workers.dev/.well-known/mcp.json",
+      "receipts": "Ed25519",
+      "access": [
+        "x402 USDC on Base",
+        "Polar metered credits"
       ]
     },
     {
@@ -52,7 +61,7 @@
     },
     {
       "name": "w2-obbba-mcp",
-      "status": "staged",
+      "status": "live_recorded",
       "protocol": "2026-07-28",
       "transport": [
         "stdio",
@@ -72,11 +81,14 @@
         "w2_reconcile_w3_workpaper"
       ],
       "checkout": "https://buy.polar.sh/polar_cl_OKqtpKZTQT5T0zOWenEMhztfdBYkpKKdfVqDt41tbuN",
-      "meter_checkout": "https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv"
+      "meter_checkout": "https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv",
+      "registry_id": "io.github.GodParticle72774/w2-obbba-mcp",
+      "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fw2-obbba-mcp/versions/1.0.0",
+      "version": "1.0.0"
     },
     {
       "name": "ec01-1099-mcp",
-      "status": "staged",
+      "status": "live_recorded",
       "protocol": "2026-07-28",
       "transport": [
         "stdio",
@@ -96,7 +108,10 @@
         "nec_audit_batch"
       ],
       "checkout": null,
-      "meter_checkout": "https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv"
+      "meter_checkout": "https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv",
+      "registry_id": "io.github.GodParticle72774/ec01-1099-mcp",
+      "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fec01-1099-mcp/versions/1.0.0",
+      "version": "1.0.0"
     },
     {
       "name": "cert-airlock-100",
@@ -139,22 +154,30 @@
     {
       "package": "gp-agent-chassis",
       "registry": "pypi",
-      "status": "staged"
+      "status": "live_recorded",
+      "version": "1.0.0",
+      "url": "https://pypi.org/project/gp-agent-chassis/"
     },
     {
       "package": "w2-obbba-2026",
       "registry": "pypi",
-      "status": "staged"
+      "status": "live_recorded",
+      "version": "1.0.0",
+      "url": "https://pypi.org/project/w2-obbba-2026/"
     },
     {
       "package": "w2-obbba-mcp",
       "registry": "pypi",
-      "status": "staged"
+      "status": "live_recorded",
+      "version": "1.0.0",
+      "url": "https://pypi.org/project/w2-obbba-mcp/"
     },
     {
       "package": "ec01-1099-mcp",
       "registry": "pypi",
-      "status": "staged"
+      "status": "live_recorded",
+      "version": "1.0.0",
+      "url": "https://pypi.org/project/ec01-1099-mcp/"
     },
     {
       "package": "cert-airlock-100",
@@ -192,7 +215,10 @@
       "id": "GodParticle.shopguard-vscode",
       "status": "live_recorded",
       "marketplace": "https://marketplace.visualstudio.com/items?itemName=GodParticle.shopguard-vscode",
-      "open_vsx": "https://open-vsx.org/extension/GodParticle/shopguard-vscode"
+      "open_vsx": "https://open-vsx.org/extension/GodParticle/shopguard-vscode",
+      "version": "1.1.0",
+      "open_vsx_version": "1.1.0",
+      "marketplace_version": "1.1.0"
     },
     {
       "id": "GodParticle.w2-obbba-mcp",
@@ -216,7 +242,13 @@
       "path": "/mcp",
       "tools": [
         "evaluate_batch"
-      ]
+      ],
+      "version": "0.1.6",
+      "actor_id": "Rzn41a8HIHQbO5uzz",
+      "standby_url": "https://godparticle--agent-shield.apify.actor",
+      "standby_mcp": "https://godparticle--agent-shield.apify.actor/mcp",
+      "webServerMcpPath": "/mcp",
+      "openapi": "3.1"
     },
     {
       "name": "domain-deliverability-audit",
@@ -226,7 +258,13 @@
       "path": "/mcp",
       "tools": [
         "evaluate_batch"
-      ]
+      ],
+      "version": "0.1.4",
+      "actor_id": "pcHYBUPfE2OazjvpO",
+      "standby_url": "https://godparticle--domain-deliverability-audit.apify.actor",
+      "standby_mcp": "https://godparticle--domain-deliverability-audit.apify.actor/mcp",
+      "webServerMcpPath": "/mcp",
+      "openapi": "3.1"
     },
     {
       "name": "govcon-sam-usaspending-intel",
@@ -236,7 +274,13 @@
       "path": "/mcp",
       "tools": [
         "evaluate_batch"
-      ]
+      ],
+      "version": "0.1.2",
+      "actor_id": "XS0ae9zIPhumzJVhL",
+      "standby_url": "https://godparticle--govcon-sam-usaspending-intel.apify.actor",
+      "standby_mcp": "https://godparticle--govcon-sam-usaspending-intel.apify.actor/mcp",
+      "webServerMcpPath": "/mcp",
+      "openapi": "3.1"
     },
     {
       "name": "npi-oig-provider-verifier",
@@ -246,7 +290,13 @@
       "path": "/mcp",
       "tools": [
         "evaluate_batch"
-      ]
+      ],
+      "version": "0.1.5",
+      "actor_id": "8TbTYmUSGA0C4WDFa",
+      "standby_url": "https://godparticle--npi-oig-provider-verifier.apify.actor",
+      "standby_mcp": "https://godparticle--npi-oig-provider-verifier.apify.actor/mcp",
+      "webServerMcpPath": "/mcp",
+      "openapi": "3.1"
     },
     {
       "name": "ofac-global-sanctions-screener",
@@ -256,7 +306,13 @@
       "path": "/mcp",
       "tools": [
         "evaluate_batch"
-      ]
+      ],
+      "version": "0.1.5",
+      "actor_id": "ux2COgz1pZu41MkKD",
+      "standby_url": "https://godparticle--ofac-global-sanctions-screener.apify.actor",
+      "standby_mcp": "https://godparticle--ofac-global-sanctions-screener.apify.actor/mcp",
+      "webServerMcpPath": "/mcp",
+      "openapi": "3.1"
     },
     {
       "name": "policy-gate",
@@ -266,7 +322,13 @@
       "path": "/mcp",
       "tools": [
         "evaluate_batch"
-      ]
+      ],
+      "version": "0.1.6",
+      "actor_id": "LLyW22FY2IcCbO86Y",
+      "standby_url": "https://godparticle--policy-gate.apify.actor",
+      "standby_mcp": "https://godparticle--policy-gate.apify.actor/mcp",
+      "webServerMcpPath": "/mcp",
+      "openapi": "3.1"
     },
     {
       "name": "sec-edgar-filings-extractor",
@@ -276,7 +338,13 @@
       "path": "/mcp",
       "tools": [
         "evaluate_batch"
-      ]
+      ],
+      "version": "0.1.2",
+      "actor_id": "biyOLI1NZPQmKHhcD",
+      "standby_url": "https://godparticle--sec-edgar-filings-extractor.apify.actor",
+      "standby_mcp": "https://godparticle--sec-edgar-filings-extractor.apify.actor/mcp",
+      "webServerMcpPath": "/mcp",
+      "openapi": "3.1"
     },
     {
       "name": "shopify-app-store-intel",
@@ -286,7 +354,13 @@
       "path": "/mcp",
       "tools": [
         "evaluate_batch"
-      ]
+      ],
+      "version": "0.1.3",
+      "actor_id": "gyJgwkYYAa9gdEmS4",
+      "standby_url": "https://godparticle--shopify-app-store-intel.apify.actor",
+      "standby_mcp": "https://godparticle--shopify-app-store-intel.apify.actor/mcp",
+      "webServerMcpPath": "/mcp",
+      "openapi": "3.1"
     },
     {
       "name": "shopify-sunset-lead-finder",
@@ -296,7 +370,13 @@
       "path": "/mcp",
       "tools": [
         "evaluate_batch"
-      ]
+      ],
+      "version": "0.1.3",
+      "actor_id": "Piuz2mYsyjxSBS74E",
+      "standby_url": "https://godparticle--shopify-sunset-lead-finder.apify.actor",
+      "standby_mcp": "https://godparticle--shopify-sunset-lead-finder.apify.actor/mcp",
+      "webServerMcpPath": "/mcp",
+      "openapi": "3.1"
     },
     {
       "name": "w2-obbba-mcp",

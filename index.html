@@ -4,75 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'self';">
-  <title>GodParticle 2026–2027 Compliance Validators — IRS 1099-NEC, 1099-DA &amp; Shopify Sunset</title>
-  <meta name="description" content="Free zero-egress browser validators for TY2026 IRS 1099-NEC 51-state CF/SF dead-zones, Form 1099-DA crypto lot splitting and de minimis cliffs, and Shopify March 1, 2027 ScriptTag &amp; Lemon Squeezy sunset.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2375e0c4'/%3E%3Cpath d='M23 10H9V22H23V16H16' fill='none' stroke='%230d1218' stroke-width='3'/%3E%3C/svg%3E">
+  <title>Andrew Brannan · Systems architecture and compliance tools</title>
+  <meta name="description" content="Local compliance validators, MCP servers and developer tools by Mark Andrew Brannan.">
   <link rel="canonical" href="https://godparticle72774.github.io/">
-  <meta property="og:title" content="GodParticle 2026–2027 Deterministic Compliance Validators">
-  <meta property="og:description" content="Test TY2026 1099-NEC state cliffs, Form 1099-DA crypto lot splitting, and Shopify March 2027 ScriptTag sunset 100% client-side with zero data egress.">
-  <meta property="og:image" content="https://godparticle72774.github.io/validators.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="GodParticle local validators for 1099-NEC, 1099-DA and Shopify">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://godparticle72774.github.io/">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "GodParticle 2026-2027 Compliance Validators",
-        "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Web, Windows, VS Code, GitHub Actions",
-        "url": "https://godparticle72774.github.io/",
-        "author": {"@type": "Person", "name": "M.A.B. (GodParticle)"},
-        "offers": [
-          {"@type": "Offer", "name": "TY2026 51-State 1099-NEC & 1099-K Compliance Pack", "price": "49.00", "priceCurrency": "USD", "url": "https://buy.polar.sh/polar_cl_gsz9TMlxqXOV3wIUFpUNJKu8BcwPqm9dpYkft0GjCxO"},
-          {"@type": "Offer", "name": "TY2026 IRS Form 1099-DA Crypto Lot-Splitter & IRIS Pack", "price": "59.00", "priceCurrency": "USD", "url": "https://buy.polar.sh/polar_cl_n4bVIJnOf8g3nLCsKUeEy60m3lHwzQAmL2IRG1QN5ur"},
-          {"@type": "Offer", "name": "ShopGuard VS Code Pro License", "price": "19.00", "priceCurrency": "USD", "url": "https://buy.polar.sh/polar_cl_SiC0WSswTPE6iMBmcb4iJEU5Q0h7LzfCLCPuV14vphh"}
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Why do sub-$2,000 TY2026 Form 1099-NEC filings create a Combined Federal/State Filing (CF/SF) dead-zone?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A state may require direct filing below the ordinary $2,000 federal NEC threshold. Missouri requires direct filing only if the same federal 1099 is required and Missouri-source payments total at least $1,200. Under RSMo 143.591 and DOR instructions, the Sunday deadline of February 28 moves to Monday, March 1, 2027. A $1,450 NEC payment alone does not trigger filing."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do the TY2026 Form 1099-DA $10,000 stablecoin and $600 all-or-nothing PDAP cliffs work?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Under IRS Form 1099-DA instructions (Reg. 1.6045-1), optional qualifying stablecoin reporting exempts aggregate net proceeds of $10,000 or less and requires one aggregated return per token above $10,000. For PDAP sales, $600 is an all-or-nothing cliff: at $600.00 or less the customer is exempt, while at $600.01 or more 100% of that customer's PDAP sales become reportable."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What breaks on March 1, 2027 for Shopify ScriptTag and March 31, 2027 for Lemon Squeezy?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Shopify removes legacy ScriptTag injection and checkout.liquid additional scripts on March 1, 2027 in favor of Web Pixels and Checkout UI Extensions. Lemon Squeezy shuts down on March 31, 2027, requiring SaaS teams to migrate checkouts, webhooks, and license validation to alternatives such as Polar.sh or Stripe."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do these interactive browser validators upload any payee, crypto, or code data?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Every check executes 100% client-side in your browser under a strict Content-Security-Policy (connect-src 'none'), guaranteeing zero network egress, zero tracking cookies, and zero third-party data transfer."
-            }
-          }
-        ]
-      }
-    ]
-  }
-  </script>
   <style>
     :root {
       --bg: #0b1020;
@@ -165,28 +100,87 @@
       margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border);
       color: var(--muted); font-size: 0.84rem;
     }
+
+    :root {color-scheme:dark;--bg:#0d1218;--panel:#131b24;--panel-2:#192530;--border:#2c3a46;--text:#edf2f6;--muted:#adbdca;--accent:#9dccfc;--accent-2:#75e0c4}
+    body {background:var(--bg);overflow-wrap:anywhere}
+    header {padding:0 0 32px;display:block}
+    nav, .links {display:flex;gap:1.2rem;flex-wrap:wrap;align-items:center;font-size:.94rem}
+    nav {border-bottom:1px solid var(--border);padding:0 0 18px}
+    nav strong {margin-right:auto;color:var(--text)}
+    .label,small {font: .8rem var(--mono);color:var(--accent-2)}
+    .label {letter-spacing:.1em;text-transform:uppercase;margin:36px 0 8px}
+    h1 {font-size:clamp(2rem,5vw,3.7rem);line-height:1.1;letter-spacing:-.045em;margin:16px 0}
+    .lead {max-width:66ch;font-size:1.12rem}
+    .muted {color:var(--muted);font-size:.94rem}
+    .pair {display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .pair>* {min-width:0}
+    .directory ul {padding:0;list-style:none;margin:0}
+    .directory li {display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--border);align-items:baseline}
+    .directory small {white-space:nowrap}
+    .directory h2 {margin-bottom:10px}
+    .directory h3 {font-size:1rem;margin:0 0 12px}
+    .fleet ul {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:26px;font-size:.92rem}
+    .btn-green {background:#125846}
+    .btn-primary {background:#224d80}
+    :focus-visible {outline:3px solid var(--accent-2);outline-offset:4px}
+    @media(max-width:900px){.fleet ul{grid-template-columns:1fr 1fr}}
+    @media(max-width:720px){.pair,.fleet ul{grid-template-columns:1fr}.card{padding:16px}nav strong{width:100%}.wrap{padding:18px 14px}.tab{width:100%}.links,nav{gap:12px}}
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <div class="brand">
-        <h1>GodParticle 2026–2027 Compliance Validators</h1>
-        <p>Deterministic, zero-egress browser tools for TY2026 IRS 1099-NEC/K state dead-zones, Form 1099-DA crypto lot splitting, and Shopify March 1, 2027 ScriptTag &amp; Lemon Squeezy sunset.</p>
-        <div class="badges">
-          <span class="badge">Zero Egress (connect-src 'none')</span>
-          <span class="badge">Free 3-Row Browser Check</span>
-          <span class="badge">Polar.sh Instant Downloads &amp; Pro Keys</span>
-        </div>
-      </div>
-      <div class="nav-links">
-        <a class="btn" href="https://github.com/GodParticle72774" target="_blank" rel="noopener">GitHub Profile</a>
-        <a class="btn" href="https://apify.com/godparticle" target="_blank" rel="noopener">9 Apify Actors</a>
-        <a class="btn" href="https://apps.microsoft.com/detail/9NQ0N96R7HM1" target="_blank" rel="noopener">Microsoft Store</a>
-        <a class="btn" href="/llms.txt">llms.txt</a>
-      </div>
+      <nav><strong>GodParticle</strong><a href="#systems">Systems</a><a href="#actors">Actors</a><a href="#validators">Validators</a><a href="https://github.com/GodParticle72774">GitHub ↗</a></nav>
+      <p class="label">Systems Architect · Technical Product Lead</p>
+      <h1>Mark Andrew Brannan</h1>
+      <p class="lead">I’m Andrew. I build compliance tools that check sensitive records locally and hosted services that issue signed receipts. I lead product delivery from rule design and test fixtures through packaging for editors, CI and MCP clients.</p>
+      <p class="muted">Computer Science senior at Southern New Hampshire University (SNHU) · Project Management for STEM · 4.0 GPA · Alpha Sigma Lambda · Expected graduation Summer 2027</p>
+      <div class="links"><a href="https://godparticle72774.github.io/.well-known/mcp-catalog.json">MCP catalog ↗</a><a href="/llms.txt">llms.txt</a><a href="https://apify.com/godparticle">Apify Store</a><a href="https://marketplace.visualstudio.com/items?itemName=GodParticle.shopguard-vscode">VS Marketplace</a><a href="https://open-vsx.org/extension/GodParticle/shopguard-vscode">Open VSX</a></div>
     </header>
-
+    <main>
+    <div class="directory" id="systems">
+    <p class="label">01 / Production systems</p>
+    <div class="pair">
+      <section class="card"><h2>Hosted compliance gateway</h2>
+      <p class="muted">Cloudflare Workers v2.0.0 · MCP 2026-07-28</p>
+      <p>Screen providers or audit Shopify integrations over Streamable HTTP. Each clearance receipt carries an Ed25519 signature. Use x402 USDC on Base or Polar credits.</p>
+      <div class="links"><a href="https://m2m-x402-oracles.godparticle.workers.dev/mcp">MCP endpoint</a><a href="https://m2m-x402-oracles.godparticle.workers.dev/.well-known/mcp.json">Discovery JSON</a><a href="https://github.com/GodParticle72774/m2m-x402-oracles">Source</a></div></section>
+      <section class="card"><h2>Official MCP Registry</h2>
+      <p class="muted">Choose a versioned server definition to configure your client.</p>
+      <ul><li><span><a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fm2m-x402-oracles/versions/2.0.0">io.github.GodParticle72774/m2m-x402-oracles</a></span><small>2.0.0</small></li>
+<li><span><a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fw2-obbba-mcp/versions/1.0.0">io.github.GodParticle72774/w2-obbba-mcp</a></span><small>1.0.0</small></li>
+<li><span><a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fec01-1099-mcp/versions/1.0.0">io.github.GodParticle72774/ec01-1099-mcp</a></span><small>1.0.0</small></li>
+</ul></section>
+      <section class="card"><h2>Local tax tools</h2>
+      <p class="muted">PyPI · Shared runtime, W-2 rules and two MCP servers</p>
+      <ul><li><span><a href="https://pypi.org/project/gp-agent-chassis/">gp-agent-chassis</a></span><small>1.0.0</small></li>
+<li><span><a href="https://pypi.org/project/w2-obbba-2026/">w2-obbba-2026</a></span><small>1.0.0</small></li>
+<li><span><a href="https://pypi.org/project/w2-obbba-mcp/">w2-obbba-mcp</a></span><small>1.0.0</small></li>
+<li><span><a href="https://pypi.org/project/ec01-1099-mcp/">ec01-1099-mcp</a></span><small>1.0.0</small></li>
+</ul>
+      <code>pip install w2-obbba-mcp ec01-1099-mcp</code></section>
+      <section class="card"><h2>ShopGuard</h2>
+      <p class="muted">GodParticle.shopguard-vscode · v1.1.0</p>
+      <p>Catch deprecated Shopify scripts and accessibility issues in the editor. Send SARIF findings to code review through GitHub Actions.</p>
+      <div class="links"><a href="https://open-vsx.org/extension/GodParticle/shopguard-vscode">Open VSX</a><a href="https://marketplace.visualstudio.com/items?itemName=GodParticle.shopguard-vscode">VS Code</a><a href="https://github.com/GodParticle72774/shopguard-ci-action">CI action</a></div>
+      <p><code>code --install-extension GodParticle.shopguard-vscode</code></p></section>
+    </div>
+    <section class="card fleet" id="actors"><h2>Apify Server Actors</h2>
+      <p class="muted">Nine services with OpenAPI 3.1 schemas. Find each authenticated Standby <code>/mcp</code> URL in the <a href="https://godparticle72774.github.io/.well-known/mcp-catalog.json">catalog</a>.</p>
+      <ul><li><span><a href="https://apify.com/godparticle/agent-shield">agent-shield</a></span><small>0.1.6</small></li>
+<li><span><a href="https://apify.com/godparticle/domain-deliverability-audit">domain-deliverability-audit</a></span><small>0.1.4</small></li>
+<li><span><a href="https://apify.com/godparticle/govcon-sam-usaspending-intel">govcon-sam-usaspending-intel</a></span><small>0.1.2</small></li>
+<li><span><a href="https://apify.com/godparticle/npi-oig-provider-verifier">npi-oig-provider-verifier</a></span><small>0.1.5</small></li>
+<li><span><a href="https://apify.com/godparticle/ofac-global-sanctions-screener">ofac-global-sanctions-screener</a></span><small>0.1.5</small></li>
+<li><span><a href="https://apify.com/godparticle/policy-gate">policy-gate</a></span><small>0.1.6</small></li>
+<li><span><a href="https://apify.com/godparticle/sec-edgar-filings-extractor">sec-edgar-filings-extractor</a></span><small>0.1.2</small></li>
+<li><span><a href="https://apify.com/godparticle/shopify-app-store-intel">shopify-app-store-intel</a></span><small>0.1.3</small></li>
+<li><span><a href="https://apify.com/godparticle/shopify-sunset-lead-finder">shopify-sunset-lead-finder</a></span><small>0.1.3</small></li>
+</ul></section>
+    </div>
+    <p class="label" id="validators">02 / Browser validators</p>
+    <h2>Check a sample locally</h2>
+    <p class="muted">Up to three rows or snippets per check. Inputs stay in this tab.</p>
     <div class="tabs" role="tablist">
       <button class="tab active" data-tab="t1099nec" onclick="switchTab('t1099nec', this)">1. TY2026 1099-NEC / 1099-K State Cliffs</button>
       <button class="tab" data-tab="t1099da" onclick="switchTab('t1099da', this)">2. TY2026 Form 1099-DA Crypto Lot Splitter</button>
@@ -245,9 +239,9 @@ PDAP,ETH,2026-03-01,2026-09-01,605,0,550,XJ95K1M2P</textarea>
     <section id="tshopify" class="card hidden">
       <h2>Shopify March 1, 2027 ScriptTag &amp; Lemon Squeezy March 31, 2027 Scanner (Free 3-Snippet Check)</h2>
       <p class="sub">Paste up to 3 lines of Liquid, HTML, JavaScript, or webhook URLs. Detects deprecated <code>ScriptTag</code> / <code>asyncLoad</code> / <code>checkout.liquid</code> patterns and Lemon Squeezy endpoints ahead of the March 2027 hard cutoffs.</p>
-      <textarea id="shopInput">&lt;script src="https://static.klaviyo.com/onsite/js/klaviyo.js"&gt;&lt;/script&gt;
+      <textarea id="shopInput">&lt;script src="/assets/klaviyo.js"&gt;&lt;/script&gt;
 Shopify.Checkout.OrderStatus.addContentBox('thank you');
-fetch("https://api.lemonsqueezy.com/v1/licenses/validate", { method: "POST" });</textarea>
+import "@lemonsqueezy/lemonsqueezy.js";</textarea>
       <div class="controls">
         <button class="btn btn-primary" onclick="runShop()">Scan 3 Snippets Locally</button>
         <button class="btn" onclick="loadShopSample()">Load Checkout &amp; Webhook Sample</button>
@@ -265,78 +259,10 @@ fetch("https://api.lemonsqueezy.com/v1/licenses/validate", { method: "POST" });<
         </div>
       </div>
     </section>
-
-    <!-- FULL PORTFOLIO CATALOG -->
-    <section class="card">
-      <h2>Live Production Developer Tools, APIs, MCP Servers &amp; Apify Actors</h2>
-      <div class="grid">
-        <div class="mini">
-          <h3>DockPack LocalVault (Windows MSIX)</h3>
-          <p>Offline zero-egress desktop app for 2026 IRS 1099-NEC/K state splits &amp; Walmart SQEP/OTIF deduction scorecards. Certified on Microsoft Store.</p>
-          <div class="price">Free single-file · $79/mo Pro</div>
-          <p style="margin-top:8px;">
-            <a href="https://apps.microsoft.com/detail/9NQ0N96R7HM1" target="_blank" rel="noopener">Microsoft Store</a> ·
-            <a href="https://buy.polar.sh/polar_cl_a1jlff6ONZVin6Xe6QEdwNbVvlDva3SGYkKlK3AjXec" target="_blank" rel="noopener">Polar Pro ($79/mo)</a>
-          </p>
-        </div>
-        <div class="mini">
-          <h3>ShopGuard IDE &amp; CI/CD Suite</h3>
-          <p>38-app Shopify ScriptTag March 1, 2027 &amp; Lemon Squeezy March 31, 2027 static analyzer for VS Code, Open VSX, and GitHub Actions SARIF.</p>
-          <div class="price">MIT Free · $19–$49/mo Pro/Org</div>
-          <p style="margin-top:8px;">
-            <a href="https://open-vsx.org/extension/GodParticle/shopguard-vscode" target="_blank" rel="noopener">Open VSX</a> ·
-            <a href="https://github.com/marketplace/actions/shopguard-storefront-ci-gate" target="_blank" rel="noopener">GH Action</a> ·
-            <a href="https://buy.polar.sh/polar_cl_bvDmKzeX4StvPgnLHBBUElquVmM2W5SbQUVIQ0XWbAi" target="_blank" rel="noopener">CI Org ($49/mo)</a>
-          </p>
-        </div>
-        <div class="mini">
-          <h3>M2M x402 &amp; Official MCP Oracles</h3>
-          <p>Base Mainnet USDC HTTP 402 micropayment oracles ($0.015 NPI+OIG LEIE 84k rows, $0.020 Shopify ScriptTag) with Ed25519 receipts.</p>
-          <div class="price">$0.015–$0.020 USDC/call</div>
-          <p style="margin-top:8px;">
-            <a href="https://m2m-x402-oracles.godparticle.workers.dev/llms.txt" target="_blank" rel="noopener">Live Worker</a> ·
-            <a href="https://glama.ai/mcp/connectors/io.github.GodParticle72774/m2m-x402-oracles" target="_blank" rel="noopener">Glama MCP</a> ·
-            <a href="https://github.com/GodParticle72774/m2m-x402-oracles" target="_blank" rel="noopener">MIT Repo</a>
-          </p>
-        </div>
-        <div class="mini">
-          <h3>Apify Store (9 Zero-Proxy PPE + MCP Actors)</h3>
-          <p>GovCon SAM.gov/USAspending/Grants, SEC EDGAR Filings, NPI+OIG LEIE, OFAC SDN Sanctions, Domain SPF/DMARC, Shopify App &amp; Sunset Intel, Policy Gate, Agent Shield.</p>
-          <div class="price">$0.002–$0.005/event PPE</div>
-          <p style="margin-top:8px;">
-            <a href="https://apify.com/godparticle" target="_blank" rel="noopener">Browse All Actors on Apify</a>
-          </p>
-        </div>
-        <div class="mini">
-          <h3>RapidAPI, Zyla &amp; Postman Edge APIs</h3>
-          <p>Sub-10ms Cloudflare Worker compliance APIs for US 2026 Form 1099 thresholds and Shopify storefront sunset audits.</p>
-          <div class="price">Free tier · $19–$79/mo</div>
-          <p style="margin-top:8px;">
-            <a href="https://rapid-zyla-edge-api.godparticle.workers.dev/llms.txt" target="_blank" rel="noopener">API Spec</a> ·
-            <a href="https://www.postman.com/godparticle72774-8039174/godparticle-2026-compliance-apis/overview" target="_blank" rel="noopener">Postman Collections</a>
-          </p>
-        </div>
-        <div class="mini">
-          <h3>TokenForge (Figma Community Paid Plugin)</h3>
-          <p>Zero-egress Figma plugin exporting Variables &amp; Styles to Tailwind CSS v4 <code>@theme</code> OKLCH, W3C DTCG <code>.tokens.json</code>, TypeScript, and WCAG 2.2 contrast auto-fix.</p>
-          <div class="price">Free 10-token preview · $12 one-time</div>
-          <p style="margin-top:8px;">
-            <a href="https://www.figma.com/community/plugin/1712911881672639759" target="_blank" rel="noopener">Figma Community</a> ·
-            <a href="https://github.com/GodParticle72774/tokenforge-tailwind-v4-figma" target="_blank" rel="noopener">Docs &amp; Issues</a>
-          </p>
-        </div>
-        <div class="mini">
-          <h3>Policy Shield CI GitHub Action</h3>
-          <p>Deterministic pull-request gate scanning AGENTS.md, SKILL.md, mcp.json, and repo diffs for leaked secrets and prompt-injection patterns.</p>
-          <div class="price">MIT Free · Pro Team/Org</div>
-          <p style="margin-top:8px;">
-            <a href="https://github.com/marketplace/actions/policy-shield-pr-gate" target="_blank" rel="noopener">GitHub Marketplace</a> ·
-            <a href="https://github.com/GodParticle72774/policy-shield-action" target="_blank" rel="noopener">Source Repo</a>
-          </p>
-        </div>
-      </div>
-    </section>
-
+    <p class="label">03 / More tools</p>
+    <section class="card"><h2>Desktop, browser and design</h2>
+    <p>DockPack LocalVault runs offline on Windows (Microsoft Store 9NQ0N96R7HM1). Frostline tracks refrigerant leaks in Chrome and Edge.</p>
+    <div class="links"><a href="https://github.com/GodParticle72774/frostline-privacy">Frostline privacy</a><a href="https://github.com/GodParticle72774/tokenforge-tailwind-v4-figma">TokenForge for Figma</a><a href="https://godparticle72774.itch.io/godparticle-godot-touch-gesture-recorder-pro">Touch Gesture Recorder for Godot</a><a href="https://github.com/GodParticle72774/policy-shield-action">Policy Shield CI</a><a href="https://rapid-zyla-edge-api.godparticle.workers.dev/llms.txt">Edge API guide</a></div></section>
     <section class="card">
       <h2>Technical FAQ</h2>
       <p><strong>Why do sub-$2,000 TY2026 Form 1099-NEC filings create a CF/SF dead-zone?</strong><br>
@@ -347,8 +273,9 @@ fetch("https://api.lemonsqueezy.com/v1/licenses/validate", { method: "POST" });<
       <span style="color:var(--muted);">No. This page enforces <code>Content-Security-Policy: connect-src 'none'</code> so every check executes strictly in local browser memory with zero network egress.</span></p>
     </section>
 
+    </main>
     <footer>
-      <strong>Notice (IRS Circular 230 &amp; Engineering Disclaimer):</strong> These open-source validators and datasets are deterministic software engineering tools based on published 2026–2027 IRS, state, and platform documentation. They do not constitute tax, legal, or accounting advice; verify filings with a licensed CPA or counsel. Built by M.A.B. (GodParticle) · <a href="https://rapid-zyla-edge-api.godparticle.workers.dev/privacy" target="_blank" rel="noopener">Privacy</a>.
+      <strong>Notice (IRS Circular 230 &amp; Engineering Disclaimer):</strong> These open-source validators and datasets are deterministic software engineering tools based on published 2026–2027 IRS, state, and platform documentation. They do not constitute tax, legal, or accounting advice; verify filings with a licensed CPA or counsel. Built by Andrew Brannan · <a href="https://rapid-zyla-edge-api.godparticle.workers.dev/privacy" target="_blank" rel="noopener">Privacy</a>.
     </footer>
   </div>
 
@@ -478,7 +405,7 @@ fetch("https://api.lemonsqueezy.com/v1/licenses/validate", { method: "POST" });<
     }
 
     function loadShopSample() {
-      document.getElementById('shopInput').value = "asyncLoad('https://cdn.yotpo.com/loader.js');\n{% include 'checkout.liquid' %}\nhttps://checkout.lemonsqueezy.com/buy/abc123";
+      document.getElementById('shopInput').value = "asyncLoad('/assets/yotpo.js');\n{% include 'checkout.liquid' %}\nverifyWebhook('X-Signature')";
       runShop();
     }
 
