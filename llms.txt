@@ -7,7 +7,7 @@ Browser previews run locally. Hosted MCP services process requests remotely. Use
 ## Official MCP Registry
 - io.github.GodParticle72774/m2m-x402-oracles@2.0.0 · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fm2m-x402-oracles/versions/2.0.0
 - io.github.GodParticle72774/w2-obbba-mcp@1.0.0 · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fw2-obbba-mcp/versions/1.0.0
-- io.github.GodParticle72774/ec01-1099-mcp@1.0.0 · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fec01-1099-mcp/versions/1.0.0
+- io.github.GodParticle72774/ec01-1099-mcp@1.1.0 · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fec01-1099-mcp/versions/1.1.0
 
 ## Cloudflare Worker v2.0.0 · MCP 2026-07-28 Streamable HTTP
 https://m2m-x402-oracles.godparticle.workers.dev/mcp
@@ -18,7 +18,7 @@ Ed25519 clearance receipts. Access via x402 Base mainnet USDC or Polar credits.
 - gp-agent-chassis==1.0.0 · https://pypi.org/project/gp-agent-chassis/
 - w2-obbba-2026==1.0.0 · https://pypi.org/project/w2-obbba-2026/
 - w2-obbba-mcp==1.0.0 · https://pypi.org/project/w2-obbba-mcp/
-- ec01-1099-mcp==1.0.0 · https://pypi.org/project/ec01-1099-mcp/
+- ec01-1099-mcp==1.1.0 · https://pypi.org/project/ec01-1099-mcp/
 
 ## GodParticle.shopguard-vscode 1.1.0
 https://open-vsx.org/extension/GodParticle/shopguard-vscode
@@ -55,3 +55,22 @@ https://github.com/GodParticle72774/irs-iris-1099-ci-action
 - frostline · https://buy.polar.sh/polar_cl_mhJXFYxyxU35nNvVqSqvQFlkKbcarzLeHGWFE1vXC0C
 - universal-credits · https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv
 - w2-obbba-mcp · https://buy.polar.sh/polar_cl_OKqtpKZTQT5T0zOWenEMhztfdBYkpKKdfVqDt41tbuN
+- cert-airlock-100 · https://buy.polar.sh/polar_cl_KQGTQ8JO2nPjREZ4B990bMPeLZgVdDIQl71243HQw10
+- cert-airlock-100-team · https://buy.polar.sh/polar_cl_A67FKIdvXK4HuZzjXoPMh9JAQpLzQ1FqSPe1F0Q1zAr
+- cert-airlock-100-org · https://buy.polar.sh/polar_cl_dt2ivAiXeC2ndbyvtEeDFA1QZSDxvAbT3Zy3m1nqAak
+
+## MCP tools by server
+- m2m-x402-oracles · npi_oig_verify, npi_oig_batch_10, shopguard_scripttag_audit
+- godparticle-compliance-edge-api · listTax2026Jurisdictions, evaluateTax2026Payee, batchTriageTax2026, listDeprecatedShopifyScriptTags, scanShopifyStore
+- shopguard-mcp · shopguard_audit_scripttags_2027, shopguard_audit_lemon_squeezy_migration, shopguard_audit_gmc_feed, shopguard_audit_wcag22
+- w2-obbba-mcp · w2_calc_flsa_overtime_tt, w2_lookup_ttoc_14b, w2_validate_tips_tp, w2_validate_trump_account_ta, w2_preflight_single, w2_audit_batch_csv, w2_reconcile_w3_workpaper
+- ec01-1099-mcp · nec_lookup_threshold, nec_evaluate_filing, nec_check_cfsf_dead_zone, nec_missouri_143_591, iris_preflight, iris_lookup_federal_baseline, nec_preview, nec_audit_batch, pfml_rate_lookup, pfml_wage_cap, pfml_employee_share, pfml_employer_share, pfml_quarter_tieout, nec_withholding_check
+- cert-airlock-100 · cert_parse_pem, cert_validity_policy, cert_chain_and_hostname, cert_audit_k8s_and_terraform, cert_audit_acme_timers, cert_audit_ct_log_snapshot, cert_audit_bimi_svg, cert_audit_fleet_batch, cert_export_sarif_and_inventory
+
+## x402 endpoints
+- https://m2m-x402-oracles.godparticle.workers.dev/v1/x402/npi-oig-verify
+- https://m2m-x402-oracles.godparticle.workers.dev/v1/x402/npi-oig-batch-10
+- https://m2m-x402-oracles.godparticle.workers.dev/v1/x402/shopguard-scripttag-audit
+
+- ec02-einvoice · gp-einvoice-mcp 1.0.0 (staged) · 1–3 XML files offline · https://buy.polar.sh/polar_cl_40m79tpISG59gkVHzXe90THQ1tIhiUhAtGfvm476Kk8
+- Tools · einvoice_extract_pdf, einvoice_validate, einvoice_check_totals, einvoice_check_identifiers, einvoice_de_mandate_check, einvoice_batch_audit

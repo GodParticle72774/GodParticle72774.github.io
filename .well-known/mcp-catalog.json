@@ -5,7 +5,10 @@
     "meter_id": "e40570bd-9295-4fa9-b5a4-14329df42591",
     "meter_event_name": "mcp_tool_call",
     "meter_units_field": "units",
-    "checkout_url": "https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv"
+    "checkout_url": "https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv",
+    "credits_benefit_id": "4034848d-fc3c-4fab-b9a9-1cd146fc277f",
+    "universal_api_key_benefit_id": "607cb3e9-ff18-42bd-a315-b1c3f5730880",
+    "key_prefix": "GPAPI"
   },
   "mcp": [
     {
@@ -102,16 +105,22 @@
         "iris_preflight",
         "iris_lookup_federal_baseline",
         "nec_preview",
-        "nec_audit_batch"
+        "nec_audit_batch",
+        "pfml_rate_lookup",
+        "pfml_wage_cap",
+        "pfml_employee_share",
+        "pfml_employer_share",
+        "pfml_quarter_tieout",
+        "nec_withholding_check"
       ],
       "paid": [
         "nec_audit_batch"
       ],
-      "checkout": null,
+      "checkout": "https://buy.polar.sh/polar_cl_gsz9TMlxqXOV3wIUFpUNJKu8BcwPqm9dpYkft0GjCxO",
       "meter_checkout": "https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv",
       "registry_id": "io.github.GodParticle72774/ec01-1099-mcp",
-      "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fec01-1099-mcp/versions/1.0.0",
-      "version": "1.0.0"
+      "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fec01-1099-mcp/versions/1.1.0",
+      "version": "1.1.0"
     },
     {
       "name": "cert-airlock-100",
@@ -136,8 +145,39 @@
         "cert_audit_fleet_batch",
         "cert_export_sarif_and_inventory"
       ],
-      "checkout": null,
+      "checkout": "https://buy.polar.sh/polar_cl_KQGTQ8JO2nPjREZ4B990bMPeLZgVdDIQl71243HQw10",
+      "team_checkout": "https://buy.polar.sh/polar_cl_A67FKIdvXK4HuZzjXoPMh9JAQpLzQ1FqSPe1F0Q1zAr",
+      "org_checkout": "https://buy.polar.sh/polar_cl_dt2ivAiXeC2ndbyvtEeDFA1QZSDxvAbT3Zy3m1nqAak",
+      "benefit_id": "223e1df6-2ab0-475e-98c4-b6314369cdfd",
+      "team_benefit_id": "eeb501e6-fb1c-4ea5-aa3a-8319ca03da9b",
+      "org_benefit_id": "1e0587db-a062-4831-9022-3582ff4f3c84",
       "meter_checkout": "https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv"
+    },
+    {
+      "name": "gp-einvoice-mcp",
+      "slug": "ec02-einvoice",
+      "version": "1.0.0",
+      "status": "staged",
+      "tools": [
+        "einvoice_extract_pdf",
+        "einvoice_validate",
+        "einvoice_check_totals",
+        "einvoice_check_identifiers",
+        "einvoice_de_mandate_check",
+        "einvoice_batch_audit"
+      ],
+      "registry_id": "io.github.GodParticle72774/gp-einvoice-mcp",
+      "checkout_url": "https://buy.polar.sh/polar_cl_40m79tpISG59gkVHzXe90THQ1tIhiUhAtGfvm476Kk8",
+      "url": "/playgrounds/einvoice/",
+      "checkout": "https://buy.polar.sh/polar_cl_40m79tpISG59gkVHzXe90THQ1tIhiUhAtGfvm476Kk8",
+      "meter_checkout": "https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv",
+      "protocol": "2026-07-28",
+      "transport": [
+        "stdio"
+      ],
+      "paid": [
+        "einvoice_batch_audit"
+      ]
     }
   ],
   "cli": [
@@ -183,6 +223,11 @@
       "package": "cert-airlock-100",
       "registry": "pypi",
       "status": "staged"
+    },
+    {
+      "package": "gp-einvoice-mcp",
+      "registry": "pypi",
+      "status": "staged"
     }
   ],
   "github_actions": [
@@ -219,18 +264,6 @@
       "version": "1.1.0",
       "open_vsx_version": "1.1.0",
       "marketplace_version": "1.1.0"
-    },
-    {
-      "id": "GodParticle.w2-obbba-mcp",
-      "status": "staged"
-    },
-    {
-      "id": "GodParticle.ec01-1099-mcp",
-      "status": "staged"
-    },
-    {
-      "id": "GodParticle.cert-airlock-100",
-      "status": "staged"
     }
   ],
   "apify": [
@@ -433,7 +466,11 @@
     "ci-org": "https://buy.polar.sh/polar_cl_bvDmKzeX4StvPgnLHBBUElquVmM2W5SbQUVIQ0XWbAi",
     "frostline": "https://buy.polar.sh/polar_cl_mhJXFYxyxU35nNvVqSqvQFlkKbcarzLeHGWFE1vXC0C",
     "universal-credits": "https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv",
-    "w2-obbba-mcp": "https://buy.polar.sh/polar_cl_OKqtpKZTQT5T0zOWenEMhztfdBYkpKKdfVqDt41tbuN"
+    "w2-obbba-mcp": "https://buy.polar.sh/polar_cl_OKqtpKZTQT5T0zOWenEMhztfdBYkpKKdfVqDt41tbuN",
+    "ec02-einvoice": "https://buy.polar.sh/polar_cl_40m79tpISG59gkVHzXe90THQ1tIhiUhAtGfvm476Kk8",
+    "cert-airlock-100": "https://buy.polar.sh/polar_cl_KQGTQ8JO2nPjREZ4B990bMPeLZgVdDIQl71243HQw10",
+    "cert-airlock-100-team": "https://buy.polar.sh/polar_cl_A67FKIdvXK4HuZzjXoPMh9JAQpLzQ1FqSPe1F0Q1zAr",
+    "cert-airlock-100-org": "https://buy.polar.sh/polar_cl_dt2ivAiXeC2ndbyvtEeDFA1QZSDxvAbT3Zy3m1nqAak"
   },
   "x402": [
     "https://m2m-x402-oracles.godparticle.workers.dev/v1/x402/npi-oig-verify",

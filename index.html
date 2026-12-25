@@ -149,14 +149,15 @@
       <p class="muted">Choose a versioned server definition to configure your client.</p>
       <ul><li><span><a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fm2m-x402-oracles/versions/2.0.0">io.github.GodParticle72774/m2m-x402-oracles</a></span><small>2.0.0</small></li>
 <li><span><a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fw2-obbba-mcp/versions/1.0.0">io.github.GodParticle72774/w2-obbba-mcp</a></span><small>1.0.0</small></li>
-<li><span><a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fec01-1099-mcp/versions/1.0.0">io.github.GodParticle72774/ec01-1099-mcp</a></span><small>1.0.0</small></li>
+<li><span><a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fec01-1099-mcp/versions/1.1.0">io.github.GodParticle72774/ec01-1099-mcp</a></span><small>1.1.0</small></li>
 </ul></section>
       <section class="card"><h2>Local tax tools</h2>
       <p class="muted">PyPI · Shared runtime, W-2 rules and two MCP servers</p>
       <ul><li><span><a href="https://pypi.org/project/gp-agent-chassis/">gp-agent-chassis</a></span><small>1.0.0</small></li>
 <li><span><a href="https://pypi.org/project/w2-obbba-2026/">w2-obbba-2026</a></span><small>1.0.0</small></li>
 <li><span><a href="https://pypi.org/project/w2-obbba-mcp/">w2-obbba-mcp</a></span><small>1.0.0</small></li>
-<li><span><a href="https://pypi.org/project/ec01-1099-mcp/">ec01-1099-mcp</a></span><small>1.0.0</small></li>
+<li><span><a href="https://pypi.org/project/ec01-1099-mcp/">ec01-1099-mcp</a></span><small>1.1.0</small></li>
+<li id="ec02-einvoice"><a href="/playgrounds/einvoice/">gp-einvoice-mcp · XML preview</a><small>1.0.0 staged</small></li><li><a href="/playgrounds/ec01/">EC-01 preview</a> · <a href="/playgrounds/cert-airlock-100/">CertAirlock preview</a></li>
 </ul>
       <code>pip install w2-obbba-mcp ec01-1099-mcp</code></section>
       <section class="card"><h2>ShopGuard</h2>
@@ -439,6 +440,7 @@ import "@lemonsqueezy/lemonsqueezy.js";</textarea>
     }
 
     runNec();
+    if (location.hash === '#tshopify') switchTab('tshopify', document.querySelector('[data-tab="tshopify"]'));
     if (location.hash === '#t1099da') {
       switchTab('t1099da', document.querySelector('[data-tab="t1099da"]'));
     }
