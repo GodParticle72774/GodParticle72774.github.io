@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status_basis": "Public listings checked 2026-12-22. Staged entries are unpublished.",
+  "status_basis": "Live releases through 2026-12-25",
   "polar_universal_credits": {
     "meter_id": "e40570bd-9295-4fa9-b5a4-14329df42591",
     "meter_event_name": "mcp_tool_call",
@@ -47,22 +47,6 @@
       ]
     },
     {
-      "name": "shopguard-mcp",
-      "status": "staged",
-      "protocol": "2026-07-28",
-      "transport": [
-        "stdio"
-      ],
-      "tools": [
-        "shopguard_audit_scripttags_2027",
-        "shopguard_audit_lemon_squeezy_migration",
-        "shopguard_audit_gmc_feed",
-        "shopguard_audit_wcag22"
-      ],
-      "checkout": "https://buy.polar.sh/polar_cl_SiC0WSswTPE6iMBmcb4iJEU5Q0h7LzfCLCPuV14vphh",
-      "meter_checkout": "https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv"
-    },
-    {
       "name": "w2-obbba-mcp",
       "status": "live_recorded",
       "protocol": "2026-07-28",
@@ -86,8 +70,8 @@
       "checkout": "https://buy.polar.sh/polar_cl_OKqtpKZTQT5T0zOWenEMhztfdBYkpKKdfVqDt41tbuN",
       "meter_checkout": "https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv",
       "registry_id": "io.github.GodParticle72774/w2-obbba-mcp",
-      "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fw2-obbba-mcp/versions/1.0.0",
-      "version": "1.0.0"
+      "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fw2-obbba-mcp/versions/1.0.1",
+      "version": "1.0.1"
     },
     {
       "name": "ec01-1099-mcp",
@@ -119,12 +103,12 @@
       "checkout": "https://buy.polar.sh/polar_cl_gsz9TMlxqXOV3wIUFpUNJKu8BcwPqm9dpYkft0GjCxO",
       "meter_checkout": "https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv",
       "registry_id": "io.github.GodParticle72774/ec01-1099-mcp",
-      "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fec01-1099-mcp/versions/1.1.0",
-      "version": "1.1.0"
+      "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fec01-1099-mcp/versions/1.2.0",
+      "version": "1.2.0"
     },
     {
       "name": "cert-airlock-100",
-      "status": "staged",
+      "status": "live_recorded",
       "protocol": "2026-07-28",
       "transport": [
         "stdio",
@@ -151,13 +135,16 @@
       "benefit_id": "223e1df6-2ab0-475e-98c4-b6314369cdfd",
       "team_benefit_id": "eeb501e6-fb1c-4ea5-aa3a-8319ca03da9b",
       "org_benefit_id": "1e0587db-a062-4831-9022-3582ff4f3c84",
-      "meter_checkout": "https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv"
+      "meter_checkout": "https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv",
+      "version": "1.0.0",
+      "registry_id": "io.github.GodParticle72774/cert-airlock-100",
+      "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fcert-airlock-100/versions/1.0.0"
     },
     {
       "name": "gp-einvoice-mcp",
       "slug": "ec02-einvoice",
       "version": "1.0.0",
-      "status": "staged",
+      "status": "live_recorded",
       "tools": [
         "einvoice_extract_pdf",
         "einvoice_validate",
@@ -177,57 +164,66 @@
       ],
       "paid": [
         "einvoice_batch_audit"
-      ]
+      ],
+      "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fgp-einvoice-mcp/versions/1.0.0"
     }
   ],
   "cli": [
     {
       "package": "irs-1099-2026",
       "registry": "pypi",
-      "status": "live_recorded"
+      "status": "live_recorded",
+      "version": "1.0.0",
+      "url": "https://pypi.org/project/irs-1099-2026/1.0.0/"
     },
     {
       "package": "shopguard-cli",
       "registry": "npm",
-      "status": "live_recorded"
+      "status": "live_recorded",
+      "version": "1.2.0",
+      "url": "https://registry.npmjs.org/shopguard-cli/1.2.0"
     },
     {
       "package": "gp-agent-chassis",
       "registry": "pypi",
       "status": "live_recorded",
-      "version": "1.0.0",
-      "url": "https://pypi.org/project/gp-agent-chassis/"
+      "version": "1.0.1",
+      "url": "https://pypi.org/project/gp-agent-chassis/1.0.1/"
     },
     {
       "package": "w2-obbba-2026",
       "registry": "pypi",
       "status": "live_recorded",
-      "version": "1.0.0",
-      "url": "https://pypi.org/project/w2-obbba-2026/"
+      "version": "1.0.1",
+      "url": "https://pypi.org/project/w2-obbba-2026/1.0.1/"
     },
     {
       "package": "w2-obbba-mcp",
       "registry": "pypi",
       "status": "live_recorded",
-      "version": "1.0.0",
-      "url": "https://pypi.org/project/w2-obbba-mcp/"
+      "version": "1.0.1",
+      "url": "https://pypi.org/project/w2-obbba-mcp/1.0.1/"
     },
     {
       "package": "ec01-1099-mcp",
       "registry": "pypi",
       "status": "live_recorded",
-      "version": "1.0.0",
-      "url": "https://pypi.org/project/ec01-1099-mcp/"
+      "version": "1.2.0",
+      "url": "https://pypi.org/project/ec01-1099-mcp/1.2.0/"
     },
     {
       "package": "cert-airlock-100",
       "registry": "pypi",
-      "status": "staged"
+      "status": "live_recorded",
+      "version": "1.0.0",
+      "url": "https://pypi.org/project/cert-airlock-100/1.0.0/"
     },
     {
       "package": "gp-einvoice-mcp",
       "registry": "pypi",
-      "status": "staged"
+      "status": "live_recorded",
+      "version": "1.0.0",
+      "url": "https://pypi.org/project/gp-einvoice-mcp/1.0.0/"
     }
   ],
   "github_actions": [
@@ -245,14 +241,6 @@
       "name": "irs-iris-1099-ci-action",
       "url": "https://github.com/GodParticle72774/irs-iris-1099-ci-action",
       "status": "live_recorded"
-    },
-    {
-      "name": "2026 W-2 OBBBA Audit Gate",
-      "status": "staged"
-    },
-    {
-      "name": "CertAirlock-100 SC-081v3 TLS Gate",
-      "status": "staged"
     }
   ],
   "vscode": [
@@ -261,9 +249,9 @@
       "status": "live_recorded",
       "marketplace": "https://marketplace.visualstudio.com/items?itemName=GodParticle.shopguard-vscode",
       "open_vsx": "https://open-vsx.org/extension/GodParticle/shopguard-vscode",
-      "version": "1.1.0",
-      "open_vsx_version": "1.1.0",
-      "marketplace_version": "1.1.0"
+      "version": "1.2.0",
+      "open_vsx_version": "1.2.0",
+      "marketplace_version": "1.2.0"
     }
   ],
   "apify": [
@@ -410,51 +398,6 @@
       "standby_mcp": "https://godparticle--shopify-sunset-lead-finder.apify.actor/mcp",
       "webServerMcpPath": "/mcp",
       "openapi": "3.1"
-    },
-    {
-      "name": "w2-obbba-mcp",
-      "status": "staged",
-      "path": "/mcp",
-      "tools": [
-        "w2_calc_flsa_overtime_tt",
-        "w2_lookup_ttoc_14b",
-        "w2_validate_tips_tp",
-        "w2_validate_trump_account_ta",
-        "w2_preflight_single",
-        "w2_audit_batch_csv",
-        "w2_reconcile_w3_workpaper"
-      ]
-    },
-    {
-      "name": "ec01-1099-mcp",
-      "status": "staged",
-      "path": "/mcp",
-      "tools": [
-        "nec_lookup_threshold",
-        "nec_evaluate_filing",
-        "nec_check_cfsf_dead_zone",
-        "nec_missouri_143_591",
-        "iris_preflight",
-        "iris_lookup_federal_baseline",
-        "nec_preview",
-        "nec_audit_batch"
-      ]
-    },
-    {
-      "name": "cert-airlock-100",
-      "status": "staged",
-      "path": "/mcp",
-      "tools": [
-        "cert_parse_pem",
-        "cert_validity_policy",
-        "cert_chain_and_hostname",
-        "cert_audit_k8s_and_terraform",
-        "cert_audit_acme_timers",
-        "cert_audit_ct_log_snapshot",
-        "cert_audit_bimi_svg",
-        "cert_audit_fleet_batch",
-        "cert_export_sarif_and_inventory"
-      ]
     }
   ],
   "polar": {
@@ -476,5 +419,10 @@
     "https://m2m-x402-oracles.godparticle.workers.dev/v1/x402/npi-oig-verify",
     "https://m2m-x402-oracles.godparticle.workers.dev/v1/x402/npi-oig-batch-10",
     "https://m2m-x402-oracles.godparticle.workers.dev/v1/x402/shopguard-scripttag-audit"
-  ]
+  ],
+  "skills": {
+    "repository": "https://github.com/GodParticle72774/compliance-agent-skills",
+    "manifest": "gemini-extension.json",
+    "license": "MIT"
+  }
 }
