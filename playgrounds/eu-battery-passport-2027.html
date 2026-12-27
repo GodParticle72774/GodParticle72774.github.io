@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>EU Battery Passport (Reg. 2023/1542) JSON-LD &amp; GS1 GTIN Auditor · GodParticle</title>
+<link rel="canonical" href="https://godparticle.dev/playgrounds/eu-battery-passport-2027.html">
+<style>
+  /* Apple HIG + Material 3 Layout + Fluent 2 + IBM Carbon 2x Spacing */
+  :root{color-scheme:dark light;--sp-3:8px;--sp-4:12px;--sp-5:16px;--sp-6:24px;--sp-7:32px;--sp-9:48px;--surface:#0c1117;--surface-1:#141b24;--surface-2:#1b2430;--surface-code:#090d12;--outline:#2b3847;--outline-strong:#3d4f63;--text:#eef3f8;--muted:#9eb0c2;--ok:#34d399;--ok-fill:#0f6b53;--warn:#f59e0b;--bad:#f87171;--primary:#4f9cff;--primary-fill:#1f5fcc;--shadow:0 1px 2px rgba(0,0,0,.28),0 4px 12px rgba(0,0,0,.16)}
+  @media(prefers-color-scheme:light){:root{--surface:#f7f9fc;--surface-1:#ffffff;--surface-2:#eef2f7;--surface-code:#f1f5f9;--outline:#d5dee8;--outline-strong:#aebdcb;--text:#111827;--muted:#4b5c6e;--ok:#047857;--ok-fill:#047857;--warn:#b45309;--bad:#b91c1c;--primary:#0f56c9;--primary-fill:#0f56c9;--shadow:0 1px 2px rgba(15,23,42,.06),0 4px 12px rgba(15,23,42,.05)}}
+  *{box-sizing:border-box}
+  body{margin:0;padding:var(--sp-7) var(--sp-7) var(--sp-9);background:var(--surface);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable","Segoe UI",system-ui,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  main{max-width:880px;margin:0 auto}
+  small{font:600 12px/1.4 ui-monospace,"SF Mono",Consolas,monospace;letter-spacing:.08em;color:var(--ok);text-transform:uppercase}
+  h1{margin:var(--sp-3) 0 var(--sp-4);font-size:clamp(1.65rem,4vw,2.35rem);line-height:1.12;letter-spacing:-.03em}
+  .lead{color:var(--muted);margin:0 0 var(--sp-6);max-width:68ch}
+  .card{background:var(--surface-1);border:1px solid var(--outline);border-radius:12px;padding:var(--sp-6);margin-bottom:var(--sp-6);box-shadow:var(--shadow)}
+  label{display:block;margin-bottom:var(--sp-3)}
+  textarea,select{width:100%;padding:var(--sp-4);border-radius:8px;border:1px solid var(--outline-strong);background:var(--surface-code);color:var(--text);font:13px/1.5 ui-monospace,"SF Mono",Consolas,monospace}
+  select{min-height:44px;margin-bottom:var(--sp-4);max-width:320px}
+  textarea{min-height:200px;resize:vertical}
+  .row{display:flex;flex-wrap:wrap;gap:var(--sp-4);margin:var(--sp-5) 0}
+  button,.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:var(--sp-3) var(--sp-5);border-radius:8px;border:1px solid var(--outline-strong);background:var(--surface-2);color:var(--text);font:600 14px/1.2 inherit;cursor:pointer;text-decoration:none;transition:border-color 140ms ease,transform 140ms ease}
+  button:hover,.pill:hover{border-color:var(--primary);transform:translateY(-1px)}
+  :focus-visible{outline:2px solid var(--ok);outline-offset:3px}
+  .primary{background:var(--primary-fill);border-color:var(--primary);color:#fff}
+  .accent{background:var(--ok-fill);border-color:var(--ok);color:#fff}
+  pre{background:var(--surface-code);border:1px solid var(--outline);border-radius:8px;padding:var(--sp-5);overflow-x:auto;font:13px/1.5 ui-monospace,"SF Mono",Consolas,monospace;white-space:pre-wrap;margin:0}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:var(--sp-4)}
+  th,td{padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--outline);text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  code{font:13px ui-monospace,"SF Mono",Consolas,monospace;padding:1px 5px;border-radius:4px;background:var(--surface-2)}
+  .ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}.warn{color:var(--warn);font-weight:700}
+  .tiers{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-4);font-size:13.5px;color:var(--muted);margin-top:var(--sp-4)}
+  .note{font-size:12.5px;color:var(--muted);margin-top:var(--sp-4)}
+  @media(max-width:839px){body{padding:var(--sp-6) var(--sp-6) var(--sp-9)}}
+  @media(max-width:599px){body{padding:var(--sp-5) var(--sp-5) var(--sp-7)}.card{padding:var(--sp-5)}button,.pill,select{width:100%;max-width:none}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <small>godparticle.dev · 100% Deterministic · Zero LLM · Zero Cloud Upload · connect-src 'none'</small>
+  <h1>EU Battery Passport (Reg. 2023/1542) JSON-LD &amp; GS1 GTIN Auditor</h1>
+  <p class="lead">Audits JSON-LD battery passports locally against <strong>Regulation (EU) 2023/1542</strong> (effective <strong>Feb 18, 2027</strong>): <code>@context</code>, <code>EV</code> / <code>LMT</code> / <code>INDUSTRIAL_GT_2KWH</code> (<code>&gt; 2.0 kWh</code>), 3-tier access-group leak checks (<code>public</code> / <code>legitimate_interest</code> / <code>notified_bodies</code>), Art. 7 carbon-footprint lifecycle stage tie-out, and <strong>GS1 GTIN-14</strong> Mod-10 check digit.</p>
+  <div class="card">
+    <label for="tier"><strong>Access Group Tier</strong>:</label>
+    <select id="tier">
+      <option value="public">public (QR consumer view)</option>
+      <option value="legitimate_interest">legitimate_interest (repair / repurposer)</option>
+      <option value="notified_bodies">notified_bodies (market surveillance)</option>
+    </select>
+    <label for="bpIn"><strong>JSON-LD Battery Passport</strong> (synthetic test data only):</label>
+    <textarea id="bpIn" spellcheck="false"></textarea>
+    <div class="row">
+      <button id="brokenBtn" class="accent" type="button">Load Broken 2027 Sample</button>
+      <button id="okBtn" type="button">Load Compliant Sample</button>
+      <button id="run" class="primary" type="button">Audit Passport Locally</button>
+      <button id="clear" type="button">Clear</button>
+    </div>
+    <div id="out"><pre>Click "Load Broken 2027 Sample" or "Load Compliant Sample" to audit Regulation (EU) 2023/1542 locally.</pre></div>
+  </div>
+  <div class="card">
+    <strong>Pay Once for 2027 Ruleset · 4-Tier Ladder:</strong>
+    <div class="tiers">
+      <span><strong>Free Preview:</strong> Single JSON-LD in browser</span> ·
+      <a class="pill" href="https://skillhq.dev/skills/godparticle72774/eu-battery-passport-2027-pack" target="_blank" rel="noopener">Offline Pack ($19 SkillHQ)</a>
+      <a class="pill" href="https://payhip.com/b/kwZar" target="_blank" rel="noopener">All 10 Packs ($149 Pro Pass)</a>
+      <a class="pill" href="https://buy.polar.sh/polar_cl_R9mWjGaIgxE4mZVwkOIZgGTtsJwEElGrzOvmp4DKuj0?utm_source=godparticle_dev&amp;utm_medium=playground" target="_blank" rel="noopener">5-Seat Team Pack ($299 Polar)</a>
+      <a class="pill" href="/">Back to godparticle.dev</a>
+    </div>
+    <p class="note">Deterministic technical validation software only — not legal, regulatory, or conformity assessment advice.</p>
+  </div>
+</main>
+<script>
+(function(){
+const CATS=['EV','LMT','INDUSTRIAL_GT_2KWH'],PUB=['uniqueIdentifier','batteryCategory','economicOperator','manufacturingPlace','manufacturingDate','ratedCapacityAh','ratedCapacityKwh','nominalVoltageV','expectedLifetimeCycles','batteryStatus'];
+const LEG=['stateOfHealthPct','remainingCapacityKwh','cycleCount','dismantlingManualRef'],NB=['euDeclarationOfConformityId','notifiedBodyId','testReportsRef'];
+const TIERS={public:{req:PUB,res:[...LEG,'negativeEventsCount',...NB]},legitimate_interest:{req:[...PUB,...LEG],res:NB},notified_bodies:{req:[...PUB,...LEG,...NB],res:[]}};
+const BROKEN={'@context':'https://www.w3.org/ns/credentials/v2','@type':'BatteryPassport',uniqueIdentifier:'urn:bp:eu:2027:001',batteryCategory:'INDUSTRIAL_GT_2KWH',economicOperator:{eori:'DE1234567890'},manufacturingPlace:{countryCode:'DE'},manufacturingDate:'2027-02-18',ratedCapacityAh:'100',ratedCapacityKwh:'1.8',nominalVoltageV:'48',expectedLifetimeCycles:'3000',batteryStatus:'Original',stateOfHealthPct:'98.5',euDeclarationOfConformityId:'DOC-2027-LEAK',gs1DigitalLink:'https://id.example.com/01/04012345678909/21/SER2027',carbonFootprint:{stages:{raw_material:'32.10',main_production:'24.50',distribution:'4.20',end_of_life:'1.20'},declared_total:'60.00'}};
+const COMPLIANT={'@context':'https://www.w3.org/ns/credentials/v2','@type':'BatteryPassport',uniqueIdentifier:'urn:bp:eu:2027:002',batteryCategory:'EV',economicOperator:{eori:'DE9876543210'},manufacturingPlace:{countryCode:'DE'},manufacturingDate:'2027-02-18',ratedCapacityAh:'220',ratedCapacityKwh:'77.4',nominalVoltageV:'400',expectedLifetimeCycles:'2500',batteryStatus:'Original',gs1DigitalLink:'https://id.example.com/01/04012345678901/21/EV2027A',carbonFootprint:{stages:{raw_material:'32.10',main_production:'24.50',distribution:'4.20',end_of_life:'1.20'},declared_total:'62.00'}};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'),el=id=>document.getElementById(id);
+function sc(v,k){if(typeof v==='boolean'||v==null)throw Error(k+' missing');const s=String(v).trim();if(!/^-?\d+(?:\.\d{1,4})?$/.test(s))throw Error(k+' invalid: '+v);const neg=s[0]==='-',[w,f='']=(neg?s.slice(1):s).split('.'),n=Number(w)*10000+Number((f+'0000').slice(0,4));return neg?-n:n;}
+const fmt=n=>(n<0?'-':'')+(Math.abs(n)/10000).toFixed(2);
+function mod10(g){const c=String(g||'').trim();if(!/^\d+$/.test(c)||![8,12,13,14].includes(c.length))return{ok:0,msg:'GTIN must be 8/12/13/14 digits'};let sum=0,p=c.slice(0,-1);for(let i=0;i<p.length;i++)sum+=Number(p[i])*((p.length-i)%2===1?3:1);const exp=String((10-(sum%10))%10),act=c.slice(-1);return{ok:exp===act,g14:c.padStart(14,'0'),exp,act};}
+function audit(p,tier){
+  if(!p||typeof p!=='object'||Array.isArray(p))throw Error('Passport must be a JSON-LD object.');
+  const sp=TIERS[tier],fn=[],add=(s,r,f,m)=>fn.push({s,r,f,m}),ctx=p['@context'],typ=p['@type'];
+  const ctxOk=(typeof ctx==='string'&&/^https?:\/\//.test(ctx))||(Array.isArray(ctx)&&ctx.length>0)||(ctx&&typeof ctx==='object'&&Object.keys(ctx).length>0);
+  if(!ctxOk)add('bad','ANX13-JSONLD-CTX','@context','Valid JSON-LD @context URI/list/object required');
+  if(!(Array.isArray(typ)?typ:[typ]).some(t=>t==='BatteryPassport'||t==='DigitalBatteryPassport'))add('bad','ANX13-JSONLD-TYPE','@type','@type must include BatteryPassport or DigitalBatteryPassport');
+  sp.req.forEach(f=>{if(p[f]==null||(typeof p[f]==='string'&&!p[f].trim()))add('bad','ANX13-REQ-FIELD',f,'Missing required '+tier+' field');});
+  sp.res.forEach(f=>{if(p[f]!=null)add('warn','ANX13-TIER-EXPOSURE',f,'Restricted field exposed in "'+tier+'" tier');});
+  if(p.batteryCategory&&!CATS.includes(p.batteryCategory))add('bad','ANX13-CATEGORY','batteryCategory','Must be EV, LMT, or INDUSTRIAL_GT_2KWH');
+  if(p.batteryCategory==='INDUSTRIAL_GT_2KWH'&&p.ratedCapacityKwh!==undefined&&sc(p.ratedCapacityKwh,'ratedCapacityKwh')<=20000)add('bad','ART77-IND-KWH','ratedCapacityKwh','INDUSTRIAL_GT_2KWH requires strictly > 2.0 kWh');
+  if(p.gs1DigitalLink){const m=String(p.gs1DigitalLink).match(/^https:\/\/[^/?#\s]+\/01\/(\d+)/i);if(!m)add('bad','GS1-AI01-MISSING','gs1DigitalLink','Must be https://.../01/<GTIN> URI');else{const g=mod10(m[1]);if(!g.ok)add('bad','GS1-AI01-MOD10','gs1DigitalLink',g.msg||('GTIN-14 '+g.g14+' mismatch: expected '+g.exp+', got '+g.act));else add('ok','GS1-AI01-VALID','gs1DigitalLink','Valid GTIN-14 '+g.g14+' (Mod-10 '+g.exp+')');}}
+  if(p.carbonFootprint&&typeof p.carbonFootprint==='object'){const cf=p.carbonFootprint,st=cf.stages||cf,sum=['raw_material','main_production','distribution','end_of_life'].reduce((a,k)=>a+sc(st[k]??0,k),0),decl=sc(cf.declared_total??cf.totalKgCo2ePerKwh??0,'declared_total');if(sum!==decl)add('bad','ART7-TIEOUT','carbonFootprint','Stage sum '+fmt(sum)+' != declared '+fmt(decl)+' kg CO2e/kWh');else add('ok','ART7-TIEOUT','carbonFootprint','Stages tie to '+fmt(decl)+' kg CO2e/kWh');}
+  return fn;
+}
+function run(){
+  const raw=el('bpIn').value.trim(),tier=el('tier').value;if(!raw){el('out').innerHTML='<pre class="warn">Paste JSON-LD first.</pre>';return;}
+  try{
+    const fn=audit(JSON.parse(raw),tier),er=fn.filter(x=>x.s==='bad').length,wn=fn.filter(x=>x.s==='warn').length;
+    let h='<p>'+(er?'<span class="bad">FAIL: '+er+' error(s)</span>':'<span class="ok">PASS: 0 errors</span>')+' · Tier leak warnings: <strong class="'+(wn?'warn':'ok')+'">'+wn+'</strong> · Tier: <code>'+esc(tier)+'</code></p><table><tr><th>Rule</th><th>Field</th><th>Finding</th></tr>';
+    fn.forEach(x=>h+='<tr><td><code>'+esc(x.r)+'</code></td><td><code>'+esc(x.f)+'</code></td><td class="'+x.s+'">'+esc(x.m)+'</td></tr>');
+    el('out').innerHTML=h+'</table>';
+  }catch(e){el('out').innerHTML='<pre class="bad">'+esc(e.message)+'</pre>';}
+}
+el('brokenBtn').onclick=()=>{el('tier').value='public';el('bpIn').value=JSON.stringify(BROKEN,null,2);run();};
+el('okBtn').onclick=()=>{el('tier').value='public';el('bpIn').value=JSON.stringify(COMPLIANT,null,2);run();};
+el('run').onclick=run;
+el('clear').onclick=()=>{el('bpIn').value='';el('out').innerHTML='<pre>Cleared.</pre>';};
+})();
+</script>
+</body>
+</html>

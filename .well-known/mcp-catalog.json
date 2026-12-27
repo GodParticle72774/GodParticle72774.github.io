@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status_basis": "Live releases through 2026-12-25",
+  "status_basis": "Live releases through 2026-12-27",
   "polar_universal_credits": {
     "meter_id": "e40570bd-9295-4fa9-b5a4-14329df42591",
     "meter_event_name": "mcp_tool_call",
@@ -13,7 +13,7 @@
   "mcp": [
     {
       "name": "m2m-x402-oracles",
-      "url": "https://m2m-x402-oracles.godparticle.workers.dev/mcp",
+      "url": "https://api.godparticle.dev/mcp",
       "status": "live_recorded",
       "tools": [
         "npi_oig_verify",
@@ -27,7 +27,7 @@
       "transport": [
         "streamable-http"
       ],
-      "discovery": "https://m2m-x402-oracles.godparticle.workers.dev/.well-known/mcp.json",
+      "discovery": "https://api.godparticle.dev/.well-known/mcp.json",
       "receipts": "Ed25519",
       "access": [
         "x402 USDC on Base",
@@ -95,7 +95,8 @@
         "pfml_employee_share",
         "pfml_employer_share",
         "pfml_quarter_tieout",
-        "nec_withholding_check"
+        "nec_withholding_check",
+        "roth_catchup_2027_audit"
       ],
       "paid": [
         "nec_audit_batch"
@@ -103,8 +104,8 @@
       "checkout": "https://buy.polar.sh/polar_cl_gsz9TMlxqXOV3wIUFpUNJKu8BcwPqm9dpYkft0GjCxO",
       "meter_checkout": "https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv",
       "registry_id": "io.github.GodParticle72774/ec01-1099-mcp",
-      "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fec01-1099-mcp/versions/1.2.0",
-      "version": "1.2.0"
+      "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fec01-1099-mcp/versions/1.3.0",
+      "version": "1.3.0"
     },
     {
       "name": "cert-airlock-100",
@@ -123,7 +124,11 @@
         "cert_audit_ct_log_snapshot",
         "cert_audit_bimi_svg",
         "cert_audit_fleet_batch",
-        "cert_export_sarif_and_inventory"
+        "cert_export_sarif_and_inventory",
+        "cert_audit_sc081v3_drift",
+        "cert_evaluate_acme_ari",
+        "cert_export_nist_cbom",
+        "cert_audit_chrome_p256_ca"
       ],
       "paid": [
         "cert_audit_fleet_batch",
@@ -136,14 +141,14 @@
       "team_benefit_id": "eeb501e6-fb1c-4ea5-aa3a-8319ca03da9b",
       "org_benefit_id": "1e0587db-a062-4831-9022-3582ff4f3c84",
       "meter_checkout": "https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "registry_id": "io.github.GodParticle72774/cert-airlock-100",
-      "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fcert-airlock-100/versions/1.0.0"
+      "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fcert-airlock-100/versions/1.1.0"
     },
     {
       "name": "gp-einvoice-mcp",
       "slug": "ec02-einvoice",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "live_recorded",
       "tools": [
         "einvoice_extract_pdf",
@@ -151,7 +156,10 @@
         "einvoice_check_totals",
         "einvoice_check_identifiers",
         "einvoice_de_mandate_check",
-        "einvoice_batch_audit"
+        "einvoice_batch_audit",
+        "einvoice_pl_ksef_fa3_validate",
+        "einvoice_sk_peppol_2027_validate",
+        "einvoice_eu_2027_dispatch"
       ],
       "registry_id": "io.github.GodParticle72774/gp-einvoice-mcp",
       "checkout_url": "https://buy.polar.sh/polar_cl_40m79tpISG59gkVHzXe90THQ1tIhiUhAtGfvm476Kk8",
@@ -160,12 +168,13 @@
       "meter_checkout": "https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv",
       "protocol": "2026-07-28",
       "transport": [
-        "stdio"
+        "stdio",
+        "streamable-http"
       ],
       "paid": [
         "einvoice_batch_audit"
       ],
-      "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fgp-einvoice-mcp/versions/1.0.0"
+      "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fgp-einvoice-mcp/versions/1.1.0"
     }
   ],
   "cli": [
@@ -208,22 +217,22 @@
       "package": "ec01-1099-mcp",
       "registry": "pypi",
       "status": "live_recorded",
-      "version": "1.2.0",
-      "url": "https://pypi.org/project/ec01-1099-mcp/1.2.0/"
+      "version": "1.3.0",
+      "url": "https://pypi.org/project/ec01-1099-mcp/1.3.0/"
     },
     {
       "package": "cert-airlock-100",
       "registry": "pypi",
       "status": "live_recorded",
-      "version": "1.0.0",
-      "url": "https://pypi.org/project/cert-airlock-100/1.0.0/"
+      "version": "1.1.0",
+      "url": "https://pypi.org/project/cert-airlock-100/1.1.0/"
     },
     {
       "package": "gp-einvoice-mcp",
       "registry": "pypi",
       "status": "live_recorded",
-      "version": "1.0.0",
-      "url": "https://pypi.org/project/gp-einvoice-mcp/1.0.0/"
+      "version": "1.1.0",
+      "url": "https://pypi.org/project/gp-einvoice-mcp/1.1.0/"
     }
   ],
   "github_actions": [
@@ -249,9 +258,9 @@
       "status": "live_recorded",
       "marketplace": "https://marketplace.visualstudio.com/items?itemName=GodParticle.shopguard-vscode",
       "open_vsx": "https://open-vsx.org/extension/GodParticle/shopguard-vscode",
-      "version": "1.2.0",
-      "open_vsx_version": "1.2.0",
-      "marketplace_version": "1.2.0"
+      "version": "1.3.0",
+      "open_vsx_version": "1.3.0",
+      "marketplace_version": "1.3.0"
     }
   ],
   "apify": [
@@ -416,9 +425,9 @@
     "cert-airlock-100-org": "https://buy.polar.sh/polar_cl_dt2ivAiXeC2ndbyvtEeDFA1QZSDxvAbT3Zy3m1nqAak"
   },
   "x402": [
-    "https://m2m-x402-oracles.godparticle.workers.dev/v1/x402/npi-oig-verify",
-    "https://m2m-x402-oracles.godparticle.workers.dev/v1/x402/npi-oig-batch-10",
-    "https://m2m-x402-oracles.godparticle.workers.dev/v1/x402/shopguard-scripttag-audit"
+    "https://api.godparticle.dev/v1/x402/npi-oig-verify",
+    "https://api.godparticle.dev/v1/x402/npi-oig-batch-10",
+    "https://api.godparticle.dev/v1/x402/shopguard-scripttag-audit"
   ],
   "skills": {
     "repository": "https://github.com/GodParticle72774/compliance-agent-skills",

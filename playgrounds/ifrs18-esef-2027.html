@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>IFRS 18 &amp; ESEF 2027 P&amp;L Category &amp; Subtotal Tie-Out Checker · GodParticle</title>
+<link rel="canonical" href="https://godparticle.dev/playgrounds/ifrs18-esef-2027.html">
+<style>
+  /* Apple HIG + Material 3 Layout + Fluent 2 + IBM Carbon 2x Spacing */
+  :root{color-scheme:dark light;--sp-3:8px;--sp-4:12px;--sp-5:16px;--sp-6:24px;--sp-7:32px;--sp-9:48px;--surface:#0c1117;--surface-1:#141b24;--surface-2:#1b2430;--surface-code:#090d12;--outline:#2b3847;--outline-strong:#3d4f63;--text:#eef3f8;--muted:#9eb0c2;--ok:#34d399;--ok-fill:#0f6b53;--warn:#f59e0b;--bad:#f87171;--primary:#4f9cff;--primary-fill:#1f5fcc;--shadow:0 1px 2px rgba(0,0,0,.28),0 4px 12px rgba(0,0,0,.16)}
+  @media(prefers-color-scheme:light){:root{--surface:#f7f9fc;--surface-1:#ffffff;--surface-2:#eef2f7;--surface-code:#f1f5f9;--outline:#d5dee8;--outline-strong:#aebdcb;--text:#111827;--muted:#4b5c6e;--ok:#047857;--ok-fill:#047857;--warn:#b45309;--bad:#b91c1c;--primary:#0f56c9;--primary-fill:#0f56c9;--shadow:0 1px 2px rgba(15,23,42,.06),0 4px 12px rgba(15,23,42,.05)}}
+  *{box-sizing:border-box}
+  body{margin:0;padding:var(--sp-7) var(--sp-7) var(--sp-9);background:var(--surface);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable","Segoe UI",system-ui,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  main{max-width:880px;margin:0 auto}
+  small{font:600 12px/1.4 ui-monospace,"SF Mono",Consolas,monospace;letter-spacing:.08em;color:var(--ok);text-transform:uppercase}
+  h1{margin:var(--sp-3) 0 var(--sp-4);font-size:clamp(1.65rem,4vw,2.35rem);line-height:1.12;letter-spacing:-.03em}
+  .lead{color:var(--muted);margin:0 0 var(--sp-6);max-width:68ch}
+  .card{background:var(--surface-1);border:1px solid var(--outline);border-radius:12px;padding:var(--sp-6);margin-bottom:var(--sp-6);box-shadow:var(--shadow)}
+  label{display:block;margin-bottom:var(--sp-3)}
+  textarea{width:100%;min-height:200px;padding:var(--sp-4);border-radius:8px;border:1px solid var(--outline-strong);background:var(--surface-code);color:var(--text);font:13px/1.5 ui-monospace,"SF Mono",Consolas,monospace;resize:vertical}
+  .row{display:flex;flex-wrap:wrap;gap:var(--sp-4);margin:var(--sp-5) 0}
+  button,.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:var(--sp-3) var(--sp-5);border-radius:8px;border:1px solid var(--outline-strong);background:var(--surface-2);color:var(--text);font:600 14px/1.2 inherit;cursor:pointer;text-decoration:none;transition:border-color 140ms ease,transform 140ms ease}
+  button:hover,.pill:hover{border-color:var(--primary);transform:translateY(-1px)}
+  :focus-visible{outline:2px solid var(--ok);outline-offset:3px}
+  .primary{background:var(--primary-fill);border-color:var(--primary);color:#fff}
+  .accent{background:var(--ok-fill);border-color:var(--ok);color:#fff}
+  pre{background:var(--surface-code);border:1px solid var(--outline);border-radius:8px;padding:var(--sp-5);overflow-x:auto;font:13px/1.5 ui-monospace,"SF Mono",Consolas,monospace;white-space:pre-wrap;margin:0}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:var(--sp-4)}
+  th,td{padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--outline);text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  code{font:13px ui-monospace,"SF Mono",Consolas,monospace;padding:1px 5px;border-radius:4px;background:var(--surface-2)}
+  .ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}.warn{color:var(--warn);font-weight:700}
+  .tiers{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-4);font-size:13.5px;color:var(--muted);margin-top:var(--sp-4)}
+  .note{font-size:12.5px;color:var(--muted);margin-top:var(--sp-4)}
+  @media(max-width:839px){body{padding:var(--sp-6) var(--sp-6) var(--sp-9)}}
+  @media(max-width:599px){body{padding:var(--sp-5) var(--sp-5) var(--sp-7)}.card{padding:var(--sp-5)}button,.pill{width:100%}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <small>godparticle.dev · 100% Deterministic · Zero LLM · Zero Cloud Upload · connect-src 'none'</small>
+  <h1>IFRS 18 &amp; ESEF 2027 P&amp;L Category &amp; Subtotal Tie-Out Checker</h1>
+  <p class="lead">Audits statement of profit or loss JSON locally against <strong>IFRS 18</strong> &amp; <code>esef_ifrs_18.xsd</code> (effective <strong>Jan 1, 2027</strong>, superseding IAS 1): 5 categories (<code>Operating</code>, <code>Investing</code>, <code>Financing</code>, <code>IncomeTaxes</code>, <code>DiscontinuedOperations</code>), mandatory <code>OperatingProfitOrLoss</code> &amp; <code>ProfitOrLossBeforeFinancingAndIncomeTaxes</code> integer-cent tie-outs, and main-business-activity rules.</p>
+  <div class="card">
+    <label for="pnlIn"><strong>P&amp;L JSON payload</strong> (exact integer-cent amounts; synthetic test data only):</label>
+    <textarea id="pnlIn" spellcheck="false"></textarea>
+    <div class="row">
+      <button id="brokenBtn" class="accent" type="button">Load Broken 2027 Sample</button>
+      <button id="okBtn" type="button">Load Compliant Sample</button>
+      <button id="run" class="primary" type="button">Audit P&amp;L Locally</button>
+      <button id="clear" type="button">Clear</button>
+    </div>
+    <div id="out"><pre>Click "Load Broken 2027 Sample" or "Load Compliant Sample" to run IFRS 18 checks locally.</pre></div>
+  </div>
+  <div class="card">
+    <strong>Pay Once for 2027 Ruleset · 4-Tier Ladder:</strong>
+    <div class="tiers">
+      <span><strong>Free Preview:</strong> Single P&amp;L JSON in browser</span> ·
+      <a class="pill" href="https://skillhq.dev/skills/godparticle72774/ifrs18-esef-2027-validator-pack" target="_blank" rel="noopener">Offline Pack ($19 SkillHQ)</a>
+      <a class="pill" href="https://payhip.com/b/kwZar" target="_blank" rel="noopener">All 10 Packs ($149 Pro Pass)</a>
+      <a class="pill" href="https://buy.polar.sh/polar_cl_R9mWjGaIgxE4mZVwkOIZgGTtsJwEElGrzOvmp4DKuj0?utm_source=godparticle_dev&amp;utm_medium=playground" target="_blank" rel="noopener">5-Seat Team Pack ($299 Polar)</a>
+      <a class="pill" href="/">Back to godparticle.dev</a>
+    </div>
+    <p class="note">Deterministic technical validation software only — not accounting, legal, tax, or audit advice.</p>
+  </div>
+</main>
+<script>
+(function(){
+const CATS=['Operating','Investing','Financing','IncomeTaxes','DiscontinuedOperations'],OP='Operating',INV='Investing',FIN='Financing';
+const DEF={operating_revenue:OP,cost_of_sales:OP,sga_expense:OP,rd_expense:OP,operating_impairment:OP,other_operating:OP,equity_method_associate_jv:INV,cash_and_equivalents_return:INV,investment_property_return:INV,standalone_investment_return:INV,financing_only_liability_expense:FIN,financing_only_liability_income:FIN,other_liability_interest:FIN,lease_liability_interest:FIN,income_tax:'IncomeTaxes',discontinued_operations:'DiscontinuedOperations'};
+const ACT={general:{p:1,r:{}},investing_in_assets:{p:1,r:{investment_property_return:OP,standalone_investment_return:OP}},real_estate:{p:1,r:{investment_property_return:OP,standalone_investment_return:OP}},providing_financing_to_customers:{p:0,r:{cash_and_equivalents_return:OP,financing_only_liability_expense:OP,financing_only_liability_income:OP,standalone_investment_return:OP}},bank:{p:0,r:{cash_and_equivalents_return:OP,financing_only_liability_expense:OP,financing_only_liability_income:OP,standalone_investment_return:OP}},insurer:{p:1,r:{investment_property_return:OP,standalone_investment_return:OP,cash_and_equivalents_return:OP}}};
+const BROKEN={main_business_activity:'general',currency:'EUR',lines:[{id:'REV',nature:'operating_revenue',category:OP,amount:'1000.00'},{id:'COGS',nature:'cost_of_sales',category:OP,amount:'-600.00'},{id:'CASH_INT',nature:'cash_and_equivalents_return',category:OP,amount:'25.00'},{id:'ASSOC',nature:'equity_method_associate_jv',category:INV,amount:'40.00'},{id:'DEBT_INT',nature:'financing_only_liability_expense',category:FIN,amount:'-30.00'},{id:'TAX',nature:'income_tax',category:'IncomeTaxes',amount:'-80.00'},{id:'DISC',nature:'discontinued_operations',category:'DiscontinuedOperations',amount:'10.00'}],subtotals:{OperatingProfitOrLoss:'420.00',ProfitOrLoss:'365.00'}};
+const COMPLIANT={main_business_activity:'investing_in_assets',currency:'EUR',lines:[{id:'PROP_INC',nature:'investment_property_return',category:OP,amount:'850.00'},{id:'SGA',nature:'sga_expense',category:OP,amount:'-210.00'},{id:'ASSOC',nature:'equity_method_associate_jv',category:INV,amount:'45.00'},{id:'DEBT_INT',nature:'financing_only_liability_expense',category:FIN,amount:'-60.00'},{id:'TAX',nature:'income_tax',category:'IncomeTaxes',amount:'-125.00'},{id:'DISC',nature:'discontinued_operations',category:'DiscontinuedOperations',amount:'0.00'}],subtotals:{OperatingProfitOrLoss:'640.00',ProfitOrLossBeforeFinancingAndIncomeTaxes:'685.00',ProfitOrLossFromContinuingOperations:'500.00',ProfitOrLoss:'500.00'}};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const el=id=>document.getElementById(id);
+function cents(v,k){if(typeof v==='boolean'||v==null)throw Error(k+' missing');const s=String(v).trim().replace(/,/g,'');if(!/^-?\d+(?:\.\d{1,2})?$/.test(s))throw Error(k+' invalid: '+v);const neg=s[0]==='-',[w,f='']=(neg?s.slice(1):s).split('.'),c=Number(w)*100+Number((f+'00').slice(0,2));if(!Number.isSafeInteger(c))throw Error(k+' overflow');return neg?-c:c;}
+const fmt=c=>(c<0?'-':'')+Math.floor(Math.abs(c)/100)+'.'+String(Math.abs(c)%100).padStart(2,'0');
+function audit(d){
+  if(!d||typeof d!=='object'||Array.isArray(d))throw Error('Root JSON must be an object.');
+  const aN=String(d.main_business_activity||'general'),act=ACT[aN];
+  if(!act)throw Error('Unsupported main_business_activity: '+aN);
+  if(!Array.isArray(d.lines)||!d.lines.length)throw Error('lines must be non-empty.');
+  if(!d.subtotals||typeof d.subtotals!=='object')throw Error('subtotals object required.');
+  const tot=Object.fromEntries(CATS.map(c=>[c,0])),fn=[];
+  d.lines.forEach((l,i)=>{
+    const id=String(l&&l.id||'line_'+(i+1)),cat=String(l&&l.category||''),nat=String(l&&l.nature||''),amt=cents(l&&l.amount,id+'.amount');
+    if(!CATS.includes(cat)){fn.push({s:'bad',r:'IFRS18-CAT-001',l:id,m:'Invalid category "'+cat+'"'});return;}
+    if(nat){const exp=act.r[nat]||DEF[nat];if(!exp)fn.push({s:'bad',r:'IFRS18-NAT-001',l:id,m:'Unknown nature "'+nat+'"'});else if(exp!==cat)fn.push({s:'bad',r:'IFRS18-CAT-002',l:id,m:'Nature "'+nat+'" classified '+cat+'; expected '+exp+' ('+aN+')'});}
+    tot[cat]+=amt;
+  });
+  const cmp={OperatingProfitOrLoss:tot[OP],ProfitOrLossBeforeFinancingAndIncomeTaxes:tot[OP]+tot[INV],ProfitOrLossFromContinuingOperations:tot[OP]+tot[INV]+tot[FIN]+tot.IncomeTaxes,ProfitOrLoss:tot[OP]+tot[INV]+tot[FIN]+tot.IncomeTaxes+tot.DiscontinuedOperations},sub=d.subtotals,chk=[];
+  if(!('OperatingProfitOrLoss' in sub))fn.push({s:'bad',r:'IFRS18-SUB-001',l:'subtotals',m:'Missing OperatingProfitOrLoss'});
+  if(act.p&&!('ProfitOrLossBeforeFinancingAndIncomeTaxes' in sub))fn.push({s:'bad',r:'IFRS18-SUB-002',l:'subtotals',m:'Missing ProfitOrLossBeforeFinancingAndIncomeTaxes for '+aN});
+  else if(!act.p&&('ProfitOrLossBeforeFinancingAndIncomeTaxes' in sub))fn.push({s:'warn',r:'IFRS18-SUB-003',l:'subtotals',m:aN+' typically omits ProfitOrLossBeforeFinancingAndIncomeTaxes (IFRS 18.73)'});
+  for(const [k,exp] of Object.entries(cmp)){if(!(k in sub))continue;const dec=cents(sub[k],'subtotals.'+k),dl=dec-exp;chk.push({k,dec,exp,dl,ok:dl===0});if(dl!==0)fn.push({s:'bad',r:'IFRS18-TIE-001',l:k,m:'Declared '+fmt(dec)+' != expected '+fmt(exp)+' (delta '+fmt(dl)+')'});}
+  return{aN,ccy:String(d.currency||'EUR'),tot,chk,fn};
+}
+function run(){
+  const raw=el('pnlIn').value.trim();if(!raw){el('out').innerHTML='<pre class="warn">Paste an IFRS 18 P&amp;L JSON object first.</pre>';return;}
+  try{
+    const r=audit(JSON.parse(raw)),er=r.fn.filter(x=>x.s==='bad').length,wn=r.fn.filter(x=>x.s==='warn').length;
+    let h='<p>'+(er?'<span class="bad">FAIL: '+er+' error(s)</span>':'<span class="ok">PASS: 0 errors</span>')+' · Warnings: <strong>'+wn+'</strong> · Activity: <code>'+esc(r.aN)+'</code> ('+esc(r.ccy)+')</p><table><tr><th>Category</th><th>Total ('+esc(r.ccy)+')</th></tr>';
+    CATS.forEach(c=>h+='<tr><td>'+esc(c)+'</td><td>'+esc(fmt(r.tot[c]))+'</td></tr>');
+    h+='</table>';
+    if(r.chk.length){h+='<table><tr><th>Subtotal</th><th>Declared</th><th>Expected</th><th>Delta</th><th>Status</th></tr>';r.chk.forEach(x=>h+='<tr><td><code>'+esc(x.k)+'</code></td><td>'+esc(fmt(x.dec))+'</td><td>'+esc(fmt(x.exp))+'</td><td>'+esc(fmt(x.dl))+'</td><td class="'+(x.ok?'ok':'bad')+'">'+(x.ok?'TIED':'MISMATCH')+'</td></tr>');h+='</table>';}
+    if(r.fn.length){h+='<table><tr><th>Rule</th><th>Location</th><th>Finding</th></tr>';r.fn.forEach(x=>h+='<tr><td><code>'+esc(x.r)+'</code></td><td>'+esc(x.l)+'</td><td class="'+x.s+'">'+esc(x.m)+'</td></tr>');h+='</table>';}
+    el('out').innerHTML=h;
+  }catch(e){el('out').innerHTML='<pre class="bad">'+esc(e.message)+'</pre>';}
+}
+el('brokenBtn').onclick=()=>{el('pnlIn').value=JSON.stringify(BROKEN,null,2);run();};
+el('okBtn').onclick=()=>{el('pnlIn').value=JSON.stringify(COMPLIANT,null,2);run();};
+el('run').onclick=run;
+el('clear').onclick=()=>{el('pnlIn').value='';el('out').innerHTML='<pre>Cleared.</pre>';};
+})();
+</script>
+</body>
+</html>

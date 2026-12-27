@@ -71,7 +71,7 @@ EMP-103,62,148000,25500,11750,PRETAX</textarea>
 (function(){
   const FICA_CLIFF = 155000, REG_CAP = 25500, STD_CU = 8500, SUPER_CU = 11750, DE_MINIMIS = 250;
   const BROKEN = "EMP-201,61,162000,25500,11750,PRETAX\nEMP-202,55,156000,25500,8500,PRETAX\nEMP-203,58,159000,25500,240,PRETAX";
-  const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   function evalRow(line) {
     const p = line.split(',').map(x => x.trim());
     if (p.length < 6) return { id: p[0] || '?', cls: 'bad', verdict: 'INVALID CSV', note: 'Need 6 columns: ID,AGE,FICA_BOX3,REGULAR,CATCHUP,TYPE' };

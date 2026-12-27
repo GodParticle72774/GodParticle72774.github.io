@@ -173,7 +173,7 @@ T9X6fzJ8NyCNq60JeBJP/nx0vApoepO3YcvSZHD1MQ==
     const status = (isCa && isP256) ? 'BLOCKED (Chrome 164 Mar 15, 2027)' : (!isCa && isP256) ? 'EXEMPT LEAF (Allowed)' : 'COMPLIANT';
     return { subject, issuer, role, isCa, curve: CURVES[curveOid] || (algOid === '1.2.840.113549.1.1.1' ? 'RSA' : algOid), curveOid: curveOid || algOid, isP256, status };
   }
-  const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   function run() {
     const raw = document.getElementById('pemIn').value;
     if (/PRIVATE KEY/i.test(raw)) { document.getElementById('out').innerHTML = '<pre class="bad">Refused: never paste private keys into a browser.</pre>'; return; }

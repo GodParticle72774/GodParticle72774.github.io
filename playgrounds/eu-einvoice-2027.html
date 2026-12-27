@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>EU 2027 E-Invoice Preflight · GodParticle</title>
+<link rel="canonical" href="https://godparticle.dev/playgrounds/eu-einvoice-2027.html">
+<style>
+  :root{color-scheme:dark light;--sp-3:8px;--sp-4:12px;--sp-5:16px;--sp-6:24px;--sp-7:32px;--sp-9:48px;--surface:#0c1117;--surface-1:#141b24;--surface-2:#1b2430;--surface-code:#090d12;--outline:#2b3847;--outline-strong:#3d4f63;--text:#eef3f8;--muted:#9eb0c2;--ok:#34d399;--ok-fill:#0f6b53;--warn:#f59e0b;--bad:#f87171;--primary:#4f9cff;--primary-fill:#1f5fcc;--shadow:0 1px 2px rgba(0,0,0,.28),0 4px 12px rgba(0,0,0,.16)}
+  @media(prefers-color-scheme:light){:root{--surface:#f7f9fc;--surface-1:#fff;--surface-2:#eef2f7;--surface-code:#f1f5f9;--outline:#d5dee8;--outline-strong:#aebdcb;--text:#111827;--muted:#4b5c6e;--ok:#047857;--ok-fill:#047857;--warn:#b45309;--bad:#b91c1c;--primary:#0f56c9;--primary-fill:#0f56c9;--shadow:0 1px 2px rgba(15,23,42,.06),0 4px 12px rgba(15,23,42,.05)}}
+  *{box-sizing:border-box}body{margin:0;padding:var(--sp-7) var(--sp-7) var(--sp-9);background:var(--surface);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable","Segoe UI",system-ui,Roboto,sans-serif;-webkit-font-smoothing:antialiased}main{max-width:880px;margin:0 auto}small{font:600 12px/1.4 ui-monospace,"SF Mono",Consolas,monospace;letter-spacing:.08em;color:var(--ok);text-transform:uppercase}h1{margin:var(--sp-3) 0 var(--sp-4);font-size:clamp(1.65rem,4vw,2.35rem);line-height:1.12;letter-spacing:-.03em}.lead{color:var(--muted);margin:0 0 var(--sp-6);max-width:68ch}.card{background:var(--surface-1);border:1px solid var(--outline);border-radius:12px;padding:var(--sp-6);margin-bottom:var(--sp-6);box-shadow:var(--shadow)}label{display:block;margin-bottom:var(--sp-3)}textarea,input{width:100%;padding:var(--sp-4);border-radius:8px;border:1px solid var(--outline-strong);background:var(--surface-code);color:var(--text);font:13px/1.5 ui-monospace,"SF Mono",Consolas,monospace}textarea{min-height:180px;resize:vertical}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-4);margin-bottom:var(--sp-4)}.row{display:flex;flex-wrap:wrap;gap:var(--sp-4);margin:var(--sp-5) 0}button,.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:var(--sp-3) var(--sp-5);border-radius:8px;border:1px solid var(--outline-strong);background:var(--surface-2);color:var(--text);font:600 14px/1.2 inherit;cursor:pointer;text-decoration:none;transition:border-color 140ms ease,transform 140ms ease}button:hover,.pill:hover{border-color:var(--primary);transform:translateY(-1px)}:focus-visible{outline:2px solid var(--ok);outline-offset:3px}.primary{background:var(--primary-fill);border-color:var(--primary);color:#fff}.accent{background:var(--ok-fill);border-color:var(--ok);color:#fff}pre{background:var(--surface-code);border:1px solid var(--outline);border-radius:8px;padding:var(--sp-5);overflow-x:auto;font:13px/1.5 ui-monospace,"SF Mono",Consolas,monospace;white-space:pre-wrap;margin:0}table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:var(--sp-4)}th,td{padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--outline);text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600}code{font:13px ui-monospace,"SF Mono",Consolas,monospace;padding:1px 5px;border-radius:4px;background:var(--surface-2)}.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}.warn{color:var(--warn);font-weight:700}.tiers{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-4);font-size:13.5px;color:var(--muted);margin-top:var(--sp-4)}.note{font-size:12.5px;color:var(--muted);margin-top:var(--sp-4)}@media(max-width:839px){body{padding:var(--sp-6) var(--sp-6) var(--sp-9)}}@media(max-width:599px){body{padding:var(--sp-5) var(--sp-5) var(--sp-7)}.card{padding:var(--sp-5)}.grid{grid-template-columns:1fr}button,.pill{width:100%}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <small>godparticle.dev · 100% Deterministic · Zero LLM · connect-src 'none'</small>
+  <h1>EU 2027 E-Invoice Preflight (DE · PL KSeF FA(3) · SK Peppol)</h1>
+  <p class="lead">Checks <strong>UBL / CII / PL KSeF FA(3) XML</strong> (no <code>&lt;!DOCTYPE</code>/<code>&lt;!ENTITY</code>) or <strong>JSON</strong> (eff. <strong>Jan 1, 2027</strong>): cent line + VAT-group tie-out, <strong>DE UStG § 14/27(38) &gt; €800,000</strong> Wave 2, <strong>PL NIP</strong> mod-11, and <strong>SK</strong> VAT/<code>IČO</code>.</p>
+  <div class="card">
+    <div class="grid"><div><label for="deDate"><strong>DE Supply Date</strong>:</label><input id="deDate" value="2027-01-15" spellcheck="false"></div><div><label for="deTurn"><strong>DE Prior-Year Turnover EUR</strong>:</label><input id="deTurn" value="850000.00" spellcheck="false"></div></div>
+    <label for="invIn"><strong>UBL, CII, PL KSeF FA(3) XML, or JSON</strong> (synthetic data):</label>
+    <textarea id="invIn" spellcheck="false"></textarea>
+    <div class="row"><button id="brokenBtn" class="accent" type="button">Load Broken 2027 Sample</button><button id="okBtn" type="button">Load Valid SK Peppol UBL</button><button id="run" class="primary" type="button">Run Preflight</button><button id="clear" type="button">Clear</button></div>
+    <div id="out"><pre>Click a sample button to test DE &gt; €800k, PL KSeF FA(3) NIP, or SK Peppol.</pre></div>
+  </div>
+  <div class="card">
+    <strong>Pay Once for 2027 Ruleset · 4-Tier Ladder:</strong>
+    <div class="tiers"><span><strong>Free Preview:</strong> Single XML/JSON</span> · <a class="pill" href="https://skillhq.dev/skills/godparticle72774/de-2027-xrechnung-zugferd-en16931-pack" rel="noopener">Offline Pack ($19 SkillHQ)</a> <a class="pill" href="https://buy.polar.sh/polar_cl_40m79tpISG59gkVHzXe90THQ1tIhiUhAtGfvm476Kk8?utm_source=godparticle_dev&amp;utm_medium=playground" rel="noopener">Pro ($49 Polar)</a> <a class="pill" href="https://payhip.com/b/kwZar" rel="noopener">All 10 Packs ($149 Pro Pass)</a> <a class="pill" href="https://buy.polar.sh/polar_cl_R9mWjGaIgxE4mZVwkOIZgGTtsJwEElGrzOvmp4DKuj0?utm_source=godparticle_dev&amp;utm_medium=playground" rel="noopener">5-Seat Team ($299 Polar)</a> <a class="pill" href="/">Back to godparticle.dev</a></div>
+    <p class="note">Spain VeriFactu deferred to 2028-10-06 (RDL 43/2026). Deterministic software only — not legal or tax advice.</p>
+  </div>
+</main>
+<script>
+(function(){
+const NW=[6,5,7,2,3,4,5,6,7],SKC='urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0',SKP='urn:fdc:peppol.eu:2017:poacc:billing:01:1.0';
+const mkF=(t,n)=>`<${t}><DaneIdentyfikacyjne><NIP>${n}</NIP><Nazwa>${t}</Nazwa></DaneIdentyfikacyjne></${t}>`,BPL=`<Faktura xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/">${mkF('Podmiot1','5260250996')}${mkF('Podmiot2','1234567890')}<Fa><KodWaluty>PLN</KodWaluty><P_1>2027-01-15</P_1><P_2>1</P_2><P_13_1>100.00</P_13_1><P_14_1>23.00</P_14_1><P_15>125.00</P_15><FaWiersz><P_11>90.00</P_11></FaWiersz></Fa></Faktura>`;
+const Q=' currencyID="EUR"',M=(t,v,i)=>`<${t}><Party><EndpointID schemeID="0245">${v}</EndpointID><PartyTaxScheme><CompanyID>${v}</CompanyID></PartyTaxScheme><PartyLegalEntity><RegistrationName>Co</RegistrationName><CompanyID>${i}</CompanyID></PartyLegalEntity></Party></${t}>`;
+const VSK=`<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"><CustomizationID>${SKC}</CustomizationID><ProfileID>${SKP}</ProfileID><ID>SK-1</ID><IssueDate>2027-01-15</IssueDate><DocumentCurrencyCode>EUR</DocumentCurrencyCode>${M('AccountingSupplierParty','SK2021234567','36123456')}${M('AccountingCustomerParty','SK2029876543','45123456')}<TaxTotal><TaxAmount${Q}>20.00</TaxAmount><TaxSubtotal><TaxableAmount${Q}>100.00</TaxableAmount><TaxAmount${Q}>20.00</TaxAmount></TaxSubtotal></TaxTotal><LegalMonetaryTotal><TaxExclusiveAmount${Q}>100.00</TaxExclusiveAmount><TaxInclusiveAmount${Q}>120.00</TaxInclusiveAmount></LegalMonetaryTotal><InvoiceLine><LineExtensionAmount${Q}>100.00</LineExtensionAmount></InvoiceLine></Invoice>`;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'),el=id=>document.getElementById(id),sum=(a,f)=>a.reduce((t,x)=>t+f(x),0);
+function C(v,k){const s=String(v??'').trim().replace(/,/g,'');if(!/^-?\d+(?:\.\d{1,2})?$/.test(s))throw Error(k+' invalid');const n=s[0]==='-',[w,f='']=(n?s.slice(1):s).split('.'),c=Number(w)*100+Number((f+'00').slice(0,2));if(!Number.isSafeInteger(c))throw Error(k+' overflow');return n?-c:c;}
+const F=c=>(c<0?'-':'')+Math.floor(Math.abs(c)/100)+'.'+String(Math.abs(c)%100).padStart(2,'0');
+const nipOk=v=>{const c=String(v||'').trim().toUpperCase().replace(/[\s-]+/g,'').replace(/^PL/,'');if(!/^\d{10}$/.test(c))return 0;const m=NW.reduce((a,w,i)=>a+Number(c[i])*w,0)%11;return m!==10&&m===Number(c[9]);};
+const skV=v=>/^SK\d{10}$/.test(String(v||'').trim().toUpperCase().replace(/\s+/g,'')),skI=v=>/^(?:\d{8}|\d{10})$/.test(String(v||'').trim().replace(/\s+/g,''));
+function deEval(d,t,g){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return{st:'invalid_date',req:0,n:'Need YYYY-MM-DD'};
+  if(g<=25000)return{st:'exempt_section_33',req:0,n:'<= €250.00'};
+  const tv=C(t,'turnover');if(d<'2027-01-01')return{st:'pre_2027',req:0,n:'< 2027-01-01'};
+  if(d>='2028-01-01')return{st:'mandatory_2028',req:1,n:'>= 2028-01-01'};
+  const req=tv>80000000;return{st:req?'mandatory_2027':'transition_le_800k',req,n:'Turnover '+F(tv)+(req?' > €800k (Wave 2)':' <= €800k')};
+}
+const L=(n,t)=>n?[...n.getElementsByTagNameNS('*',t)]:[],T=(n,t)=>{const x=L(n,t)[0];return x?x.textContent.trim():'';};
+function xmlAudit(raw){
+  if(/<!\s*(?:DOCTYPE|ENTITY)\b|<\?xml-stylesheet/i.test(raw))throw Error('Blocked: <!DOCTYPE/<!ENTITY rejected.');
+  const doc=new DOMParser().parseFromString(raw,'application/xml');if(doc.getElementsByTagName('parsererror').length)throw Error('Malformed XML.');
+  const r=doc.documentElement,ln=r.localName,fn=[],A=(s,k,m)=>fn.push({s,k,m});
+  if(ln==='Faktura'){
+    const fa=L(r,'Fa')[0],sN=T(L(r,'Podmiot1')[0],'NIP'),bN=T(L(r,'Podmiot2')[0],'NIP');
+    if(!nipOk(sN))A('bad','KSEF-SELLER-NIP','Bad seller NIP "'+sN+'"');
+    if(!nipOk(bN))A('bad','KSEF-BUYER-NIP','Bad buyer NIP "'+bN+'"');
+    let net=0,vat=0;for(let i=1;i<=5;i++){const n=T(fa,'P_13_'+i),v=T(fa,'P_14_'+i);if(n)net+=C(n,'P_13');if(v)vat+=C(v,'P_14');}
+    const gr=C(T(fa,'P_15'),'P_15'),ls=L(fa,'FaWiersz').map(x=>T(x,'P_11')).filter(Boolean),lS=sum(ls,v=>C(v,'P_11'));
+    if(ls.length&&lS!==net)A('bad','KSEF-LINE-SUM','P_11 '+F(lS)+'!='+F(net));
+    if(net+vat!==gr)A('bad','KSEF-TOTAL',F(net)+'+'+F(vat)+'!='+F(gr));
+    return{mode:'PL KSeF FA(3)',net,vat,gr,fn};
+  }
+  const cii=ln==='CrossIndustryInvoice';if(!cii&&ln!=='Invoice'&&ln!=='CreditNote')throw Error('Unsupported <'+ln+'>');
+  const net=C(T(r,cii?'TaxBasisTotalAmount':'TaxExclusiveAmount'),'net'),vat=C(T(r,cii?'TaxTotalAmount':'TaxAmount'),'vat'),gr=C(T(r,cii?'GrandTotalAmount':'TaxInclusiveAmount'),'gross');
+  if(net+vat!==gr)A('bad','EN16931-TOTAL',F(net)+'+'+F(vat)+'!='+F(gr));
+  const lV=(cii?L(r,'IncludedSupplyChainTradeLineItem'):L(r,ln==='CreditNote'?'CreditNoteLine':'InvoiceLine')).map(x=>T(x,cii?'LineTotalAmount':'LineExtensionAmount')).filter(Boolean);
+  if(lV.length){const lS=sum(lV,v=>C(v,'line'));if(lS!==net)A('bad','EN16931-LINE-SUM','Lines '+F(lS)+'!='+F(net));}
+  const sb=L(r,cii?'ApplicableTradeTax':'TaxSubtotal');
+  if(sb.length){const bS=sum(sb,x=>C(T(x,cii?'BasisAmount':'TaxableAmount')||'0','Basis')),tS=sum(sb,x=>C(T(x,cii?'CalculatedAmount':'TaxAmount')||'0','Tax'));if(bS!==net)A('bad','VAT-GROUP-NET','Basis '+F(bS)+'!='+F(net));if(tS!==vat)A('bad','VAT-GROUP-TAX','Tax '+F(tS)+'!='+F(vat));}
+  const cId=T(r,'CustomizationID'),pId=T(r,'ProfileID'),sup=L(r,'AccountingSupplierParty')[0],sV=T(sup,'CompanyID'),cV=T(L(r,'AccountingCustomerParty')[0],'CompanyID'),sk=cId===SKC||/^SK/i.test(sV)||/^SK/i.test(cV);
+  if(sk){if(cId&&cId!==SKC)A('bad','SK-CUST','CustomizationID mismatch');if(pId&&pId!==SKP)A('bad','SK-PROF','ProfileID mismatch');if(sV&&/^SK/i.test(sV)&&!skV(sV))A('bad','SK-VAT','Invalid SK VAT');const ico=T(L(sup,'PartyLegalEntity')[0],'CompanyID');if(ico&&!skI(ico))A('bad','SK-ICO','Invalid SK IČO');}
+  const de=deEval(el('deDate').value.trim(),el('deTurn').value.trim(),gr);A('ok','DE-USTG-WAVE2',de.st+': '+de.n);
+  return{mode:(cii?'CII':'UBL '+ln)+(sk?' (SK Peppol)':''),net,vat,gr,fn};
+}
+function jsonAudit(o){
+  const cc=String(o.country_code||'DE').toUpperCase(),fn=[],A=(s,k,m)=>fn.push({s,k,m});
+  if(cc==='ES'){A('warn','TRAP-K15-ES','VeriFactu deferred to 2028-10-06.');return{mode:'ES',net:0,vat:0,gr:0,fn};}
+  if(cc==='DE'){const gr=C(o.gross_eur??o.gross_total??'1000','gross'),de=deEval(String(o.supply_date||el('deDate').value),String(o.prior_year_turnover_eur??el('deTurn').value),gr);A(de.req?'ok':'warn','DE-USTG-WAVE2',de.st+': '+de.n);return{mode:'DE UStG',net:gr,vat:0,gr,fn};}
+  const net=C(o.net_total,'net'),vat=C(o.vat_total,'vat'),gr=C(o.gross_total,'gross');
+  if(net+vat!==gr)A('bad',cc+'-TOTAL',F(net)+'+'+F(vat)+'!='+F(gr));
+  if(cc==='PL'){if(!nipOk(o.seller_nip))A('bad','KSEF-SELLER-NIP','Bad seller NIP');if(!nipOk(o.buyer_nip))A('bad','KSEF-BUYER-NIP','Bad buyer NIP');}
+  else if(cc==='SK'){if(o.supplier_vat_id&&!skV(o.supplier_vat_id))A('bad','SK-VAT','Bad SK VAT');if(o.supplier_ico&&!skI(o.supplier_ico))A('bad','SK-ICO','Bad SK IČO');}
+  return{mode:cc+' JSON',net,vat,gr,fn};
+}
+function run(){
+  const raw=el('invIn').value.trim();if(!raw){el('out').innerHTML='<pre class="warn">Paste XML or JSON.</pre>';return;}
+  try{
+    const r=raw[0]==='{'?jsonAudit(JSON.parse(raw)):xmlAudit(raw),er=r.fn.filter(x=>x.s==='bad').length;
+    let h='<p>'+(er?'<span class="bad">FAIL: '+er+' error(s)</span>':'<span class="ok">PASS: 0 errors</span>')+' · <code>'+esc(r.mode)+'</code> · Net <code>'+esc(F(r.net))+'</code> · VAT <code>'+esc(F(r.vat))+'</code> · Gross <code>'+esc(F(r.gr))+'</code></p>';
+    if(r.fn.length)h+='<table><tr><th>Rule</th><th>Detail</th></tr>'+r.fn.map(x=>'<tr><td><code>'+esc(x.k)+'</code></td><td class="'+x.s+'">'+esc(x.m)+'</td></tr>').join('')+'</table>';
+    el('out').innerHTML=h;
+  }catch(e){el('out').innerHTML='<pre class="bad">'+esc(e.message)+'</pre>';}
+}
+el('brokenBtn').onclick=()=>{el('invIn').value=BPL;run();};el('okBtn').onclick=()=>{el('invIn').value=VSK;run();};el('run').onclick=run;el('clear').onclick=()=>{el('invIn').value='';el('out').innerHTML='<pre>Cleared.</pre>';};})();</script></body></html>

@@ -11,26 +11,25 @@ Browser previews run locally. Hosted MCP services process requests remotely. Use
 - m2m-x402-oracles@2.0.0 · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fm2m-x402-oracles/versions/2.0.0
 - cert-airlock-100@1.1.0 · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fcert-airlock-100/versions/1.1.0
 - gp-einvoice-mcp@1.1.0 · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fgp-einvoice-mcp/versions/1.1.0
-- ec01-1099-mcp@1.2.0 · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fec01-1099-mcp/versions/1.2.0
+- ec01-1099-mcp@1.3.0 · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fec01-1099-mcp/versions/1.3.0
 - w2-obbba-mcp@1.0.1 · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fw2-obbba-mcp/versions/1.0.1
 
 ## Hosted Worker · Ed25519 receipts
 https://api.godparticle.dev/.well-known/mcp.json
-https://m2m-x402-oracles.godparticle.workers.dev/.well-known/mcp.json
 
 ## PyPI
 - gp-agent-chassis==1.0.1 · https://pypi.org/project/gp-agent-chassis/1.0.1/
 - cert-airlock-100==1.1.0 · https://pypi.org/project/cert-airlock-100/1.1.0/
 - gp-einvoice-mcp==1.1.0 · https://pypi.org/project/gp-einvoice-mcp/1.1.0/
 - w2-obbba-2026==1.0.1 · https://pypi.org/project/w2-obbba-2026/1.0.1/
-- ec01-1099-mcp==1.2.0 · https://pypi.org/project/ec01-1099-mcp/1.2.0/
+- ec01-1099-mcp==1.3.0 · https://pypi.org/project/ec01-1099-mcp/1.3.0/
 - w2-obbba-mcp==1.0.1 · https://pypi.org/project/w2-obbba-mcp/1.0.1/
 - irs-1099-2026==1.0.0 · https://pypi.org/project/irs-1099-2026/1.0.0/
 
 ## MIT skills.sh and Gemini CLI extension
 https://github.com/GodParticle72774/compliance-agent-skills
 
-## ShopGuard 1.2.0
+## ShopGuard 1.3.0 (VS Code & Open VSX)
 https://registry.npmjs.org/shopguard-cli/1.2.0
 https://open-vsx.org/extension/GodParticle/shopguard-vscode
 https://marketplace.visualstudio.com/items?itemName=GodParticle.shopguard-vscode
@@ -56,6 +55,9 @@ https://github.com/GodParticle72774/irs-iris-1099-ci-action
 https://godparticle.dev/playgrounds/chrome-p256-chain.html
 https://godparticle.dev/playgrounds/roth-catchup-2027.html
 https://godparticle.dev/playgrounds/gha-npm-oidc-2027.html
+https://godparticle.dev/playgrounds/ifrs18-esef-2027.html
+https://godparticle.dev/playgrounds/eu-einvoice-2027.html
+https://godparticle.dev/playgrounds/eu-battery-passport-2027.html
 https://godparticle.dev/playgrounds/ec01/
 https://godparticle.dev/playgrounds/einvoice/
 https://godparticle.dev/playgrounds/cert-airlock-100/
@@ -84,11 +86,11 @@ https://godparticle.dev/playgrounds/cert-airlock-100/
 - m2m-x402-oracles · npi_oig_verify, npi_oig_batch_10, shopguard_scripttag_audit
 - godparticle-compliance-edge-api · listTax2026Jurisdictions, evaluateTax2026Payee, batchTriageTax2026, listDeprecatedShopifyScriptTags, scanShopifyStore
 - w2-obbba-mcp · w2_calc_flsa_overtime_tt, w2_lookup_ttoc_14b, w2_validate_tips_tp, w2_validate_trump_account_ta, w2_preflight_single, w2_audit_batch_csv, w2_reconcile_w3_workpaper
-- ec01-1099-mcp · nec_lookup_threshold, nec_evaluate_filing, nec_check_cfsf_dead_zone, nec_missouri_143_591, iris_preflight, iris_lookup_federal_baseline, nec_preview, nec_audit_batch, pfml_rate_lookup, pfml_wage_cap, pfml_employee_share, pfml_employer_share, pfml_quarter_tieout, nec_withholding_check
-- cert-airlock-100 · cert_parse_pem, cert_validity_policy, cert_chain_and_hostname, cert_audit_k8s_and_terraform, cert_audit_acme_timers, cert_audit_ct_log_snapshot, cert_audit_bimi_svg, cert_audit_fleet_batch, cert_export_sarif_and_inventory
-- gp-einvoice-mcp · einvoice_extract_pdf, einvoice_validate, einvoice_check_totals, einvoice_check_identifiers, einvoice_de_mandate_check, einvoice_batch_audit
+- ec01-1099-mcp · nec_lookup_threshold, nec_evaluate_filing, nec_check_cfsf_dead_zone, nec_missouri_143_591, iris_preflight, iris_lookup_federal_baseline, nec_preview, nec_audit_batch, pfml_rate_lookup, pfml_wage_cap, pfml_employee_share, pfml_employer_share, pfml_quarter_tieout, nec_withholding_check, roth_catchup_2027_audit
+- cert-airlock-100 · cert_parse_pem, cert_validity_policy, cert_chain_and_hostname, cert_audit_k8s_and_terraform, cert_audit_acme_timers, cert_audit_ct_log_snapshot, cert_audit_bimi_svg, cert_audit_fleet_batch, cert_export_sarif_and_inventory, cert_audit_sc081v3_drift, cert_evaluate_acme_ari, cert_export_nist_cbom, cert_audit_chrome_p256_ca
+- gp-einvoice-mcp · einvoice_extract_pdf, einvoice_validate, einvoice_check_totals, einvoice_check_identifiers, einvoice_de_mandate_check, einvoice_batch_audit, einvoice_pl_ksef_fa3_validate, einvoice_sk_peppol_2027_validate, einvoice_eu_2027_dispatch
 
 ## x402 endpoints
-https://m2m-x402-oracles.godparticle.workers.dev/v1/x402/npi-oig-verify
-https://m2m-x402-oracles.godparticle.workers.dev/v1/x402/npi-oig-batch-10
-https://m2m-x402-oracles.godparticle.workers.dev/v1/x402/shopguard-scripttag-audit
+https://api.godparticle.dev/v1/x402/npi-oig-verify
+https://api.godparticle.dev/v1/x402/npi-oig-batch-10
+https://api.godparticle.dev/v1/x402/shopguard-scripttag-audit

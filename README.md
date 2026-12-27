@@ -7,6 +7,9 @@ Check a sample locally in your browser or connect a local validator to an MCP cl
 - [Chrome 164 ECDSA P-256 CA Chain Gate](https://godparticle.dev/playgrounds/chrome-p256-chain.html)
 - [2027 Roth Catch-Up Payroll Checker](https://godparticle.dev/playgrounds/roth-catchup-2027.html)
 - [2027 GitHub Actions, npm OIDC & OAuth # Checker](https://godparticle.dev/playgrounds/gha-npm-oidc-2027.html)
+- [IFRS 18 & ESEF 2027 P&L Tie-Out Checker](https://godparticle.dev/playgrounds/ifrs18-esef-2027.html)
+- [EU 2027 E-Invoice Preflight (DE · PL KSeF FA(3) · SK Peppol)](https://godparticle.dev/playgrounds/eu-einvoice-2027.html)
+- [EU Battery Passport (Reg. 2023/1542) JSON-LD & GS1 GTIN Auditor](https://godparticle.dev/playgrounds/eu-battery-passport-2027.html)
 - [CertAirlock-100 Preview](https://godparticle.dev/playgrounds/cert-airlock-100/) · [EN 16931 Invoice XML](https://godparticle.dev/playgrounds/einvoice/) · [1099 / IRIS Records](https://godparticle.dev/playgrounds/ec01/)
 
 ## Local Validators (PyPI + Official MCP Registry)
@@ -15,7 +18,7 @@ Check a sample locally in your browser or connect a local validator to an MCP cl
 | --- | --- | --- |
 | CA/B SC-081v3 100d/47d TLS, ACME ARI & CBOM | [cert-airlock-100 1.1.0](https://pypi.org/project/cert-airlock-100/1.1.0/) | [Registry definition](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fcert-airlock-100/versions/1.1.0) |
 | EN 16931, XRechnung, ZUGFeRD, PL KSeF FA(3) & SK Peppol 2027 | [gp-einvoice-mcp 1.1.0](https://pypi.org/project/gp-einvoice-mcp/1.1.0/) | [Registry definition](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fgp-einvoice-mcp/versions/1.1.0) |
-| Check 1099 records and IRIS exports | [ec01-1099-mcp 1.2.0](https://pypi.org/project/ec01-1099-mcp/1.2.0/) | [Registry definition](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fec01-1099-mcp/versions/1.2.0) |
+| Check 1099 records, IRIS exports & 2027 Roth catch-up | [ec01-1099-mcp 1.3.0](https://pypi.org/project/ec01-1099-mcp/1.3.0/) | [Registry definition](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fec01-1099-mcp/versions/1.3.0) |
 | Check wage records and reconcile W-2 batches | [w2-obbba-mcp 1.0.1](https://pypi.org/project/w2-obbba-mcp/1.0.1/) | [Registry definition](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fw2-obbba-mcp/versions/1.0.1) |
 
 ## Hosted Services, Discovery & Commercial Suites
