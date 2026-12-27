@@ -141,9 +141,9 @@
       "team_benefit_id": "eeb501e6-fb1c-4ea5-aa3a-8319ca03da9b",
       "org_benefit_id": "1e0587db-a062-4831-9022-3582ff4f3c84",
       "meter_checkout": "https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "registry_id": "io.github.GodParticle72774/cert-airlock-100",
-      "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fcert-airlock-100/versions/1.1.0"
+      "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fcert-airlock-100/versions/1.2.0"
     },
     {
       "name": "gp-einvoice-mcp",
@@ -224,8 +224,8 @@
       "package": "cert-airlock-100",
       "registry": "pypi",
       "status": "live_recorded",
-      "version": "1.1.0",
-      "url": "https://pypi.org/project/cert-airlock-100/1.1.0/"
+      "version": "1.2.0",
+      "url": "https://pypi.org/project/cert-airlock-100/1.2.0/"
     },
     {
       "package": "gp-einvoice-mcp",
