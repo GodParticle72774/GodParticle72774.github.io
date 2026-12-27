@@ -1,31 +1,29 @@
-# GodParticle · Browser playgrounds and developer tools
+# GodParticle · Browser Playgrounds & Deterministic Developer Tools (`godparticle.dev`)
 
-Check a sample in your browser or connect a local validator to an MCP client. The [browser playgrounds](https://godparticle72774.github.io/) run with `connect-src 'none'` and keep inputs in the tab. Try [certificate checks](https://godparticle72774.github.io/playgrounds/cert-airlock-100/), [invoice XML](https://godparticle72774.github.io/playgrounds/einvoice/) or [1099 records](https://godparticle72774.github.io/playgrounds/ec01/).
+Live site: **[https://godparticle.dev/](https://godparticle.dev/)** · Contact: `support@godparticle.dev`
 
-## Local validators
+Check a sample locally in your browser or connect a local validator to an MCP client. Every browser playground enforces `Content-Security-Policy: connect-src 'none'` and keeps inputs strictly in browser memory:
+
+- [Chrome 164 ECDSA P-256 CA Chain Gate](https://godparticle.dev/playgrounds/chrome-p256-chain.html)
+- [2027 Roth Catch-Up Payroll Checker](https://godparticle.dev/playgrounds/roth-catchup-2027.html)
+- [2027 GitHub Actions, npm OIDC & OAuth # Checker](https://godparticle.dev/playgrounds/gha-npm-oidc-2027.html)
+- [CertAirlock-100 Preview](https://godparticle.dev/playgrounds/cert-airlock-100/) · [EN 16931 Invoice XML](https://godparticle.dev/playgrounds/einvoice/) · [1099 / IRIS Records](https://godparticle.dev/playgrounds/ec01/)
+
+## Local Validators (PyPI + Official MCP Registry)
 
 | Task | PyPI release | Official MCP Registry |
 | --- | --- | --- |
-| Check certificates and export fleet findings | [cert-airlock-100 1.0.0](https://pypi.org/project/cert-airlock-100/1.0.0/) | [Registry definition](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fcert-airlock-100/versions/1.0.0) |
-| Validate invoice XML and reconcile totals | [gp-einvoice-mcp 1.0.0](https://pypi.org/project/gp-einvoice-mcp/1.0.0/) | [Registry definition](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fgp-einvoice-mcp/versions/1.0.0) |
+| CA/B SC-081v3 100d/47d TLS, ACME ARI & CBOM | [cert-airlock-100 1.1.0](https://pypi.org/project/cert-airlock-100/1.1.0/) | [Registry definition](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fcert-airlock-100/versions/1.1.0) |
+| EN 16931, XRechnung, ZUGFeRD, PL KSeF FA(3) & SK Peppol 2027 | [gp-einvoice-mcp 1.1.0](https://pypi.org/project/gp-einvoice-mcp/1.1.0/) | [Registry definition](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fgp-einvoice-mcp/versions/1.1.0) |
 | Check 1099 records and IRIS exports | [ec01-1099-mcp 1.2.0](https://pypi.org/project/ec01-1099-mcp/1.2.0/) | [Registry definition](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fec01-1099-mcp/versions/1.2.0) |
 | Check wage records and reconcile W-2 batches | [w2-obbba-mcp 1.0.1](https://pypi.org/project/w2-obbba-mcp/1.0.1/) | [Registry definition](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fw2-obbba-mcp/versions/1.0.1) |
 
-The four servers above, the [shared runtime 1.0.1](https://pypi.org/project/gp-agent-chassis/1.0.1/) (`gp-agent-chassis`) and [w2-obbba-2026 1.0.1](https://pypi.org/project/w2-obbba-2026/1.0.1/) ship with PEP 740 provenance from GitHub Actions via OIDC. The standalone [irs-1099-2026 1.0.0](https://pypi.org/project/irs-1099-2026/1.0.0/) package provides 1099 rules.
+## Hosted Services, Discovery & Commercial Suites
 
-## Hosted services and discovery
+- **[api.godparticle.dev](https://api.godparticle.dev/.well-known/mcp.json)** (`m2m-x402-oracles 2.0.0`): Streamable HTTP MCP 2026-07-28 gateway with Ed25519 clearance receipts.
+- **Discovery:** [mcp-catalog.json](https://godparticle.dev/.well-known/mcp-catalog.json) · [llms.txt](https://godparticle.dev/llms.txt) · [Nine Apify Actors](https://apify.com/godparticle) · [compliance-agent-skills](https://github.com/GodParticle72774/compliance-agent-skills).
+- **Standalone Offline Packs:** [SkillHQ IFRS 18 ($19)](https://skillhq.dev/skills/godparticle72774/ifrs18-esef-2027-validator-pack) · [SkillHQ EU Battery Passport ($19)](https://skillhq.dev/skills/godparticle72774/eu-battery-passport-2027-pack) · [Payhip All-10 Pro Pass ($149)](https://payhip.com/b/kwZar) · [Polar 5-Seat Team Pack ($299)](https://buy.polar.sh/polar_cl_R9mWjGaIgxE4mZVwkOIZgGTtsJwEElGrzOvmp4DKuj0) · [Payhip 5-Seat Team Pack ($299)](https://payhip.com/b/zBwAQ).
 
-- [m2m-x402-oracles 2.0.0](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fm2m-x402-oracles/versions/2.0.0) is the fifth Official MCP Registry entry. This [Cloudflare Worker](https://m2m-x402-oracles.godparticle.workers.dev/.well-known/mcp.json) processes remote requests, signs receipts with Ed25519 and publishes five discovery routes under `/.well-known/`.
-- [Nine Apify Actors](https://apify.com/godparticle) expose Standby MCP endpoints. See the [machine-readable catalog](https://godparticle72774.github.io/.well-known/mcp-catalog.json) and [llms.txt](https://godparticle72774.github.io/llms.txt).
-- [compliance-agent-skills](https://github.com/GodParticle72774/compliance-agent-skills) provides MIT-licensed skills for skills.sh and a Gemini CLI extension with `gemini-extension.json`.
+## Design System & Maintenance
 
-## Editors, CI and desktop tools
-
-- **ShopGuard 1.2.0** checks Shopify integrations in [VS Code](https://marketplace.visualstudio.com/items?itemName=GodParticle.shopguard-vscode), [Open VSX](https://open-vsx.org/extension/GodParticle/shopguard-vscode) and the [npm CLI](https://registry.npmjs.org/shopguard-cli/1.2.0).
-- Three GitHub Marketplace Actions cover [ShopGuard](https://github.com/GodParticle72774/shopguard-ci-action), [Policy Shield](https://github.com/GodParticle72774/policy-shield-action) and [1099 IRIS](https://github.com/GodParticle72774/irs-iris-1099-ci-action).
-- [DockPack LocalVault 0.1.1.0](https://apps.microsoft.com/detail/9NQ0N96R7HM1) runs offline checks on Windows.
-- [Camera QA](https://godparticle72774.itch.io/godparticle-camera-qa-occlusion-pro-godot-43-48) and [Touch Gesture Recorder](https://godparticle72774.itch.io/godparticle-godot-touch-gesture-recorder-pro) help Godot developers test scenes and input.
-
-## Site maintenance
-
-Keep the three playgrounds and the root validators isolated from analytics. Only the static [1099-NEC](1099-nec/) and [1099-DA](1099-da/) introductions load `analytics.js`. Check the browser network log with synthetic input after changing a validator.
+Built strictly on zero-dependency CSS combining **Apple Human Interface Guidelines** (clarity, 44px hit targets, dark/light adaptive polarity, translucent sticky nav, reduced-motion respect), **Material Design 3 Layout** (compact/medium/expanded window classes `<600px` / `600–839px` / `>=840px` and tonal surface elevation), **Microsoft Fluent 2** (hairline 1px stroke cards, `8px`/`12px` radii, crisp focus rings), and **IBM Carbon 2x Spacing** (`8/12/16/24/32/48/64px` scale). Keep all playgrounds isolated from analytics (`connect-src 'none'`).

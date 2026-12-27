@@ -8,25 +8,34 @@
 <title>Chrome 164 ECDSA P-256 CA Chain Checker · GodParticle</title>
 <link rel="canonical" href="https://godparticle.dev/playgrounds/chrome-p256-chain.html">
 <style>
-  :root{color-scheme:dark;--bg:#0d1218;--panel:#131b24;--border:#2c3a46;--text:#edf2f6;--muted:#adbdca;--ok:#75e0c4;--warn:#f59e0b;--bad:#f87171;--btn:#2563eb}
+  /* Apple HIG + Material 3 Layout + Fluent 2 + IBM Carbon 2x Spacing */
+  :root{color-scheme:dark light;--sp-3:8px;--sp-4:12px;--sp-5:16px;--sp-6:24px;--sp-7:32px;--sp-9:48px;--surface:#0c1117;--surface-1:#141b24;--surface-2:#1b2430;--surface-code:#090d12;--outline:#2b3847;--outline-strong:#3d4f63;--text:#eef3f8;--muted:#9eb0c2;--ok:#34d399;--ok-fill:#0f6b53;--warn:#f59e0b;--bad:#f87171;--primary:#4f9cff;--primary-fill:#1f5fcc;--shadow:0 1px 2px rgba(0,0,0,.28),0 4px 12px rgba(0,0,0,.16)}
+  @media(prefers-color-scheme:light){:root{--surface:#f7f9fc;--surface-1:#ffffff;--surface-2:#eef2f7;--surface-code:#f1f5f9;--outline:#d5dee8;--outline-strong:#aebdcb;--text:#111827;--muted:#4b5c6e;--ok:#047857;--ok-fill:#047857;--warn:#b45309;--bad:#b91c1c;--primary:#0f56c9;--primary-fill:#0f56c9;--shadow:0 1px 2px rgba(15,23,42,.06),0 4px 12px rgba(15,23,42,.05)}}
   *{box-sizing:border-box}
-  body{margin:0;padding:28px 18px 56px;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-  main{max-width:860px;margin:0 auto}
-  small{font:700 12px ui-monospace,monospace;letter-spacing:.08em;color:var(--ok);text-transform:uppercase}
-  h1{margin:8px 0 6px;font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.15}
-  .lead{color:var(--muted);margin:0 0 18px}
-  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:16px}
-  textarea{width:100%;min-height:180px;padding:12px;border-radius:8px;border:1px solid var(--border);background:#090e14;color:var(--text);font:12.5px/1.45 ui-monospace,Consolas,monospace;resize:vertical}
-  .row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
-  button,.pill{padding:10px 14px;border-radius:8px;border:1px solid var(--border);background:#1b2634;color:var(--text);font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
-  .primary{background:var(--btn);border-color:#3b82f6;color:#fff}
-  .accent{background:#125846;border-color:#34d399;color:#fff}
-  pre{background:#090e14;border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font:13px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap}
-  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
-  th,td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
-  th{color:var(--muted)}
+  body{margin:0;padding:var(--sp-7) var(--sp-7) var(--sp-9);background:var(--surface);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable","Segoe UI",system-ui,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  main{max-width:880px;margin:0 auto}
+  small{font:600 12px/1.4 ui-monospace,"SF Mono",Consolas,monospace;letter-spacing:.08em;color:var(--ok);text-transform:uppercase}
+  h1{margin:var(--sp-3) 0 var(--sp-4);font-size:clamp(1.65rem,4vw,2.35rem);line-height:1.12;letter-spacing:-.03em}
+  .lead{color:var(--muted);margin:0 0 var(--sp-6);max-width:66ch}
+  .card{background:var(--surface-1);border:1px solid var(--outline);border-radius:12px;padding:var(--sp-6);margin-bottom:var(--sp-6);box-shadow:var(--shadow)}
+  label{display:block;margin-bottom:var(--sp-3)}
+  textarea{width:100%;min-height:180px;padding:var(--sp-4);border-radius:8px;border:1px solid var(--outline-strong);background:var(--surface-code);color:var(--text);font:13px/1.5 ui-monospace,"SF Mono",Consolas,monospace;resize:vertical}
+  .row{display:flex;flex-wrap:wrap;gap:var(--sp-4);margin:var(--sp-5) 0}
+  button,.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:var(--sp-3) var(--sp-5);border-radius:8px;border:1px solid var(--outline-strong);background:var(--surface-2);color:var(--text);font:600 14px/1.2 inherit;cursor:pointer;text-decoration:none;transition:border-color 140ms ease,transform 140ms ease}
+  button:hover,.pill:hover{border-color:var(--primary);transform:translateY(-1px)}
+  :focus-visible{outline:2px solid var(--ok);outline-offset:3px}
+  .primary{background:var(--primary-fill);border-color:var(--primary);color:#fff}
+  .accent{background:var(--ok-fill);border-color:var(--ok);color:#fff}
+  pre{background:var(--surface-code);border:1px solid var(--outline);border-radius:8px;padding:var(--sp-5);overflow-x:auto;font:13px/1.5 ui-monospace,"SF Mono",Consolas,monospace;white-space:pre-wrap;margin:0}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:var(--sp-3)}
+  th,td{padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--outline);text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  code{font:13px ui-monospace,"SF Mono",Consolas,monospace;padding:1px 5px;border-radius:4px;background:var(--surface-2)}
   .ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}.warn{color:var(--warn);font-weight:700}
-  .tiers{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--muted);margin-top:10px}
+  .tiers{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-4);font-size:13.5px;color:var(--muted);margin-top:var(--sp-4)}
+  @media(max-width:839px){body{padding:var(--sp-6) var(--sp-6) var(--sp-9)}}
+  @media(max-width:599px){body{padding:var(--sp-5) var(--sp-5) var(--sp-7)}.card{padding:var(--sp-5)}button,.pill{width:100%}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -51,7 +60,8 @@
       <span><strong>Free Preview:</strong> Browser + <code>cert_audit_chrome_p256_ca</code></span> ·
       <span><strong>$19 Offline Pack:</strong> Pure-stdlib CR-21 ZIP</span> ·
       <a class="pill" href="https://buy.polar.sh/polar_cl_KQGTQ8JO2nPjREZ4B990bMPeLZgVdDIQl71243HQw10" rel="noopener">Pro ($49 one-time)</a>
-      <a class="pill" href="https://buy.polar.sh/polar_cl_A67FKIdvXK4HuZzjXoPMh9JAQpLzQ1FqSPe1F0Q1zAr" rel="noopener">Team ($149–$299/yr)</a>
+      <a class="pill" href="https://payhip.com/b/kwZar" rel="noopener">All 10 Packs ($149 Pro Pass)</a>
+      <a class="pill" href="https://buy.polar.sh/polar_cl_R9mWjGaIgxE4mZVwkOIZgGTtsJwEElGrzOvmp4DKuj0" rel="noopener">5-Seat Team Pack ($299 Polar)</a>
       <a class="pill" href="/">Back to godparticle.dev</a>
     </div>
   </div>

@@ -9,122 +9,184 @@
   <meta name="description" content="100% Deterministic · Zero LLM · Zero Cloud Upload · Pay Once for 2027 Ruleset. Local compliance validators, offline packs, and MCP servers at godparticle.dev.">
   <link rel="canonical" href="https://godparticle.dev/">
   <style>
+    /* Unified Design System: Apple HIG + Material 3 Layout + Fluent 2 + IBM Carbon 2x Spacing */
     :root {
-      --bg: #0b1020;
-      --panel: #131a2e;
-      --panel-2: #19223c;
-      --border: #2a375e;
-      --text: #e8eefc;
-      --muted: #9fb0d6;
-      --accent: #4f9cff;
-      --accent-2: #22d3a6;
+      color-scheme: dark light;
+      /* IBM Carbon 2x Spacing Scale */
+      --sp-2: 4px;
+      --sp-3: 8px;
+      --sp-4: 12px;
+      --sp-5: 16px;
+      --sp-6: 24px;
+      --sp-7: 32px;
+      --sp-8: 40px;
+      --sp-9: 48px;
+      --sp-10: 64px;
+      /* Material 3 Tonal Surfaces + Fluent 2 Dark Canvas */
+      --surface: #0c1117;
+      --surface-1: #141b24;
+      --surface-2: #1b2430;
+      --surface-nav: rgba(12, 17, 23, 0.82);
+      --surface-code: #090d12;
+      --outline: #2b3847;
+      --outline-strong: #3d4f63;
+      --on-surface: #eef3f8;
+      --on-surface-muted: #9eb0c2;
+      --primary: #4f9cff;
+      --primary-fill: #1f5fcc;
+      --accent: #34d399;
+      --accent-fill: #0f6b53;
       --warn: #f59e0b;
       --danger: #f87171;
-      --radius: 12px;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      --sans: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      /* Fluent 2 Corner Radii & Elevation */
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.28), 0 4px 12px rgba(0, 0, 0, 0.16);
+      /* Apple HIG + Fluent 2 System Typography */
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable", "Segoe UI", system-ui, Roboto, sans-serif;
+      --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+      --bg: var(--surface);
+      --panel: var(--surface-1);
+      --panel-2: var(--surface-2);
+      --border: var(--outline);
+      --text: var(--on-surface);
+      --muted: var(--on-surface-muted);
+      --accent-2: var(--accent);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --surface: #f7f9fc;
+        --surface-1: #ffffff;
+        --surface-2: #eef2f7;
+        --surface-nav: rgba(247, 249, 252, 0.86);
+        --surface-code: #f1f5f9;
+        --outline: #d5dee8;
+        --outline-strong: #aebdcb;
+        --on-surface: #111827;
+        --on-surface-muted: #4b5c6e;
+        --primary: #0f56c9;
+        --primary-fill: #0f56c9;
+        --accent: #047857;
+        --accent-fill: #047857;
+        --warn: #b45309;
+        --danger: #b91c1c;
+        --shadow-1: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.05);
+      }
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background: radial-gradient(circle at top right, #162244 0%, var(--bg) 55%);
-      color: var(--text);
+      background: var(--surface);
+      color: var(--on-surface);
       font-family: var(--sans);
+      font-size: 16px;
       line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-wrap: anywhere;
     }
-    a { color: var(--accent); text-decoration: none; }
+    a { color: var(--primary); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
-    header {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 28px;
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    /* M3 Expanded (>=840px) Container */
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--sp-7) var(--sp-10); }
+    header { padding: 0 0 var(--sp-7); margin-bottom: var(--sp-7); border-bottom: 1px solid var(--outline); }
+    /* Apple HIG Translucent Navigation Bar */
+    nav {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-5);
+      padding: var(--sp-4) 0;
+      margin-bottom: var(--sp-6);
+      background: var(--surface-nav);
+      backdrop-filter: saturate(180%) blur(14px);
+      -webkit-backdrop-filter: saturate(180%) blur(14px);
+      border-bottom: 1px solid var(--outline);
+      font-size: 0.94rem;
     }
-    .brand h1 { margin: 0; font-size: 1.75rem; letter-spacing: -0.02em; }
-    .brand p { margin: 6px 0 0; color: var(--muted); max-width: 720px; }
-    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .badge {
-      display: inline-block; font-size: 0.78rem; font-weight: 600;
-      padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--panel-2); color: var(--accent-2);
+    nav strong { margin-right: auto; color: var(--on-surface); font-size: 1.02rem; letter-spacing: -0.015em; }
+    nav a { min-height: 36px; display: inline-flex; align-items: center; }
+    .label, small { font: 600 0.78rem/1.3 var(--mono); color: var(--accent); }
+    .label { letter-spacing: 0.1em; text-transform: uppercase; margin: var(--sp-8) 0 var(--sp-3); }
+    h1 { font-size: clamp(2.1rem, 4.8vw, 3.4rem); line-height: 1.08; letter-spacing: -0.035em; margin: var(--sp-4) 0 var(--sp-4); }
+    h2 { margin: 0 0 var(--sp-3); font-size: 1.25rem; letter-spacing: -0.02em; line-height: 1.25; }
+    .lead { max-width: 65ch; font-size: 1.08rem; margin: 0 0 var(--sp-4); }
+    .muted { color: var(--on-surface-muted); font-size: 0.94rem; }
+    .sub { color: var(--on-surface-muted); font-size: 0.93rem; margin: 0 0 var(--sp-5); max-width: 72ch; }
+    .links { display: flex; flex-wrap: wrap; gap: var(--sp-5); align-items: center; font-size: 0.94rem; margin-top: var(--sp-4); }
+    .controls { display: flex; flex-wrap: wrap; gap: var(--sp-4); margin: var(--sp-5) 0; align-items: center; }
+    /* Apple HIG 44px Hit Targets + Fluent 2 Hairline Controls */
+    .btn, .tab {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: var(--sp-3) var(--sp-5);
+      border-radius: var(--radius-sm); font-weight: 600; font-size: 0.92rem;
+      border: 1px solid var(--outline-strong); background: var(--surface-2);
+      color: var(--on-surface); cursor: pointer; text-align: center;
+      transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
     }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn {
-      display: inline-block; padding: 10px 16px; border-radius: 8px; font-weight: 600;
-      font-size: 0.9rem; border: 1px solid var(--border); background: var(--panel-2);
-      color: var(--text); cursor: pointer; text-align: center;
-    }
-    .btn-primary { background: linear-gradient(135deg, #2563eb, #0ea5e9); border-color: #38bdf8; color: #fff; }
-    .btn-green { background: linear-gradient(135deg, #059669, #10b981); border-color: #34d399; color: #fff; }
-    .btn:hover { filter: brightness(1.08); text-decoration: none; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-    .tab {
-      padding: 10px 16px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--panel); color: var(--muted); font-weight: 600; cursor: pointer;
-    }
-    .tab.active { background: var(--panel-2); color: #fff; border-color: var(--accent); }
+    .btn:hover, .tab:hover { border-color: var(--primary); text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: var(--primary-fill); border-color: var(--primary); color: #ffffff; }
+    .btn-green { background: var(--accent-fill); border-color: var(--accent); color: #ffffff; }
+    .tabs { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-bottom: var(--sp-5); }
+    .tab { background: var(--surface-1); color: var(--on-surface-muted); }
+    .tab.active { background: var(--surface-2); color: var(--on-surface); border-color: var(--primary); box-shadow: inset 0 -2px 0 var(--primary); }
+    /* Fluent 2 + M3 Tonal Cards with Carbon 24px Inner Padding */
     .card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 22px; margin-bottom: 24px;
+      background: var(--surface-1); border: 1px solid var(--outline);
+      border-radius: var(--radius-md); padding: var(--sp-6);
+      margin-bottom: var(--sp-6); box-shadow: var(--shadow-1);
     }
-    .card h2 { margin-top: 0; font-size: 1.3rem; }
-    .sub { color: var(--muted); font-size: 0.93rem; margin-top: -6px; margin-bottom: 16px; }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); margin-bottom: var(--sp-6); }
+    .pair > .card { margin-bottom: 0; }
+    .directory ul { padding: 0; list-style: none; margin: var(--sp-4) 0 0; }
+    .directory li {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: var(--sp-4); padding: var(--sp-3) 0; border-top: 1px solid var(--outline);
+    }
+    .directory small { white-space: nowrap; }
+    .fleet ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--sp-6); font-size: 0.92rem; }
     textarea {
-      width: 100%; min-height: 112px; padding: 12px; border-radius: 8px;
-      border: 1px solid var(--border); background: #0a0f1d; color: var(--text);
-      font-family: var(--mono); font-size: 0.88rem; resize: vertical;
+      width: 100%; min-height: 116px; padding: var(--sp-4); border-radius: var(--radius-sm);
+      border: 1px solid var(--outline-strong); background: var(--surface-code); color: var(--on-surface);
+      font-family: var(--mono); font-size: 0.87rem; line-height: 1.5; resize: vertical;
     }
-    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 16px; align-items: center; }
     .out {
-      background: #0a0f1d; border: 1px solid var(--border); border-radius: 8px;
-      padding: 14px; font-family: var(--mono); font-size: 0.85rem; overflow-x: auto;
+      background: var(--surface-code); border: 1px solid var(--outline); border-radius: var(--radius-sm);
+      padding: var(--sp-5); font-family: var(--mono); font-size: 0.85rem; overflow-x: auto;
     }
     table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); font-weight: 600; }
-    .pill-ok { color: var(--accent-2); font-weight: 700; }
+    th, td { text-align: left; padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--outline); }
+    th { color: var(--on-surface-muted); font-weight: 600; }
+    code { font-family: var(--mono); font-size: 0.88em; padding: 1px 5px; border-radius: 4px; background: var(--surface-2); }
+    .pill-ok { color: var(--accent); font-weight: 700; }
     .pill-warn { color: var(--warn); font-weight: 700; }
     .pill-crit { color: var(--danger); font-weight: 700; }
     .cta-bar {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 12px; margin-top: 16px; padding: 14px 16px; border-radius: 10px;
-      background: linear-gradient(90deg, rgba(37,99,235,0.18), rgba(16,185,129,0.14));
-      border: 1px solid #33528c;
+      gap: var(--sp-5); margin-top: var(--sp-5); padding: var(--sp-5); border-radius: var(--radius-sm);
+      background: var(--surface-2); border: 1px solid var(--outline-strong);
     }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
-    .mini { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
-    .mini h3 { margin: 0 0 6px; font-size: 1.05rem; }
-    .mini p { margin: 0 0 10px; font-size: 0.88rem; color: var(--muted); }
-    .price { font-weight: 700; color: var(--accent-2); font-size: 0.92rem; }
     .hidden { display: none; }
     footer {
-      margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border);
-      color: var(--muted); font-size: 0.84rem;
+      margin-top: var(--sp-9); padding-top: var(--sp-6); border-top: 1px solid var(--outline);
+      color: var(--on-surface-muted); font-size: 0.86rem; line-height: 1.6;
     }
-
-    :root {color-scheme:dark;--bg:#0d1218;--panel:#131b24;--panel-2:#192530;--border:#2c3a46;--text:#edf2f6;--muted:#adbdca;--accent:#9dccfc;--accent-2:#75e0c4}
-    body {background:var(--bg);overflow-wrap:anywhere}
-    header {padding:0 0 32px;display:block}
-    nav, .links {display:flex;gap:1.2rem;flex-wrap:wrap;align-items:center;font-size:.94rem}
-    nav {border-bottom:1px solid var(--border);padding:0 0 18px}
-    nav strong {margin-right:auto;color:var(--text)}
-    .label,small {font: .8rem var(--mono);color:var(--accent-2)}
-    .label {letter-spacing:.1em;text-transform:uppercase;margin:36px 0 8px}
-    h1 {font-size:clamp(2rem,5vw,3.7rem);line-height:1.1;letter-spacing:-.045em;margin:16px 0}
-    .lead {max-width:66ch;font-size:1.12rem}
-    .muted {color:var(--muted);font-size:.94rem}
-    .pair {display:grid;grid-template-columns:1fr 1fr;gap:18px}
-    .pair>* {min-width:0}
-    .directory ul {padding:0;list-style:none;margin:0}
-    .directory li {display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--border);align-items:baseline}
-    .directory small {white-space:nowrap}
-    .directory h2 {margin-bottom:10px}
-    .directory h3 {font-size:1rem;margin:0 0 12px}
-    .fleet ul {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:26px;font-size:.92rem}
-    .btn-green {background:#125846}
-    .btn-primary {background:#224d80}
-    :focus-visible {outline:3px solid var(--accent-2);outline-offset:4px}
-    @media(max-width:900px){.fleet ul{grid-template-columns:1fr 1fr}}
-    @media(max-width:720px){.pair,.fleet ul{grid-template-columns:1fr}.card{padding:16px}nav strong{width:100%}.wrap{padding:18px 14px}.tab{width:100%}.links,nav{gap:12px}}
+    /* M3 Medium Window Class (600px–839px) */
+    @media (max-width: 839px) {
+      .wrap { padding: 0 var(--sp-6) var(--sp-9); }
+      .fleet ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    /* M3 Compact Window Class (<600px) */
+    @media (max-width: 599px) {
+      .wrap { padding: 0 var(--sp-5) var(--sp-8); }
+      .pair, .fleet ul { grid-template-columns: 1fr; }
+      .card { padding: var(--sp-5); }
+      nav strong { width: 100%; }
+      .tab, .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -135,11 +197,12 @@
       <h1>GodParticle</h1>
       <p class="lead"><strong>100% Deterministic · Zero LLM · Zero Cloud Upload · Pay Once for 2027 Ruleset.</strong> Offline compliance validators, pure-stdlib packs, and MCP servers for TLS, IRS 1099/Roth, e-invoicing, and CI/CD cutovers.</p>
       <p class="muted"><strong>Tiers:</strong> Free Preview (browser/CLI) · $19 Offline Pack (CR-21 pure-stdlib ZIP) · $49 Pro (full workspace + SARIF) · $149 Pro Pass (all 10 offline packs) · $299 5-Seat Team Pack · <a href="https://github.com/GodParticle72774/compliance-agent-skills">MIT skills for skills.sh and Gemini CLI</a></p>
-      <div class="controls" style="margin:14px 0 12px;">
+      <div class="controls">
         <a class="btn btn-green" href="https://payhip.com/b/kwZar" target="_blank" rel="noopener">All 10 Offline Packs — $149 Pro Pass</a>
         <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_R9mWjGaIgxE4mZVwkOIZgGTtsJwEElGrzOvmp4DKuj0" target="_blank" rel="noopener">5-Seat Team Pack (Polar MoR) — $299</a>
         <a class="btn" href="https://payhip.com/b/zBwAQ" target="_blank" rel="noopener">5-Seat Team Pack (Payhip) — $299</a>
-        <a class="btn" href="https://skillhq.dev/skills/godparticle72774/ifrs18-esef-2027-validator-pack" target="_blank" rel="noopener">IFRS 18 ESEF 2027 ($19 SkillHQ)</a>
+        <a class="btn" href="https://skillhq.dev/skills/godparticle72774/ifrs18-esef-2027-validator-pack" target="_blank" rel="noopener">IFRS 18 ESEF ($19 SkillHQ)</a>
+        <a class="btn" href="https://skillhq.dev/skills/godparticle72774/eu-battery-passport-2027-pack" target="_blank" rel="noopener">EU Battery Passport ($19 SkillHQ)</a>
       </div>
       <div class="links"><a href="https://godparticle.dev/.well-known/mcp-catalog.json">MCP catalog ↗</a><a href="/llms.txt">llms.txt</a><a href="https://apify.com/godparticle">Apify Store</a><a href="https://marketplace.visualstudio.com/items?itemName=GodParticle.shopguard-vscode">VS Marketplace</a><a href="https://open-vsx.org/extension/GodParticle/shopguard-vscode">Open VSX</a></div>
     </header>
@@ -150,7 +213,7 @@
       <section class="card"><h2>Hosted compliance gateway</h2>
       <p class="muted">Cloudflare Workers v2.0.0 · MCP 2026-07-28</p>
       <p>Screen providers or audit Shopify integrations over Streamable HTTP. Each clearance receipt carries an Ed25519 signature. Use x402 USDC on Base or Polar credits.</p>
-      <div class="links"><a href="https://m2m-x402-oracles.godparticle.workers.dev/mcp">MCP endpoint</a><a href="https://m2m-x402-oracles.godparticle.workers.dev/.well-known/mcp.json">Discovery JSON</a><a href="https://github.com/GodParticle72774/m2m-x402-oracles">Source</a></div></section>
+      <div class="links"><a href="https://api.godparticle.dev/mcp">MCP endpoint (api.godparticle.dev)</a><a href="https://api.godparticle.dev/.well-known/mcp.json">Discovery JSON</a><a href="https://github.com/GodParticle72774/m2m-x402-oracles">Source</a></div></section>
       <section class="card"><h2>Official MCP Registry</h2>
       <p class="muted">Choose a versioned server definition to configure your client.</p>
       <ul><li><span><a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fm2m-x402-oracles/versions/2.0.0">m2m-x402-oracles</a></span><small>2.0.0</small></li>

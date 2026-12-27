@@ -15,6 +15,7 @@ Browser previews run locally. Hosted MCP services process requests remotely. Use
 - w2-obbba-mcp@1.0.1 · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fw2-obbba-mcp/versions/1.0.1
 
 ## Hosted Worker · Ed25519 receipts
+https://api.godparticle.dev/.well-known/mcp.json
 https://m2m-x402-oracles.godparticle.workers.dev/.well-known/mcp.json
 
 ## PyPI
@@ -77,6 +78,7 @@ https://godparticle.dev/playgrounds/cert-airlock-100/
 - 2027-compliance-pro-pass-payhip · https://payhip.com/b/kwZar
 - 2027-compliance-5seat-team-pack-payhip · https://payhip.com/b/zBwAQ
 - ifrs18-esef-2027-validator-pack-skillhq · https://skillhq.dev/skills/godparticle72774/ifrs18-esef-2027-validator-pack
+- eu-battery-passport-2027-pack-skillhq · https://skillhq.dev/skills/godparticle72774/eu-battery-passport-2027-pack
 
 ## MCP tools by server
 - m2m-x402-oracles · npi_oig_verify, npi_oig_batch_10, shopguard_scripttag_audit
