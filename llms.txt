@@ -87,9 +87,10 @@ https://godparticle.dev/playgrounds/cert-airlock-100/
 - ifrs18-esef-2027-validator-pack-skillhq · https://skillhq.dev/skills/godparticle72774/ifrs18-esef-2027-validator-pack
 - ifrs18-esef-2027-validator-pack-agensi · https://www.agensi.io/skills/ifrs-18-and-esef-2027-validator-pack
 - eu-battery-passport-2027-pack-skillhq · https://skillhq.dev/skills/godparticle72774/eu-battery-passport-2027-pack
+- eu-battery-passport-2027-auditor-agensi · https://www.agensi.io/skills/eu-battery-passport-2027-auditor
 
 ## MCP tools by server
-- m2m-x402-oracles · npi_oig_verify, npi_oig_batch_10, shopguard_scripttag_audit
+- m2m-x402-oracles · npi_oig_verify, npi_oig_batch_10, shopguard_scripttag_audit, roth_catchup_2027_audit, sc081_tls_readiness, gha_2027_sunset_lint
 - godparticle-compliance-edge-api · listTax2026Jurisdictions, evaluateTax2026Payee, batchTriageTax2026, listDeprecatedShopifyScriptTags, scanShopifyStore
 - w2-obbba-mcp · w2_calc_flsa_overtime_tt, w2_lookup_ttoc_14b, w2_validate_tips_tp, w2_validate_trump_account_ta, w2_preflight_single, w2_audit_batch_csv, w2_reconcile_w3_workpaper
 - ec01-1099-mcp · nec_lookup_threshold, nec_evaluate_filing, nec_check_cfsf_dead_zone, nec_missouri_143_591, iris_preflight, iris_lookup_federal_baseline, nec_preview, nec_audit_batch, pfml_rate_lookup, pfml_wage_cap, pfml_employee_share, pfml_employer_share, pfml_quarter_tieout, nec_withholding_check, roth_catchup_2027_audit
@@ -102,3 +103,6 @@ https://godparticle.dev/playgrounds/cert-airlock-100/
 https://api.godparticle.dev/v1/x402/npi-oig-verify
 https://api.godparticle.dev/v1/x402/npi-oig-batch-10
 https://api.godparticle.dev/v1/x402/shopguard-scripttag-audit
+https://api.godparticle.dev/v1/x402/roth-catchup-2027
+https://api.godparticle.dev/v1/x402/sc081-tls-check
+https://api.godparticle.dev/v1/x402/gha-2027-sunset

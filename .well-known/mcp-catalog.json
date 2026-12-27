@@ -18,7 +18,10 @@
       "tools": [
         "npi_oig_verify",
         "npi_oig_batch_10",
-        "shopguard_scripttag_audit"
+        "shopguard_scripttag_audit",
+        "roth_catchup_2027_audit",
+        "sc081_tls_readiness",
+        "gha_2027_sunset_lint"
       ],
       "registry_id": "io.github.GodParticle72774/m2m-x402-oracles",
       "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fm2m-x402-oracles/versions/2.0.0",
@@ -492,7 +495,10 @@
   "x402": [
     "https://api.godparticle.dev/v1/x402/npi-oig-verify",
     "https://api.godparticle.dev/v1/x402/npi-oig-batch-10",
-    "https://api.godparticle.dev/v1/x402/shopguard-scripttag-audit"
+    "https://api.godparticle.dev/v1/x402/shopguard-scripttag-audit",
+    "https://api.godparticle.dev/v1/x402/roth-catchup-2027",
+    "https://api.godparticle.dev/v1/x402/sc081-tls-check",
+    "https://api.godparticle.dev/v1/x402/gha-2027-sunset"
   ],
   "skills": {
     "repository": "https://github.com/GodParticle72774/compliance-agent-skills",
