@@ -62,6 +62,7 @@ https://godparticle.dev/playgrounds/gha-npm-oidc-2027.html
 https://godparticle.dev/playgrounds/ifrs18-esef-2027.html
 https://godparticle.dev/playgrounds/eu-einvoice-2027.html
 https://godparticle.dev/playgrounds/eu-battery-passport-2027.html
+https://godparticle.dev/playgrounds/shopify-expiring-token-audit.html
 https://godparticle.dev/playgrounds/ec01/
 https://godparticle.dev/playgrounds/einvoice/
 https://godparticle.dev/playgrounds/cert-airlock-100/
@@ -84,6 +85,7 @@ https://godparticle.dev/playgrounds/cert-airlock-100/
 - 2027-compliance-pro-pass-payhip · https://payhip.com/b/kwZar
 - 2027-compliance-5seat-team-pack-payhip · https://payhip.com/b/zBwAQ
 - ifrs18-esef-2027-validator-pack-skillhq · https://skillhq.dev/skills/godparticle72774/ifrs18-esef-2027-validator-pack
+- ifrs18-esef-2027-validator-pack-agensi · https://www.agensi.io/skills/ifrs-18-and-esef-2027-validator-pack
 - eu-battery-passport-2027-pack-skillhq · https://skillhq.dev/skills/godparticle72774/eu-battery-passport-2027-pack
 
 ## MCP tools by server

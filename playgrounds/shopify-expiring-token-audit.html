@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Shopify 2027 Expiring Offline Token &amp; GraphQL Auditor · GodParticle</title>
+<link rel="canonical" href="https://godparticle.dev/playgrounds/shopify-expiring-token-audit.html">
+<style>
+  /* Apple HIG + Material 3 Layout + Fluent 2 + IBM Carbon 2x Spacing */
+  :root{color-scheme:dark light;--sp-3:8px;--sp-4:12px;--sp-5:16px;--sp-6:24px;--sp-7:32px;--sp-9:48px;--surface:#0c1117;--surface-1:#141b24;--surface-2:#1b2430;--surface-code:#090d12;--outline:#2b3847;--outline-strong:#3d4f63;--text:#eef3f8;--muted:#9eb0c2;--ok:#34d399;--ok-fill:#0f6b53;--warn:#f59e0b;--bad:#f87171;--primary:#4f9cff;--primary-fill:#1f5fcc;--shadow:0 1px 2px rgba(0,0,0,.28),0 4px 12px rgba(0,0,0,.16)}
+  @media(prefers-color-scheme:light){:root{--surface:#f7f9fc;--surface-1:#ffffff;--surface-2:#eef2f7;--surface-code:#f1f5f9;--outline:#d5dee8;--outline-strong:#aebdcb;--text:#111827;--muted:#4b5c6e;--ok:#047857;--ok-fill:#047857;--warn:#b45309;--bad:#b91c1c;--primary:#0f56c9;--primary-fill:#0f56c9;--shadow:0 1px 2px rgba(15,23,42,.06),0 4px 12px rgba(15,23,42,.05)}}
+  *{box-sizing:border-box}
+  body{margin:0;padding:var(--sp-7) var(--sp-7) var(--sp-9);background:var(--surface);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable","Segoe UI",system-ui,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  main{max-width:880px;margin:0 auto}
+  small{font:600 12px/1.4 ui-monospace,"SF Mono",Consolas,monospace;letter-spacing:.08em;color:var(--ok);text-transform:uppercase}
+  h1{margin:var(--sp-3) 0 var(--sp-4);font-size:clamp(1.65rem,4vw,2.35rem);line-height:1.12;letter-spacing:-.03em}
+  .lead{color:var(--muted);margin:0 0 var(--sp-6);max-width:68ch}
+  .card{background:var(--surface-1);border:1px solid var(--outline);border-radius:12px;padding:var(--sp-6);margin-bottom:var(--sp-6);box-shadow:var(--shadow)}
+  label{display:block;margin-bottom:var(--sp-3)}
+  textarea{width:100%;min-height:210px;padding:var(--sp-4);border-radius:8px;border:1px solid var(--outline-strong);background:var(--surface-code);color:var(--text);font:13px/1.5 ui-monospace,"SF Mono",Consolas,monospace;resize:vertical}
+  .row{display:flex;flex-wrap:wrap;gap:var(--sp-4);margin:var(--sp-5) 0}
+  button,.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:var(--sp-3) var(--sp-5);border-radius:8px;border:1px solid var(--outline-strong);background:var(--surface-2);color:var(--text);font:600 14px/1.2 inherit;cursor:pointer;text-decoration:none;transition:border-color 140ms ease,transform 140ms ease}
+  button:hover,.pill:hover{border-color:var(--primary);transform:translateY(-1px)}
+  :focus-visible{outline:2px solid var(--ok);outline-offset:3px}
+  .primary{background:var(--primary-fill);border-color:var(--primary);color:#fff}
+  .accent{background:var(--ok-fill);border-color:var(--ok);color:#fff}
+  pre{background:var(--surface-code);border:1px solid var(--outline);border-radius:8px;padding:var(--sp-5);overflow-x:auto;font:13px/1.5 ui-monospace,"SF Mono",Consolas,monospace;white-space:pre-wrap;margin:0}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:var(--sp-4)}
+  th,td{padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--outline);text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  code{font:13px ui-monospace,"SF Mono",Consolas,monospace;padding:1px 5px;border-radius:4px;background:var(--surface-2)}
+  .ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}.warn{color:var(--warn);font-weight:700}
+  .tiers{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-4);font-size:13.5px;color:var(--muted);margin-top:var(--sp-4)}
+  .note{font-size:12.5px;color:var(--muted);margin-top:var(--sp-4)}
+  @media(max-width:839px){body{padding:var(--sp-6) var(--sp-6) var(--sp-9)}}
+  @media(max-width:599px){body{padding:var(--sp-5) var(--sp-5) var(--sp-7)}.card{padding:var(--sp-5)}button,.pill{width:100%}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <small>godparticle.dev · 100% Deterministic · Zero LLM · Zero Cloud Upload · connect-src 'none'</small>
+  <h1>Shopify 2027 Expiring Offline Token &amp; GraphQL Auditor</h1>
+  <p class="lead">Audits <code>shopify.app.toml</code>, session schema, and code snippets locally against Shopify's <strong>2027 public-app cutover</strong> (<strong>Jan 1</strong> store review &amp; legacy REST/ScriptTag cutoff, <strong>Jan 15</strong> expiring-token warnings, <strong>Apr 1, 2027</strong> HTTP 403 enforcement on non-refreshing public-app offline tokens; custom apps exempt).</p>
+  <div class="card">
+    <label for="cfgIn"><strong>Paste <code>shopify.app.toml</code>, Prisma/SQL Session Schema, or API Snippet</strong> (synthetic test data only):</label>
+    <textarea id="cfgIn" spellcheck="false"></textarea>
+    <div class="row">
+      <button id="brokenBtn" class="accent" type="button">Load Broken 2027 App Sample</button>
+      <button id="okBtn" type="button">Load Compliant Sample</button>
+      <button id="run" class="primary" type="button">Audit Locally</button>
+      <button id="clear" type="button">Clear</button>
+    </div>
+    <div id="out"><pre>Click "Load Broken 2027 App Sample" or paste your config/code to audit offline.</pre></div>
+  </div>
+  <div class="card">
+    <strong>Pay Once for 2027 Ruleset · ShopGuard &amp; Offline Packs:</strong>
+    <div class="tiers">
+      <span><strong>Free Preview:</strong> Browser &amp; VS Code</span> ·
+      <a class="pill" href="https://marketplace.visualstudio.com/items?itemName=GodParticle.shopguard-vscode" target="_blank" rel="noopener">ShopGuard VS Code (v1.3.0)</a>
+      <a class="pill" href="https://open-vsx.org/extension/GodParticle/shopguard-vscode" target="_blank" rel="noopener">Open VSX</a>
+      <a class="pill" href="https://payhip.com/b/kwZar" target="_blank" rel="noopener">All 10 Offline Packs ($149 Pro Pass)</a>
+      <a class="pill" href="https://buy.polar.sh/polar_cl_R9mWjGaIgxE4mZVwkOIZgGTtsJwEElGrzOvmp4DKuj0?utm_source=godparticle_dev&amp;utm_medium=playground" target="_blank" rel="noopener">5-Seat Team Pack ($299 Polar)</a>
+      <a class="pill" href="/">Back to godparticle.dev</a>
+    </div>
+    <p class="note">Deterministic technical static-analysis preview only — verify scope against current Shopify Partner documentation (custom apps are exempt from public-app expiring offline token mandates).</p>
+  </div>
+</main>
+<script>
+(function(){
+const BROKEN=`# shopify.app.toml (Public App)
+name = "acme-inventory-sync"
+application_url = "https://app.example.invalid"
+
+[auth]
+redirect_urls = ["https://app.example.invalid/auth/callback"]
+
+[webhooks]
+api_version = "2025-07"
+
+// session.prisma
+model Session {
+  id          String @id
+  shop        String
+  accessToken String
+}
+
+// sync.ts
+await fetch("https://shop.myshopify.com/admin/api/2025-07/products.json");
+const q = "mutation { scriptTagCreate(input: {src: \\"https://cdn.example.invalid/x.js\\"}) { userErrors { message } } }";`;
+const COMPLIANT=`# shopify.app.toml (Public App)
+name = "acme-inventory-sync"
+application_url = "https://app.example.invalid"
+
+[auth]
+redirect_urls = ["https://app.example.invalid/auth/callback"]
+expiring_offline_access_tokens = true
+
+[webhooks]
+api_version = "2026-04"
+
+// session.prisma
+model Session {
+  id                  String    @id
+  shop                String
+  accessToken         String
+  expires             DateTime?
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+// sync.ts — GraphQL Admin API 2026-04 with token refresh handler`;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'),el=id=>document.getElementById(id);
+function audit(txt){
+  const fn=[],add=(s,r,c,m)=>fn.push({s,r,c,m});
+  const isToml=/\[auth\]|application_url\s*=|\[webhooks\]/i.test(txt);
+  const hasExp=/expiring_offline_access_tokens\s*=\s*true/i.test(txt);
+  const expFalse=/expiring_offline_access_tokens\s*=\s*false/i.test(txt);
+  if(expFalse)add('bad','SHP-TOK-001','Apr 1, 2027','expiring_offline_access_tokens = false blocks public-app refresh rotation; set to true.');
+  else if(isToml&&!hasExp)add('bad','SHP-TOK-002','Jan 15 / Apr 1, 2027','Missing expiring_offline_access_tokens = true under [auth] in shopify.app.toml.');
+  else if(hasExp)add('ok','SHP-TOK-002','Compliant','expiring_offline_access_tokens = true configured.');
+  if(/model\s+Session|CREATE\s+TABLE\s+[`"]?sessions?/i.test(txt)){
+    const hasRef=/refresh_?token/i.test(txt),hasRefExp=/refresh_?token_?expires/i.test(txt);
+    if(!hasRef||!hasRefExp)add('bad','SHP-DB-003','Apr 1, 2027','Session storage missing refreshToken and/or refreshTokenExpires columns required for 60m offline token rotation.');
+    else add('ok','SHP-DB-003','Compliant','Session schema includes refreshToken and refreshTokenExpires columns.');
+  }
+  const apiVer=txt.match(/(?:api_version\s*=\s*["']|\/admin\/api\/)(202[0-5]-\d{2}|2026-01)/i);
+  if(apiVer)add('warn','SHP-API-004','2026-04+','Pinned legacy API version '+apiVer[1]+'; migrate to 2026-04+ before deprecation cliff.');
+  if(/\/admin\/api\/[^"'\s]+\/(?:products|variants|script_tags)\.json/i.test(txt))add('bad','SHP-REST-005','Legacy REST','Legacy REST Admin product/variant/script_tags endpoint detected; migrate to GraphQL Admin API + App Embed blocks.');
+  if(/\b(?:scriptTagCreate|scriptTagUpdate|ScriptTag)\b/.test(txt))add('bad','SHP-GQL-006','Deprecated','Deprecated ScriptTag GraphQL mutation/type detected; migrate to Theme App Extensions.');
+  if(/\b(?:productCreateMedia|fulfillmentServiceCreate)\b/.test(txt))add('warn','SHP-GQL-007','2026-01/04','Review 2026-01/2026-04 GraphQL input-shape changes for media/fulfillment mutations.');
+  if(!fn.length)add('ok','SHP-PASS','Clean','No Shopify 2027 expiring-token, legacy REST, or ScriptTag blockers detected in snippet.');
+  return fn;
+}
+function run(){
+  const raw=el('cfgIn').value.trim();if(!raw){el('out').innerHTML='<pre class="warn">Paste shopify.app.toml, session schema, or API code first.</pre>';return;}
+  const fn=audit(raw),er=fn.filter(x=>x.s==='bad').length,wn=fn.filter(x=>x.s==='warn').length;
+  let h='<p>'+(er?'<span class="bad">FAIL: '+er+' blocker(s)</span>':'<span class="ok">PASS: 0 blockers</span>')+' · Warnings: <strong class="'+(wn?'warn':'ok')+'">'+wn+'</strong></p><table><tr><th>Rule</th><th>Cliff</th><th>Finding</th></tr>';
+  fn.forEach(x=>h+='<tr><td><code>'+esc(x.r)+'</code></td><td><code>'+esc(x.c)+'</code></td><td class="'+x.s+'">'+esc(x.m)+'</td></tr>');
+  el('out').innerHTML=h+'</table>';
+}
+el('brokenBtn').onclick=()=>{el('cfgIn').value=BROKEN;run();};
+el('okBtn').onclick=()=>{el('cfgIn').value=COMPLIANT;run();};
+el('run').onclick=run;
+el('clear').onclick=()=>{el('cfgIn').value='';el('out').innerHTML='<pre>Cleared.</pre>';};
+})();
+</script>
+</body>
+</html>
