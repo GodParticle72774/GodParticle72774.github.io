@@ -13,6 +13,8 @@ Browser previews run locally. Hosted MCP services process requests remotely. Use
 - gp-einvoice-mcp@1.1.0 · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fgp-einvoice-mcp/versions/1.1.0
 - ec01-1099-mcp@1.3.0 · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fec01-1099-mcp/versions/1.3.0
 - w2-obbba-mcp@1.0.1 · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fw2-obbba-mcp/versions/1.0.1
+- ifrs18-esef-validator@1.0.0 · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fifrs18-esef-validator/versions/1.0.0
+- eu-battery-passport-2027@1.0.0 · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Feu-battery-passport-2027/versions/1.0.0
 
 ## Hosted Worker · Ed25519 receipts
 https://api.godparticle.dev/.well-known/mcp.json
@@ -25,6 +27,8 @@ https://api.godparticle.dev/.well-known/mcp.json
 - ec01-1099-mcp==1.3.0 · https://pypi.org/project/ec01-1099-mcp/1.3.0/
 - w2-obbba-mcp==1.0.1 · https://pypi.org/project/w2-obbba-mcp/1.0.1/
 - irs-1099-2026==1.0.0 · https://pypi.org/project/irs-1099-2026/1.0.0/
+- ifrs18-esef-validator==1.0.0 · https://pypi.org/project/ifrs18-esef-validator/1.0.0/
+- eu-battery-passport-2027==1.0.0 · https://pypi.org/project/eu-battery-passport-2027/1.0.0/
 
 ## MIT skills.sh and Gemini CLI extension
 https://github.com/GodParticle72774/compliance-agent-skills
@@ -89,6 +93,8 @@ https://godparticle.dev/playgrounds/cert-airlock-100/
 - ec01-1099-mcp · nec_lookup_threshold, nec_evaluate_filing, nec_check_cfsf_dead_zone, nec_missouri_143_591, iris_preflight, iris_lookup_federal_baseline, nec_preview, nec_audit_batch, pfml_rate_lookup, pfml_wage_cap, pfml_employee_share, pfml_employer_share, pfml_quarter_tieout, nec_withholding_check, roth_catchup_2027_audit
 - cert-airlock-100 · cert_parse_pem, cert_validity_policy, cert_chain_and_hostname, cert_audit_k8s_and_terraform, cert_audit_acme_timers, cert_audit_ct_log_snapshot, cert_audit_bimi_svg, cert_audit_fleet_batch, cert_export_sarif_and_inventory, cert_audit_sc081v3_drift, cert_evaluate_acme_ari, cert_export_nist_cbom, cert_audit_chrome_p256_ca
 - gp-einvoice-mcp · einvoice_extract_pdf, einvoice_validate, einvoice_check_totals, einvoice_check_identifiers, einvoice_de_mandate_check, einvoice_batch_audit, einvoice_pl_ksef_fa3_validate, einvoice_sk_peppol_2027_validate, einvoice_eu_2027_dispatch
+- ifrs18-esef-validator · ifrs18_validate_pnl, ifrs18_check_mpm_reconciliation, ifrs18_validate_esef_ixbrl, ifrs18_get_rules_2027, ifrs18_batch_audit
+- eu-battery-passport-2027 · battery_validate_passport, battery_validate_gs1_link, battery_check_carbon_footprint, battery_check_recycled_content, battery_full_preflight, battery_batch_audit
 
 ## x402 endpoints
 https://api.godparticle.dev/v1/x402/npi-oig-verify

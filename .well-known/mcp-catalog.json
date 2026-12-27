@@ -175,6 +175,57 @@
         "einvoice_batch_audit"
       ],
       "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fgp-einvoice-mcp/versions/1.1.0"
+    },
+    {
+      "name": "ifrs18-esef-validator",
+      "version": "1.0.0",
+      "status": "live_recorded",
+      "protocol": "2026-07-28",
+      "transport": [
+        "stdio",
+        "streamable-http"
+      ],
+      "tools": [
+        "ifrs18_validate_pnl",
+        "ifrs18_check_mpm_reconciliation",
+        "ifrs18_validate_esef_ixbrl",
+        "ifrs18_get_rules_2027",
+        "ifrs18_batch_audit"
+      ],
+      "paid": [
+        "ifrs18_batch_audit"
+      ],
+      "url": "/playgrounds/ifrs18-esef-2027.html",
+      "checkout": "https://skillhq.dev/skills/godparticle72774/ifrs18-esef-2027-validator-pack",
+      "meter_checkout": "https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv",
+      "registry_id": "io.github.GodParticle72774/ifrs18-esef-validator",
+      "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fifrs18-esef-validator/versions/1.0.0"
+    },
+    {
+      "name": "eu-battery-passport-2027",
+      "version": "1.0.0",
+      "status": "live_recorded",
+      "protocol": "2026-07-28",
+      "transport": [
+        "stdio",
+        "streamable-http"
+      ],
+      "tools": [
+        "battery_validate_passport",
+        "battery_validate_gs1_link",
+        "battery_check_carbon_footprint",
+        "battery_check_recycled_content",
+        "battery_full_preflight",
+        "battery_batch_audit"
+      ],
+      "paid": [
+        "battery_batch_audit"
+      ],
+      "url": "/playgrounds/eu-battery-passport-2027.html",
+      "checkout": "https://skillhq.dev/skills/godparticle72774/eu-battery-passport-2027-pack",
+      "meter_checkout": "https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv",
+      "registry_id": "io.github.GodParticle72774/eu-battery-passport-2027",
+      "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Feu-battery-passport-2027/versions/1.0.0"
     }
   ],
   "cli": [
@@ -233,6 +284,20 @@
       "status": "live_recorded",
       "version": "1.1.0",
       "url": "https://pypi.org/project/gp-einvoice-mcp/1.1.0/"
+    },
+    {
+      "package": "ifrs18-esef-validator",
+      "registry": "pypi",
+      "status": "live_recorded",
+      "version": "1.0.0",
+      "url": "https://pypi.org/project/ifrs18-esef-validator/1.0.0/"
+    },
+    {
+      "package": "eu-battery-passport-2027",
+      "registry": "pypi",
+      "status": "live_recorded",
+      "version": "1.0.0",
+      "url": "https://pypi.org/project/eu-battery-passport-2027/1.0.0/"
     }
   ],
   "github_actions": [
