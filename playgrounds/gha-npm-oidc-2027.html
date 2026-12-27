@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>2027 GitHub Actions, npm OIDC &amp; OAuth # Checker · GodParticle</title>
+<link rel="canonical" href="https://godparticle.dev/playgrounds/gha-npm-oidc-2027.html">
+<style>
+  :root{color-scheme:dark;--bg:#0d1218;--panel:#131b24;--border:#2c3a46;--text:#edf2f6;--muted:#adbdca;--ok:#75e0c4;--warn:#f59e0b;--bad:#f87171;--btn:#2563eb}
+  *{box-sizing:border-box}
+  body{margin:0;padding:28px 18px 56px;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  main{max-width:880px;margin:0 auto}
+  small{font:700 12px ui-monospace,monospace;letter-spacing:.08em;color:var(--ok);text-transform:uppercase}
+  h1{margin:8px 0 6px;font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.15}
+  .lead{color:var(--muted);margin:0 0 18px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:16px}
+  textarea{width:100%;min-height:180px;padding:12px;border-radius:8px;border:1px solid var(--border);background:#090e14;color:var(--text);font:12.5px/1.45 ui-monospace,Consolas,monospace;resize:vertical}
+  .row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+  button,.pill{padding:10px 14px;border-radius:8px;border:1px solid var(--border);background:#1b2634;color:var(--text);font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+  .primary{background:var(--btn);border-color:#3b82f6;color:#fff}
+  .accent{background:#125846;border-color:#34d399;color:#fff}
+  pre{background:#090e14;border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font:13px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+  th{color:var(--muted)}
+  .ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}.warn{color:var(--warn);font-weight:700}
+  .tiers{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--muted);margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+  <small>godparticle.dev · 100% Deterministic · Zero LLM · Zero Cloud Upload · connect-src 'none'</small>
+  <h1>2027 GHA, npm OIDC &amp; OAuth # Cutover Checker</h1>
+  <p class="lead">Audits <code>.github/workflows/*.yml</code> snippets locally against <strong>Feb 1, 2027</strong> (GitHub OAuth <code>#</code> fragment redirect ban), <strong>Feb 28, 2027</strong> (npm bypass-2FA GAT sunset -> <code>id-token: write</code> + <code>npm &gt;= 11.5.1</code> OIDC), and <strong>Apr 1, 2027</strong> (<code>ubuntu-22.04</code> EOS + 40-char SHA pinning).</p>
+  <div class="card">
+    <label for="ymlIn"><strong>Paste workflow YAML</strong> (use synthetic placeholders; never paste live secrets):</label>
+    <textarea id="ymlIn" spellcheck="false"></textarea>
+    <div class="row">
+      <button id="sample" class="accent" type="button">Test Broken 2027 Sample</button>
+      <button id="run" class="primary" type="button">Scan Workflow Locally</button>
+      <button id="clear" type="button">Clear</button>
+    </div>
+    <div id="out"><pre>Click "Test Broken 2027 Sample" to scan a broken ubuntu-22.04 + NODE_AUTH_TOKEN + OAuth # workflow.</pre></div>
+  </div>
+  <div class="card">
+    <strong>Pay Once for 2027 Ruleset · 4-Tier Ladder:</strong>
+    <div class="tiers">
+      <span><strong>Free Preview:</strong> Single workflow in browser</span> ·
+      <span><strong>$19 Offline Pack:</strong> Pure-stdlib CR-21 ZIP</span> ·
+      <a class="pill" href="https://buy.polar.sh/polar_cl_2DyySWmQvYiNVvV6o360T5vN4phk43H6Ui6wY2ZWVCa" rel="noopener">Pro / CI Team ($49–$299/yr)</a>
+      <a class="pill" href="/">Back to godparticle.dev</a>
+    </div>
+  </div>
+</main>
+<script>
+(function(){
+  const BROKEN = `name: Broken 2027 Publish
+on: [push]
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-22.04
+    env:
+      OAUTH_CALLBACK_URL: "https://app.example.invalid/auth/callback#done"
+      GH_PAT: \${{ secrets.PAT_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+      - run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: \${{ secrets.NPM_TOKEN }}`;
+  const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  function lineNo(text, idx) { return text.slice(0, idx).split('\n').length; }
+  function scan(text) {
+    const findings = [];
+    const add = (rule, date, line, msg, fix) => findings.push({ rule, date, line, msg, fix });
+    let m;
+    const patRe = /\b(?:GH_PAT|PAT_TOKEN|GITHUB_PAT)\b/g;
+    while ((m = patRe.exec(text))) add('GHA-Q1-GHTOKEN-01', '2027-01-05', lineNo(text, m.index), 'Non-expiring PAT reference "' + m[0] + '"', 'Use fine-grained expiring token or GitHub App installation token');
+    const fragRe = /(?:redirect_uri|callback_url|OAUTH_CALLBACK_URL)\s*:\s*["']?https?:\/\/[^\s"']+#[^\s"']*/gi;
+    while ((m = fragRe.exec(text))) add('GHA-Q1-OAUTH-FRAG-01', '2027-02-01', lineNo(text, m.index), 'OAuth redirect URI contains "#" fragment', 'Remove "#" fragment from OAuth redirect/callback URL');
+    const npmTokRe = /\b(?:NODE_AUTH_TOKEN|NPM_TOKEN)\b|_authToken\s*=/g;
+    while ((m = npmTokRe.exec(text))) add('GHA-Q1-NPM-OIDC-01', '2027-02-28', lineNo(text, m.index), 'Legacy npm token "' + m[0] + '" (bypass-2FA GAT sunset)', 'Switch to OIDC Trusted Publishing with id-token: write');
+    const pubM = /\bnpm\s+publish\b/.exec(text);
+    if (pubM) {
+      const ln = lineNo(text, pubM.index);
+      if (!/^\s*id-token\s*:\s*write\b/m.test(text)) add('GHA-Q1-PERM-01', '2027-02-28', ln, 'Missing permissions: id-token: write for npm OIDC', 'Add permissions: id-token: write');
+      const v = [...text.matchAll(/\bnpm@(\d+)\.(\d+)\.(\d+)\b/g)].some(x => (+x[1] > 11) || (+x[1] === 11 && (+x[2] > 5 || (+x[2] === 5 && +x[3] >= 1))));
+      if (!v) add('GHA-Q1-NPM-VER-01', '2027-02-28', ln, 'npm >= 11.5.1 not pinned for Trusted Publishing', 'Activate npm@11.5.1 or newer before npm publish');
+    }
+    const ubRe = /\bubuntu-22\.04\b/g;
+    while ((m = ubRe.exec(text))) add('GHA-RUNNER-EOS-01', '2027-04-01', lineNo(text, m.index), 'Runner ubuntu-22.04 reaches EOS on 2027-04-01', 'Upgrade to ubuntu-24.04');
+    const usesRe = /^\s*-?\s*uses:\s*([^\s#]+)/gm;
+    while ((m = usesRe.exec(text))) {
+      const ref = m[1].replace(/['"]/g, '');
+      if (!ref.startsWith('./') && !/@[0-9a-f]{40}$/.test(ref)) add('GHA-PIN-01', '2027-04-01', lineNo(text, m.index), 'Unpinned action "' + ref + '"', 'Pin to 40-char commit SHA (and Node 24 action major)');
+    }
+    return findings;
+  }
+  function run() {
+    const txt = document.getElementById('ymlIn').value;
+    if (!txt.trim()) { document.getElementById('out').innerHTML = '<pre class="warn">Paste a workflow YAML snippet first.</pre>'; return; }
+    const f = scan(txt);
+    if (!f.length) { document.getElementById('out').innerHTML = '<pre class="ok">PASS: 0 Q1/Q2 2027 cutover violations detected.</pre>'; return; }
+    let html = '<p class="bad">FAIL: ' + f.length + ' violation(s) detected across Q1/Q2 2027 cutovers</p><table><tr><th>Rule</th><th>Cutoff</th><th>Line</th><th>Finding</th><th>Remediation</th></tr>';
+    f.forEach(x => { html += '<tr><td><code>' + esc(x.rule) + '</code></td><td>' + esc(x.date) + '</td><td>' + x.line + '</td><td class="bad">' + esc(x.msg) + '</td><td>' + esc(x.fix) + '</td></tr>'; });
+    document.getElementById('out').innerHTML = html + '</table>';
+  }
+  document.getElementById('sample').onclick = () => { document.getElementById('ymlIn').value = BROKEN; run(); };
+  document.getElementById('run').onclick = run;
+  document.getElementById('clear').onclick = () => { document.getElementById('ymlIn').value = ''; document.getElementById('out').innerHTML = '<pre>Cleared.</pre>'; };
+})();
+</script>
+</body>
+</html>

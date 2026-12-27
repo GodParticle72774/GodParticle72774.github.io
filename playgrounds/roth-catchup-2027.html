@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>2027 Roth Catch-Up Payroll Checker (IRS Notice 2026-66) · GodParticle</title>
+<link rel="canonical" href="https://godparticle.dev/playgrounds/roth-catchup-2027.html">
+<style>
+  :root{color-scheme:dark;--bg:#0d1218;--panel:#131b24;--border:#2c3a46;--text:#edf2f6;--muted:#adbdca;--ok:#75e0c4;--warn:#f59e0b;--bad:#f87171;--btn:#2563eb}
+  *{box-sizing:border-box}
+  body{margin:0;padding:28px 18px 56px;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  main{max-width:880px;margin:0 auto}
+  small{font:700 12px ui-monospace,monospace;letter-spacing:.08em;color:var(--ok);text-transform:uppercase}
+  h1{margin:8px 0 6px;font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.15}
+  .lead{color:var(--muted);margin:0 0 18px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:16px}
+  textarea{width:100%;min-height:120px;padding:12px;border-radius:8px;border:1px solid var(--border);background:#090e14;color:var(--text);font:13px/1.5 ui-monospace,Consolas,monospace;resize:vertical}
+  .row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+  button,.pill{padding:10px 14px;border-radius:8px;border:1px solid var(--border);background:#1b2634;color:var(--text);font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+  .primary{background:var(--btn);border-color:#3b82f6;color:#fff}
+  .accent{background:#125846;border-color:#34d399;color:#fff}
+  pre{background:#090e14;border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font:13px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+  th{color:var(--muted)}
+  .ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}.warn{color:var(--warn);font-weight:700}
+  .tiers{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--muted);margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+  <small>godparticle.dev · 100% Deterministic · Zero LLM · Zero Cloud Upload · connect-src 'none'</small>
+  <h1>2027 Roth Catch-Up Payroll Checker (IRS Notice 2026-66)</h1>
+  <p class="lead">Evaluates up to 3 synthetic payroll CSV rows under <strong>IRS Notice 2026-66</strong>, <strong>T.D. 10033</strong>, and <strong>Treas. Reg. § 1.414(v)-2</strong>: prior-year 2026 Box 3 FICA wages <code>&gt; $155,000</code>, <code>$25,500</code> regular deferral, <code>$8,500</code> age 50+ / <code>$11,750</code> age 60–63 super catch-up, and <code>$250</code> de minimis correction threshold.</p>
+  <div class="card">
+    <label for="csvIn"><strong>CSV rows</strong> (<code>EMPLOYEE_ID,AGE,PRIOR_2026_FICA_BOX3,REGULAR_DEFERRAL,CATCHUP_AMOUNT,CATCHUP_TYPE</code>):</label>
+    <textarea id="csvIn" spellcheck="false">EMP-101,61,162000,25500,11750,PRETAX
+EMP-102,54,158500,25500,220,PRETAX
+EMP-103,62,148000,25500,11750,PRETAX</textarea>
+    <div class="row">
+      <button id="sample" class="accent" type="button">Test Broken 2027 Sample</button>
+      <button id="run" class="primary" type="button">Check 3 Payroll Rows</button>
+      <button id="clear" type="button">Clear</button>
+    </div>
+    <div id="out"><pre>Click "Test Broken 2027 Sample" to evaluate 2027 Roth catch-up rules locally.</pre></div>
+  </div>
+  <div class="card">
+    <strong>Pay Once for 2027 Ruleset · 4-Tier Ladder:</strong>
+    <div class="tiers">
+      <span><strong>Free Preview:</strong> 3 rows in browser</span> ·
+      <span><strong>$19 Offline Pack:</strong> Pure-stdlib CR-21 ZIP</span> ·
+      <a class="pill" href="https://buy.polar.sh/polar_cl_gsz9TMlxqXOV3wIUFpUNJKu8BcwPqm9dpYkft0GjCxO" rel="noopener">Pro ($49 one-time)</a>
+      <a class="pill" href="https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv" rel="noopener">Team / Credits ($299/yr)</a>
+      <a class="pill" href="/">Back to godparticle.dev</a>
+    </div>
+  </div>
+</main>
+<script>
+(function(){
+  const FICA_CLIFF = 155000, REG_CAP = 25500, STD_CU = 8500, SUPER_CU = 11750, DE_MINIMIS = 250;
+  const BROKEN = "EMP-201,61,162000,25500,11750,PRETAX\nEMP-202,55,156000,25500,8500,PRETAX\nEMP-203,58,159000,25500,240,PRETAX";
+  const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  function evalRow(line) {
+    const p = line.split(',').map(x => x.trim());
+    if (p.length < 6) return { id: p[0] || '?', cls: 'bad', verdict: 'INVALID CSV', note: 'Need 6 columns: ID,AGE,FICA_BOX3,REGULAR,CATCHUP,TYPE' };
+    const id = p[0], age = +p[1], fica = +p[2], reg = +p[3], cu = +p[4], typ = p[5].toUpperCase();
+    if (![age, fica, reg, cu].every(Number.isFinite)) return { id, cls: 'bad', verdict: 'INVALID NUMBER', note: 'Check numeric columns.' };
+    const cuCap = age < 50 ? 0 : (age >= 60 && age <= 63 ? SUPER_CU : STD_CU);
+    const mustRoth = fica > FICA_CLIFF;
+    const notes = [];
+    if (reg > REG_CAP) notes.push('Regular deferral $' + reg + ' exceeds $25,500 402(g) limit');
+    if (cu > cuCap) notes.push('Catch-up $' + cu + ' exceeds age-' + age + ' limit $' + cuCap);
+    if (mustRoth && cu > 0 && typ !== 'ROTH') {
+      if (cu <= DE_MINIMIS) {
+        return { id, age, fica, cuCap, mustRoth, cls: 'warn', verdict: 'DE MINIMIS EXEMPT (<= $250)', note: 'Box 3 FICA > $155,000, but $' + cu + ' pre-tax catch-up <= $250 de minimis correction threshold.' };
+      }
+      notes.push('Prior 2026 Box 3 FICA $' + fica.toLocaleString() + ' > $155,000 requires ROTH catch-up');
+      return { id, age, fica, cuCap, mustRoth, cls: 'bad', verdict: 'ROTH MANDATE VIOLATION', note: notes.join('; ') };
+    }
+    if (notes.length) return { id, age, fica, cuCap, mustRoth, cls: 'bad', verdict: 'LIMIT EXCEEDED', note: notes.join('; ') };
+    return { id, age, fica, cuCap, mustRoth, cls: 'ok', verdict: mustRoth ? 'COMPLIANT (ROTH)' : 'COMPLIANT (FICA <= $155k)', note: 'Age ' + age + ' catch-up cap $' + cuCap.toLocaleString() + '; verify plan-specific applicability.' };
+  }
+  function run() {
+    const lines = document.getElementById('csvIn').value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+    if (!lines.length) { document.getElementById('out').innerHTML = '<pre class="warn">Enter at least one CSV row.</pre>'; return; }
+    const rows = lines.slice(0, 3).map(evalRow);
+    let html = '<table><tr><th>Employee</th><th>Age</th><th>2026 Box 3 FICA</th><th>Catch-Up Cap</th><th>Verdict</th><th>Notice 2026-66 Detail</th></tr>';
+    rows.forEach(r => {
+      html += '<tr><td>' + esc(r.id) + '</td><td>' + esc(r.age ?? '-') + '</td><td>$' + esc((r.fica ?? 0).toLocaleString()) + '</td><td>$' + esc((r.cuCap ?? 0).toLocaleString()) + '</td><td class="' + r.cls + '">' + esc(r.verdict) + '</td><td>' + esc(r.note) + '</td></tr>';
+    });
+    html += '</table>';
+    if (lines.length > 3) html += '<p class="warn">Browser preview capped at 3 rows. Use offline batch pack for unlimited payroll exports.</p>';
+    document.getElementById('out').innerHTML = html;
+  }
+  document.getElementById('sample').onclick = () => { document.getElementById('csvIn').value = BROKEN; run(); };
+  document.getElementById('run').onclick = run;
+  document.getElementById('clear').onclick = () => { document.getElementById('csvIn').value = ''; document.getElementById('out').innerHTML = '<pre>Cleared.</pre>'; };
+})();
+</script>
+</body>
+</html>

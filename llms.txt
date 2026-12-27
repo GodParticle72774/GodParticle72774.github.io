@@ -1,13 +1,16 @@
 # GodParticle
-https://godparticle72774.github.io/
+https://godparticle.dev/
 https://github.com/GodParticle72774
-Machine-readable catalog: https://godparticle72774.github.io/.well-known/mcp-catalog.json
+Contact: support@godparticle.dev
+Machine-readable catalog: https://godparticle.dev/.well-known/mcp-catalog.json
+100% Deterministic · Zero LLM · Zero Cloud Upload · Pay Once for 2027 Ruleset
+Tiers: Free Preview / $19 Offline Pack / $49 Pro / $149 Pro Pass (All 10 Offline Packs) / $299 5-Seat Team Pack
 Browser previews run locally. Hosted MCP services process requests remotely. Use synthetic test data.
 
 ## Official MCP Registry
 - m2m-x402-oracles@2.0.0 · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fm2m-x402-oracles/versions/2.0.0
-- cert-airlock-100@1.0.0 · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fcert-airlock-100/versions/1.0.0
-- gp-einvoice-mcp@1.0.0 · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fgp-einvoice-mcp/versions/1.0.0
+- cert-airlock-100@1.1.0 · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fcert-airlock-100/versions/1.1.0
+- gp-einvoice-mcp@1.1.0 · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fgp-einvoice-mcp/versions/1.1.0
 - ec01-1099-mcp@1.2.0 · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fec01-1099-mcp/versions/1.2.0
 - w2-obbba-mcp@1.0.1 · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fw2-obbba-mcp/versions/1.0.1
 
@@ -16,8 +19,8 @@ https://m2m-x402-oracles.godparticle.workers.dev/.well-known/mcp.json
 
 ## PyPI
 - gp-agent-chassis==1.0.1 · https://pypi.org/project/gp-agent-chassis/1.0.1/
-- cert-airlock-100==1.0.0 · https://pypi.org/project/cert-airlock-100/1.0.0/
-- gp-einvoice-mcp==1.0.0 · https://pypi.org/project/gp-einvoice-mcp/1.0.0/
+- cert-airlock-100==1.1.0 · https://pypi.org/project/cert-airlock-100/1.1.0/
+- gp-einvoice-mcp==1.1.0 · https://pypi.org/project/gp-einvoice-mcp/1.1.0/
 - w2-obbba-2026==1.0.1 · https://pypi.org/project/w2-obbba-2026/1.0.1/
 - ec01-1099-mcp==1.2.0 · https://pypi.org/project/ec01-1099-mcp/1.2.0/
 - w2-obbba-mcp==1.0.1 · https://pypi.org/project/w2-obbba-mcp/1.0.1/
@@ -49,9 +52,12 @@ https://github.com/GodParticle72774/policy-shield-action
 https://github.com/GodParticle72774/irs-iris-1099-ci-action
 
 ## Browser playgrounds · local processing
-https://godparticle72774.github.io/playgrounds/ec01/
-https://godparticle72774.github.io/playgrounds/einvoice/
-https://godparticle72774.github.io/playgrounds/cert-airlock-100/
+https://godparticle.dev/playgrounds/chrome-p256-chain.html
+https://godparticle.dev/playgrounds/roth-catchup-2027.html
+https://godparticle.dev/playgrounds/gha-npm-oidc-2027.html
+https://godparticle.dev/playgrounds/ec01/
+https://godparticle.dev/playgrounds/einvoice/
+https://godparticle.dev/playgrounds/cert-airlock-100/
 
 ## Product checkouts
 - 1099-nec · https://buy.polar.sh/polar_cl_gsz9TMlxqXOV3wIUFpUNJKu8BcwPqm9dpYkft0GjCxO
@@ -67,6 +73,10 @@ https://godparticle72774.github.io/playgrounds/cert-airlock-100/
 - cert-airlock-100 · https://buy.polar.sh/polar_cl_KQGTQ8JO2nPjREZ4B990bMPeLZgVdDIQl71243HQw10
 - cert-airlock-100-team · https://buy.polar.sh/polar_cl_A67FKIdvXK4HuZzjXoPMh9JAQpLzQ1FqSPe1F0Q1zAr
 - cert-airlock-100-org · https://buy.polar.sh/polar_cl_dt2ivAiXeC2ndbyvtEeDFA1QZSDxvAbT3Zy3m1nqAak
+- 2027-compliance-5seat-team-pack-polar · https://buy.polar.sh/polar_cl_R9mWjGaIgxE4mZVwkOIZgGTtsJwEElGrzOvmp4DKuj0
+- 2027-compliance-pro-pass-payhip · https://payhip.com/b/kwZar
+- 2027-compliance-5seat-team-pack-payhip · https://payhip.com/b/zBwAQ
+- ifrs18-esef-2027-validator-pack-skillhq · https://skillhq.dev/skills/godparticle72774/ifrs18-esef-2027-validator-pack
 
 ## MCP tools by server
 - m2m-x402-oracles · npi_oig_verify, npi_oig_batch_10, shopguard_scripttag_audit

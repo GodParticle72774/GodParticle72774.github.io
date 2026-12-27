@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Chrome 164 ECDSA P-256 CA Chain Checker · GodParticle</title>
+<link rel="canonical" href="https://godparticle.dev/playgrounds/chrome-p256-chain.html">
+<style>
+  :root{color-scheme:dark;--bg:#0d1218;--panel:#131b24;--border:#2c3a46;--text:#edf2f6;--muted:#adbdca;--ok:#75e0c4;--warn:#f59e0b;--bad:#f87171;--btn:#2563eb}
+  *{box-sizing:border-box}
+  body{margin:0;padding:28px 18px 56px;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  main{max-width:860px;margin:0 auto}
+  small{font:700 12px ui-monospace,monospace;letter-spacing:.08em;color:var(--ok);text-transform:uppercase}
+  h1{margin:8px 0 6px;font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.15}
+  .lead{color:var(--muted);margin:0 0 18px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:16px}
+  textarea{width:100%;min-height:180px;padding:12px;border-radius:8px;border:1px solid var(--border);background:#090e14;color:var(--text);font:12.5px/1.45 ui-monospace,Consolas,monospace;resize:vertical}
+  .row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+  button,.pill{padding:10px 14px;border-radius:8px;border:1px solid var(--border);background:#1b2634;color:var(--text);font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+  .primary{background:var(--btn);border-color:#3b82f6;color:#fff}
+  .accent{background:#125846;border-color:#34d399;color:#fff}
+  pre{background:#090e14;border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font:13px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+  th{color:var(--muted)}
+  .ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}.warn{color:var(--warn);font-weight:700}
+  .tiers{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--muted);margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+  <small>godparticle.dev · 100% Deterministic · Zero LLM · Zero Cloud Upload · connect-src 'none'</small>
+  <h1>Chrome 164 ECDSA P-256 CA Chain Checker</h1>
+  <p class="lead">Inspects PEM X.509 certificate chains in browser memory for <strong>Chrome 164 (March 15, 2027)</strong> distrust of <code>CA:TRUE</code> root/intermediate/cross-certificates using <strong>ECDSA P-256</strong> (<code>OID 1.2.840.10045.3.1.7</code>). Leaf server certs (<code>CA:FALSE</code>) using P-256 are explicitly <strong>exempt</strong>.</p>
+  <div class="card">
+    <label for="pemIn"><strong>Paste PEM certificate chain</strong> (up to 6 public certs; never paste private keys):</label>
+    <textarea id="pemIn" spellcheck="false" placeholder="-----BEGIN CERTIFICATE-----&#10;...&#10;-----END CERTIFICATE-----"></textarea>
+    <div class="row">
+      <button id="sample" class="accent" type="button">Test Broken 2027 Sample</button>
+      <button id="sampleOk" type="button">Test P-384 CA + P-256 Leaf (Exempt)</button>
+      <button id="run" class="primary" type="button">Inspect Chain Locally</button>
+      <button id="clear" type="button">Clear</button>
+    </div>
+    <div id="out"><pre>Click "Test Broken 2027 Sample" to inspect a synthetic P-256 Root/Intermediate CA + P-256 Leaf chain.</pre></div>
+  </div>
+  <div class="card">
+    <strong>Pay Once for 2027 Ruleset · 4-Tier Ladder:</strong>
+    <div class="tiers">
+      <span><strong>Free Preview:</strong> Browser + <code>cert_audit_chrome_p256_ca</code></span> ·
+      <span><strong>$19 Offline Pack:</strong> Pure-stdlib CR-21 ZIP</span> ·
+      <a class="pill" href="https://buy.polar.sh/polar_cl_KQGTQ8JO2nPjREZ4B990bMPeLZgVdDIQl71243HQw10" rel="noopener">Pro ($49 one-time)</a>
+      <a class="pill" href="https://buy.polar.sh/polar_cl_A67FKIdvXK4HuZzjXoPMh9JAQpLzQ1FqSPe1F0Q1zAr" rel="noopener">Team ($149–$299/yr)</a>
+      <a class="pill" href="/">Back to godparticle.dev</a>
+    </div>
+  </div>
+</main>
+<script>
+(function(){
+  const P256_OID = '1.2.840.10045.3.1.7';
+  const CURVES = {'1.2.840.10045.3.1.7':'secp256r1 (P-256)','1.3.132.0.34':'secp384r1 (P-384)','1.3.132.0.35':'secp521r1 (P-521)'};
+  const RDNS = {'2.5.4.3':'CN','2.5.4.6':'C','2.5.4.10':'O'};
+  const BROKEN_SAMPLE = `-----BEGIN CERTIFICATE-----
+MIIBSTCB76ADAgECAhRpF09OUE4CP3SQsnFGjL6cfSFKLjAKBggqhkjOPQQDAjAd
+MRswGQYDVQQDDBJEZW1vIFAyNTYgSW50ZXIgQ0EwHhcNMjYxMjAxMDAwMDAwWhcN
+MjcwMzAxMDAwMDAwWjAaMRgwFgYDVQQDDA9hcHAuZXhhbXBsZS5jb20wWTATBgcq
+hkjOPQIBBggqhkjOPQMBBwNCAARsr5J7e+zbHKI6T2m3b6HxddwyJn0JbumcgKtB
+k2RwRhzP9KumHLbzN2JMx0/Ad0dq3eMptFrYD4mnuDE+XyCAoxAwDjAMBgNVHRMB
+Af8EAjAAMAoGCCqGSM49BAMCA0kAMEYCIQD0Y9JA0lG4SaAzupYp0nt5BqNznOL4
+pP9HF4ZR0fx3oAIhALzvbw+bienGTmOFrIj2h6LNId6FpQPFqqnEiCy5Dj7A
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+MIIBXjCCAQSgAwIBAgIUJw6YfRClJXK1pT3SJUIvoksyyXkwCgYIKoZIzj0EAwIw
+HDEaMBgGA1UEAwwRRGVtbyBQMjU2IFJvb3QgQ0EwHhcNMjYxMjAxMDAwMDAwWhcN
+MjcxMjAxMDAwMDAwWjAdMRswGQYDVQQDDBJEZW1vIFAyNTYgSW50ZXIgQ0EwWTAT
+BgcqhkjOPQIBBggqhkjOPQMBBwNCAAQYXDaWD+bNR2VdoWklDu+fOlEqy0FwHvO4
+9Zv/d5ehOmG7W5l9m12aejG73TJ6V+DqAc8awDfEZ/kQlrYHOSu3oyMwITAPBgNV
+HRMBAf8EBTADAQH/MA4GA1UdDwEB/wQEAwIBhjAKBggqhkjOPQQDAgNIADBFAiAh
+YMDm2BPRgdGlYrdZ7vOv+bb5hQGKsdxEJwZF+kQw/QIhANEHEen9ryJ104gPL2pQ
+JsgHfug2214lt4OjEh+7hrFb
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+MIIBXTCCAQOgAwIBAgIUPtxVvbxLF67zHd7XS9UyDJATA78wCgYIKoZIzj0EAwIw
+HDEaMBgGA1UEAwwRRGVtbyBQMjU2IFJvb3QgQ0EwHhcNMjYxMjAxMDAwMDAwWhcN
+MjcxMjAxMDAwMDAwWjAcMRowGAYDVQQDDBFEZW1vIFAyNTYgUm9vdCBDQTBZMBMG
+ByqGSM49AgEGCCqGSM49AwEHA0IABIfMbtPVdWr/kYDsrSXOrxdY5NrJJRkQcUMf
+CAL+T44BZRVD9TO6DDRny3EotSRKL4lCdBH6WHpzQ9MjsabtTbujIzAhMA8GA1Ud
+EwEB/wQFMAMBAf8wDgYDVR0PAQH/BAQDAgGGMAoGCCqGSM49BAMCA0gAMEUCIHU9
+zA/JbNLL7m8E1cxZ8vltjtXgPVj7AspiS9Suqa8zAiEA1qztjdpeL/P0LmxzqtDR
+/5BmkgJUyvuy605c9IIExGo=
+-----END CERTIFICATE-----`;
+  const OK_SAMPLE = `-----BEGIN CERTIFICATE-----
+MIIBZTCB7aADAgECAhQZPFhkafsSvR9vzKl+yCMp3pLApDAKBggqhkjOPQQDAjAc
+MRowGAYDVQQDDBFEZW1vIFAzODQgUm9vdCBDQTAeFw0yNjEyMDEwMDAwMDBaFw0y
+NzAzMDEwMDAwMDBaMBkxFzAVBgNVBAMMDm9rLmV4YW1wbGUuY29tMFkwEwYHKoZI
+zj0CAQYIKoZIzj0DAQcDQgAEzU8+PVh/lynvPMYbJAHFp34jW3+DKooooBRZwGGj
+q9B5MxbYwavhUAOEGi7t+0+p3DGxauubGb5XNJmzr9SW46MQMA4wDAYDVR0TAQH/
+BAIwADAKBggqhkjOPQQDAgNnADBkAjALt8woJcNZBZyfikVX8q3h97qD4SkGF3J4
+hCO7+Pjo06ZPqgC5Ell+liqPMjJ8vE8CMDRvQgwNi+8omOobybRBa+VnDc262hMe
+bqkg1lTqjIm8go4HFOFvA6/lyaiZ1GTi8A==
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+MIIBmzCCASCgAwIBAgIUaJ/9aG8wKW3CP1Vfke2MPxVb+a0wCgYIKoZIzj0EAwIw
+HDEaMBgGA1UEAwwRRGVtbyBQMzg0IFJvb3QgQ0EwHhcNMjYxMjAxMDAwMDAwWhcN
+MjcxMjAxMDAwMDAwWjAcMRowGAYDVQQDDBFEZW1vIFAzODQgUm9vdCBDQTB2MBAG
+ByqGSM49AgEGBSuBBAAiA2IABE9dVrRU7iPvjq0uRUaDfGeFv51FLDvsFslhhAPV
+XBFtHlWiNr3E7XgV3cakb6sOb3TAkJHbAhIUe4v2A6mXDRE+dbaM9vQy11qFUycq
+IkCZbJzQRBa/9mrkW0OeW71ZwqMjMCEwDwYDVR0TAQH/BAUwAwEB/zAOBgNVHQ8B
+Af8EBAMCAYYwCgYIKoZIzj0EAwIDaQAwZgIxAOK8//x27IeMkyARtB4pb463wBOR
+TnmMwAp+0aUnjNnChK1l+nSGteVMGWEjejsvjwIxAOAMVyAOQOf4e/ZiRXbRtQUe
+T9X6fzJ8NyCNq60JeBJP/nx0vApoepO3YcvSZHD1MQ==
+-----END CERTIFICATE-----`;
+
+  function tlv(buf, off) {
+    if (off >= buf.length) throw new Error('Truncated DER');
+    const tag = buf[off], cls = (tag >> 6) & 3;
+    let num = tag & 31, p = off + 1;
+    if (num === 31) { num = 0; do { num = (num << 7) | (buf[p] & 127); } while (buf[p++] & 128); }
+    let len = buf[p++];
+    if (len & 128) { const k = len & 127; len = 0; for (let j = 0; j < k; j++) len = len * 256 + buf[p++]; }
+    return { tag, cls, num, val: buf.subarray(p, p + len), end: p + len };
+  }
+  function kids(buf) { const out = []; let p = 0; while (p < buf.length) { const n = tlv(buf, p); out.push(n); p = n.end; } return out; }
+  function oidStr(b) {
+    const a = []; let p = 0;
+    while (p < b.length) {
+      let v = 0; while (true) { const x = b[p++]; v = (v << 7) | (x & 127); if (!(x & 128)) break; }
+      if (!a.length) a.push(v < 40 ? 0 : v < 80 ? 1 : 2, v < 40 ? v : v < 80 ? v - 40 : v - 80); else a.push(v);
+    }
+    return a.join('.');
+  }
+  function nameStr(node) {
+    const td = new TextDecoder();
+    return kids(node.val).map(s => kids(s.val).map(kv => {
+      const p = kids(kv.val);
+      return p.length >= 2 && p[0].tag === 6 ? (RDNS[oidStr(p[0].val)] || oidStr(p[0].val)) + '=' + td.decode(p[1].val) : '';
+    }).filter(Boolean).join('+')).reverse().join(', ');
+  }
+  function parsePem(pem) {
+    const bin = atob(pem.replace(/-----[^-]+-----|\s/g, ''));
+    const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+    const cert = tlv(bytes, 0), tbs = kids(kids(cert.val)[0].val);
+    let i = (tbs[0].cls === 2 && tbs[0].num === 0) ? 1 : 0;
+    const issuer = nameStr(tbs[i + 2]), subject = nameStr(tbs[i + 4]);
+    const spki = kids(tbs[i + 5].val), alg = kids(spki[0].val);
+    const algOid = alg[0] && alg[0].tag === 6 ? oidStr(alg[0].val) : 'unknown';
+    const curveOid = (algOid === '1.2.840.10045.2.1' && alg[1] && alg[1].tag === 6) ? oidStr(alg[1].val) : null;
+    let isCa = false;
+    for (const n of tbs.slice(i + 6)) {
+      if (n.cls === 2 && n.num === 3) {
+        for (const ext of kids(tlv(n.val, 0).val)) {
+          const ep = kids(ext.val);
+          if (ep[0] && ep[0].tag === 6 && oidStr(ep[0].val) === '2.5.29.19') {
+            const bc = kids(tlv(ep[ep.length - 1].val, 0).val);
+            if (bc[0] && bc[0].tag === 1) isCa = bc[0].val[0] !== 0;
+          }
+        }
+      }
+    }
+    const role = isCa ? (subject === issuer ? 'Root CA' : 'Intermediate/Cross CA') : 'Leaf Server';
+    const isP256 = curveOid === P256_OID;
+    const status = (isCa && isP256) ? 'BLOCKED (Chrome 164 Mar 15, 2027)' : (!isCa && isP256) ? 'EXEMPT LEAF (Allowed)' : 'COMPLIANT';
+    return { subject, issuer, role, isCa, curve: CURVES[curveOid] || (algOid === '1.2.840.113549.1.1.1' ? 'RSA' : algOid), curveOid: curveOid || algOid, isP256, status };
+  }
+  const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  function run() {
+    const raw = document.getElementById('pemIn').value;
+    if (/PRIVATE KEY/i.test(raw)) { document.getElementById('out').innerHTML = '<pre class="bad">Refused: never paste private keys into a browser.</pre>'; return; }
+    const blocks = raw.match(/-----BEGIN CERTIFICATE-----[\s\S]*?-----END CERTIFICATE-----/g) || [];
+    if (!blocks.length) { document.getElementById('out').innerHTML = '<pre class="warn">No PEM CERTIFICATE blocks found.</pre>'; return; }
+    try {
+      const rows = blocks.slice(0, 6).map(parsePem);
+      const viol = rows.filter(r => r.isCa && r.isP256).length;
+      const exempt = rows.filter(r => !r.isCa && r.isP256).length;
+      let html = '<p>' + (viol ? '<span class="bad">FAIL: ' + viol + ' CA:TRUE P-256 certificate(s) distrusted on 2027-03-15</span>' : '<span class="ok">PASS: 0 CA:TRUE P-256 violations</span>') + ' · Leaf P-256 exemptions: <strong>' + exempt + '</strong></p>';
+      html += '<table><tr><th>#</th><th>Subject</th><th>Role</th><th>Curve / Key</th><th>OID</th><th>Chrome 164 Verdict</th></tr>';
+      rows.forEach((r, idx) => {
+        const cls = (r.isCa && r.isP256) ? 'bad' : 'ok';
+        html += '<tr><td>' + idx + '</td><td>' + esc(r.subject) + '</td><td>' + esc(r.role) + '</td><td>' + esc(r.curve) + '</td><td><code>' + esc(r.curveOid) + '</code></td><td class="' + cls + '">' + esc(r.status) + '</td></tr>';
+      });
+      document.getElementById('out').innerHTML = html + '</table>';
+    } catch (e) {
+      document.getElementById('out').innerHTML = '<pre class="bad">ASN.1 parse error: ' + esc(e.message) + '</pre>';
+    }
+  }
+  document.getElementById('sample').onclick = () => { document.getElementById('pemIn').value = BROKEN_SAMPLE; run(); };
+  document.getElementById('sampleOk').onclick = () => { document.getElementById('pemIn').value = OK_SAMPLE; run(); };
+  document.getElementById('run').onclick = run;
+  document.getElementById('clear').onclick = () => { document.getElementById('pemIn').value = ''; document.getElementById('out').innerHTML = '<pre>Cleared.</pre>'; };
+})();
+</script>
+</body>
+</html>
