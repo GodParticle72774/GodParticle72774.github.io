@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src https://cloudflareinsights.com; img-src 'self' data:; object-src 'none'; base-uri 'self';">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2375e0c4'/%3E%3Cpath d='M23 10H9V22H23V16H16' fill='none' stroke='%230d1218' stroke-width='3'/%3E%3C/svg%3E">
   <title>GodParticle · Deterministic 2027 Compliance Tools (godparticle.dev)</title>
   <meta name="description" content="100% Deterministic · Zero LLM · Zero Cloud Upload · Pay Once for 2027 Ruleset. Local compliance validators, offline packs, and MCP servers at godparticle.dev.">
@@ -206,6 +206,16 @@
         <a class="btn" href="https://skillhq.dev/skills/godparticle72774/eu-battery-passport-2027-pack" target="_blank" rel="noopener">EU Battery Passport ($19 SkillHQ)</a>
         <a class="btn" href="https://www.agensi.io/skills/eu-battery-passport-2027-auditor" target="_blank" rel="noopener">EU Battery Passport ($19 Agensi)</a>
       </div>
+      <p class="label" id="offline-packs">Individual offline packs · $19 each on Payhip</p>
+      <div class="links" role="group" aria-labelledby="offline-packs">
+        <a href="https://payhip.com/b/5i6Lx" target="_blank" rel="noopener">IFRS 18 &amp; ESEF</a>
+        <a href="https://payhip.com/b/Gcho7" target="_blank" rel="noopener">EU Battery Passport</a>
+        <a href="https://payhip.com/b/6WOwU" target="_blank" rel="noopener">GHA FleetGuard</a>
+        <a href="https://payhip.com/b/AL5PS" target="_blank" rel="noopener">Chrome P-256 CA</a>
+        <a href="https://payhip.com/b/dGDzJ" target="_blank" rel="noopener">GHA Q1 Auth</a>
+        <a href="https://payhip.com/b/zHTy0" target="_blank" rel="noopener">Shopify Expiring Token Audit</a>
+        <a href="https://payhip.com/b/O3ale" target="_blank" rel="noopener">Receipt Binder Ed25519</a>
+      </div>
       <div class="links"><a href="https://godparticle.dev/.well-known/mcp-catalog.json">MCP catalog ↗</a><a href="/llms.txt">llms.txt</a><a href="https://apify.com/godparticle">Apify Store</a><a href="https://marketplace.visualstudio.com/items?itemName=GodParticle.shopguard-vscode">VS Marketplace</a><a href="https://open-vsx.org/extension/GodParticle/shopguard-vscode">Open VSX</a></div>
     </header>
     <main>
@@ -350,7 +360,7 @@ import "@lemonsqueezy/lemonsqueezy.js";</textarea>
       <p><strong>How do the TY2026 Form 1099-DA $10,000 stablecoin and $600 PDAP cliffs work?</strong><br>
       <span style="color:var(--muted);">Under IRS Form 1099-DA instructions (Reg. 1.6045-1), optional qualifying stablecoin net proceeds &le; $10,000 are exempt (above $10,000 emit one aggregated return per token/DTI). PDAP sales use a $600 all-or-nothing cliff: &le; $600 is exempt, while $600.01+ makes 100% of that customer's PDAP sales reportable.</span></p>
       <p><strong>Do these validators send data to any server?</strong><br>
-      <span style="color:var(--muted);">No. This page enforces <code>Content-Security-Policy: connect-src 'none'</code> so every check executes strictly in local browser memory with zero network egress.</span></p>
+      <span style="color:var(--muted);">The browser validators process your inputs locally. This homepage uses Cloudflare Web Analytics to measure visits. The seven standalone 2027 playgrounds keep <code>connect-src 'none'</code> and load no analytics scripts.</span></p>
     </section>
 
     </main>
@@ -532,5 +542,6 @@ import "@lemonsqueezy/lemonsqueezy.js";</textarea>
       switchTab('t1099da', document.querySelector('[data-tab="t1099da"]'));
     }
   </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "546ac684174f434b890502f4ebd1506c"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
