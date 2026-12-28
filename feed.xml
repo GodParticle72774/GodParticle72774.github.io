@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>https://godparticle.dev/feed.xml</id>
+  <title>GodParticle · Deterministic 2027 Compliance Releases</title>
+  <subtitle>Offline compliance validators, pure-stdlib packs, browser playgrounds, and MCP 2026-07-28 servers.</subtitle>
+  <link href="https://godparticle.dev/feed.xml" rel="self" type="application/atom+xml"/>
+  <link href="https://godparticle.dev/" rel="alternate" type="text/html"/>
+  <updated>2026-12-28T08:45:00Z</updated>
+  <author>
+    <name>GodParticle</name>
+    <email>support@godparticle.dev</email>
+    <uri>https://godparticle.dev/</uri>
+  </author>
+
+  <entry>
+    <id>https://godparticle.dev/#suite-2027-refresh</id>
+    <title>GodParticle 2027 Compliance Suites &amp; 7 Zero-Dep Playgrounds Live</title>
+    <link href="https://godparticle.dev/"/>
+    <updated>2026-12-28T08:45:00Z</updated>
+    <summary>Ten pure-stdlib offline 2027 compliance packs ($19 each, $149 Pro Pass, $299 5-Seat Team Pack on Polar MoR and Payhip) paired with seven zero-egress browser playgrounds and seven live MCP servers.</summary>
+  </entry>
+
+  <entry>
+    <id>https://godparticle.dev/playgrounds/shopify-expiring-token-audit.html</id>
+    <title>Shopify 2027 Expiring Token &amp; GraphQL Audit Playground</title>
+    <link href="https://godparticle.dev/playgrounds/shopify-expiring-token-audit.html"/>
+    <updated>2026-12-27T21:55:00Z</updated>
+    <summary>Zero-dependency browser validator for Shopify Jan 1 / Jan 15 / Apr 1, 2027 expiring OAuth token and GraphQL 2026-01/2026-04 cutovers.</summary>
+  </entry>
+
+  <entry>
+    <id>https://pypi.org/project/eu-battery-passport-2027/1.0.0/</id>
+    <title>eu-battery-passport-2027 1.0.0 on PyPI, Official MCP Registry &amp; GitHub .mcpb</title>
+    <link href="https://pypi.org/project/eu-battery-passport-2027/1.0.0/"/>
+    <updated>2026-12-27T13:35:00Z</updated>
+    <summary>Six deterministic MCP tools for February 18, 2027 EU Regulation (EU) 2023/1542 battery passport JSON-LD and GS1 Digital Link GTIN-14 validation.</summary>
+  </entry>
+
+  <entry>
+    <id>https://pypi.org/project/ifrs18-esef-validator/1.0.0/</id>
+    <title>ifrs18-esef-validator 1.0.0 on PyPI, Official MCP Registry &amp; GitHub .mcpb</title>
+    <link href="https://pypi.org/project/ifrs18-esef-validator/1.0.0/"/>
+    <updated>2026-12-27T13:05:00Z</updated>
+    <summary>Five deterministic MCP tools for January 1, 2027 IFRS 18 Operating/Investing/Financing subtotals, MPM reconciliation, and ESEF iXBRL checks.</summary>
+  </entry>
+
+  <entry>
+    <id>https://pypi.org/project/cert-airlock-100/1.2.0/</id>
+    <title>cert-airlock-100 1.2.0 — Chrome 164 ECDSA P-256 CA &amp; CA/B SC-081v3</title>
+    <link href="https://pypi.org/project/cert-airlock-100/1.2.0/"/>
+    <updated>2026-12-27T12:26:00Z</updated>
+    <summary>Thirteen MCP tools for CA/B SC-081v3 100d/47d TLS lifetimes, ACME ARI, CycloneDX 1.6 CBOM, and Chrome 164 ECDSA P-256 CA chain checks.</summary>
+  </entry>
+
+  <entry>
+    <id>https://pypi.org/project/ec01-1099-mcp/1.3.0/</id>
+    <title>ec01-1099-mcp 1.3.0 — Roth Catch-Up 2027 &amp; 1099 IRIS</title>
+    <link href="https://pypi.org/project/ec01-1099-mcp/1.3.0/"/>
+    <updated>2026-12-27T10:44:00Z</updated>
+    <summary>Fifteen deterministic MCP tools covering TY 2026 Form 1099-NEC/K state thresholds, IRS IRIS, 2027 PFML, and IRS Notice 2026-66 / T.D. 10033 Roth Catch-Up 2027 audits.</summary>
+  </entry>
+
+  <entry>
+    <id>https://pypi.org/project/gp-einvoice-mcp/1.1.0/</id>
+    <title>gp-einvoice-mcp 1.1.0 — DE XRechnung, PL KSeF FA(3) &amp; SK Peppol 2027</title>
+    <link href="https://pypi.org/project/gp-einvoice-mcp/1.1.0/"/>
+    <updated>2026-12-27T07:16:00Z</updated>
+    <summary>Nine deterministic MCP tools for EN 16931, Germany Wave 2 XRechnung 3.0.2 / ZUGFeRD, Poland KSeF FA(3), and Slovakia Peppol 2027 validation.</summary>
+  </entry>
+
+  <entry>
+    <id>https://api.godparticle.dev/.well-known/mcp.json</id>
+    <title>m2m-x402-oracles 2.0.0 — 6 Ed25519-Signed Q1 2027 Oracles</title>
+    <link href="https://api.godparticle.dev/.well-known/mcp.json"/>
+    <updated>2026-12-27T11:12:00Z</updated>
+    <summary>Streamable HTTP MCP 2026-07-28 edge gateway on Cloudflare Workers serving six Ed25519-signed compliance oracles via Base USDC x402 or Polar credits.</summary>
+  </entry>
+</feed>

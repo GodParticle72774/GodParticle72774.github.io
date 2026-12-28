@@ -4,378 +4,726 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src https://cloudflareinsights.com; img-src 'self' data:; object-src 'none'; base-uri 'self';">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2375e0c4'/%3E%3Cpath d='M23 10H9V22H23V16H16' fill='none' stroke='%230d1218' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2334d399'/%3E%3Cpath d='M23 10H9V22H23V16H16' fill='none' stroke='%230b1017' stroke-width='3'/%3E%3C/svg%3E">
   <title>GodParticle · Deterministic 2027 Compliance Tools (godparticle.dev)</title>
-  <meta name="description" content="100% Deterministic · Zero LLM · Zero Cloud Upload · Pay Once for 2027 Ruleset. Local compliance validators, offline packs, and MCP servers at godparticle.dev.">
+  <meta name="description" content="100% Deterministic · Zero LLM · Zero Cloud Upload · Pay Once for 2027 Ruleset. Seven browser playgrounds, seven MCP servers, nine SARIF GitHub Actions, and offline stdlib compliance packs.">
   <link rel="canonical" href="https://godparticle.dev/">
-  <style>
-    /* Unified Design System: Apple HIG + Material 3 Layout + Fluent 2 + IBM Carbon 2x Spacing */
-    :root {
-      color-scheme: dark light;
-      /* IBM Carbon 2x Spacing Scale */
-      --sp-2: 4px;
-      --sp-3: 8px;
-      --sp-4: 12px;
-      --sp-5: 16px;
-      --sp-6: 24px;
-      --sp-7: 32px;
-      --sp-8: 40px;
-      --sp-9: 48px;
-      --sp-10: 64px;
-      /* Material 3 Tonal Surfaces + Fluent 2 Dark Canvas */
-      --surface: #0c1117;
-      --surface-1: #141b24;
-      --surface-2: #1b2430;
-      --surface-nav: rgba(12, 17, 23, 0.82);
-      --surface-code: #090d12;
-      --outline: #2b3847;
-      --outline-strong: #3d4f63;
-      --on-surface: #eef3f8;
-      --on-surface-muted: #9eb0c2;
-      --primary: #4f9cff;
-      --primary-fill: #1f5fcc;
-      --accent: #34d399;
-      --accent-fill: #0f6b53;
-      --warn: #f59e0b;
-      --danger: #f87171;
-      /* Fluent 2 Corner Radii & Elevation */
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.28), 0 4px 12px rgba(0, 0, 0, 0.16);
-      /* Apple HIG + Fluent 2 System Typography */
-      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable", "Segoe UI", system-ui, Roboto, sans-serif;
-      --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
-      --bg: var(--surface);
-      --panel: var(--surface-1);
-      --panel-2: var(--surface-2);
-      --border: var(--outline);
-      --text: var(--on-surface);
-      --muted: var(--on-surface-muted);
-      --accent-2: var(--accent);
-    }
-    @media (prefers-color-scheme: light) {
-      :root {
-        --surface: #f7f9fc;
-        --surface-1: #ffffff;
-        --surface-2: #eef2f7;
-        --surface-nav: rgba(247, 249, 252, 0.86);
-        --surface-code: #f1f5f9;
-        --outline: #d5dee8;
-        --outline-strong: #aebdcb;
-        --on-surface: #111827;
-        --on-surface-muted: #4b5c6e;
-        --primary: #0f56c9;
-        --primary-fill: #0f56c9;
-        --accent: #047857;
-        --accent-fill: #047857;
-        --warn: #b45309;
-        --danger: #b91c1c;
-        --shadow-1: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.05);
+  <link rel="alternate" type="application/atom+xml" title="GodParticle Releases" href="https://godparticle.dev/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://godparticle.dev/">
+  <meta property="og:title" content="GodParticle · Deterministic 2027 Compliance Suites">
+  <meta property="og:description" content="100% Deterministic · Zero LLM · Zero Cloud Upload · Pay Once for 2027 Ruleset. Browser validators, pure-stdlib packs, SARIF CI gates, and MCP 2026-07-28 servers.">
+  <meta property="og:image" content="https://godparticle.dev/og-card.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GodParticle · Deterministic 2027 Compliance Suites">
+  <meta name="twitter:description" content="Zero-LLM deterministic compliance validators for 2027 IRS, EU e-invoice, IFRS 18, EU Battery Passport, TLS, Shopify, and GitHub Actions.">
+  <meta name="twitter:image" content="https://godparticle.dev/og-card.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://godparticle.dev/#org",
+        "name": "GodParticle",
+        "url": "https://godparticle.dev/",
+        "email": "support@godparticle.dev",
+        "sameAs": [
+          "https://github.com/GodParticle72774",
+          "https://pypi.org/user/GodParticle72774/",
+          "https://apify.com/godparticle"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "GodParticle 2027 Compliance Suite",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Cross-platform",
+        "url": "https://godparticle.dev/",
+        "publisher": { "@id": "https://godparticle.dev/#org" },
+        "offers": [
+          { "@type": "Offer", "name": "Individual Offline 2027 Pack", "price": "19.00", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Pro Pass (All 10 Offline Packs)", "price": "149.00", "priceCurrency": "USD", "url": "https://payhip.com/b/kwZar" },
+          { "@type": "Offer", "name": "5-Seat Team Pack (Polar MoR)", "price": "299.00", "priceCurrency": "USD", "url": "https://buy.polar.sh/polar_cl_R9mWjGaIgxE4mZVwkOIZgGTtsJwEElGrzOvmp4DKuj0" }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "cert-airlock-100",
+        "softwareVersion": "1.2.0",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Cross-platform",
+        "url": "https://pypi.org/project/cert-airlock-100/1.2.0/",
+        "publisher": { "@id": "https://godparticle.dev/#org" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "ec01-1099-mcp",
+        "softwareVersion": "1.3.0",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Cross-platform",
+        "url": "https://pypi.org/project/ec01-1099-mcp/1.3.0/",
+        "publisher": { "@id": "https://godparticle.dev/#org" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "gp-einvoice-mcp",
+        "softwareVersion": "1.1.0",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Cross-platform",
+        "url": "https://pypi.org/project/gp-einvoice-mcp/1.1.0/",
+        "publisher": { "@id": "https://godparticle.dev/#org" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "ifrs18-esef-validator",
+        "softwareVersion": "1.0.0",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Cross-platform",
+        "url": "https://pypi.org/project/ifrs18-esef-validator/1.0.0/",
+        "publisher": { "@id": "https://godparticle.dev/#org" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "eu-battery-passport-2027",
+        "softwareVersion": "1.0.0",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Cross-platform",
+        "url": "https://pypi.org/project/eu-battery-passport-2027/1.0.0/",
+        "publisher": { "@id": "https://godparticle.dev/#org" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "w2-obbba-mcp",
+        "softwareVersion": "1.0.1",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Cross-platform",
+        "url": "https://pypi.org/project/w2-obbba-mcp/1.0.1/",
+        "publisher": { "@id": "https://godparticle.dev/#org" }
       }
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--surface);
-      color: var(--on-surface);
-      font-family: var(--sans);
-      font-size: 16px;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-      overflow-wrap: anywhere;
-    }
-    a { color: var(--primary); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-    /* M3 Expanded (>=840px) Container */
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--sp-7) var(--sp-10); }
-    header { padding: 0 0 var(--sp-7); margin-bottom: var(--sp-7); border-bottom: 1px solid var(--outline); }
-    /* Apple HIG Translucent Navigation Bar */
-    nav {
-      position: sticky; top: 0; z-index: 20;
-      display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-5);
-      padding: var(--sp-4) 0;
-      margin-bottom: var(--sp-6);
-      background: var(--surface-nav);
-      backdrop-filter: saturate(180%) blur(14px);
-      -webkit-backdrop-filter: saturate(180%) blur(14px);
-      border-bottom: 1px solid var(--outline);
-      font-size: 0.94rem;
-    }
-    nav strong { margin-right: auto; color: var(--on-surface); font-size: 1.02rem; letter-spacing: -0.015em; }
-    nav a { min-height: 36px; display: inline-flex; align-items: center; }
-    .label, small { font: 600 0.78rem/1.3 var(--mono); color: var(--accent); }
-    .label { letter-spacing: 0.1em; text-transform: uppercase; margin: var(--sp-8) 0 var(--sp-3); }
-    h1 { font-size: clamp(2.1rem, 4.8vw, 3.4rem); line-height: 1.08; letter-spacing: -0.035em; margin: var(--sp-4) 0 var(--sp-4); }
-    h2 { margin: 0 0 var(--sp-3); font-size: 1.25rem; letter-spacing: -0.02em; line-height: 1.25; }
-    .lead { max-width: 65ch; font-size: 1.08rem; margin: 0 0 var(--sp-4); }
-    .muted { color: var(--on-surface-muted); font-size: 0.94rem; }
-    .sub { color: var(--on-surface-muted); font-size: 0.93rem; margin: 0 0 var(--sp-5); max-width: 72ch; }
-    .links { display: flex; flex-wrap: wrap; gap: var(--sp-5); align-items: center; font-size: 0.94rem; margin-top: var(--sp-4); }
-    .controls { display: flex; flex-wrap: wrap; gap: var(--sp-4); margin: var(--sp-5) 0; align-items: center; }
-    /* Apple HIG 44px Hit Targets + Fluent 2 Hairline Controls */
-    .btn, .tab {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-height: 44px; padding: var(--sp-3) var(--sp-5);
-      border-radius: var(--radius-sm); font-weight: 600; font-size: 0.92rem;
-      border: 1px solid var(--outline-strong); background: var(--surface-2);
-      color: var(--on-surface); cursor: pointer; text-align: center;
-      transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
-    }
-    .btn:hover, .tab:hover { border-color: var(--primary); text-decoration: none; transform: translateY(-1px); }
-    .btn-primary { background: var(--primary-fill); border-color: var(--primary); color: #ffffff; }
-    .btn-green { background: var(--accent-fill); border-color: var(--accent); color: #ffffff; }
-    .tabs { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-bottom: var(--sp-5); }
-    .tab { background: var(--surface-1); color: var(--on-surface-muted); }
-    .tab.active { background: var(--surface-2); color: var(--on-surface); border-color: var(--primary); box-shadow: inset 0 -2px 0 var(--primary); }
-    /* Fluent 2 + M3 Tonal Cards with Carbon 24px Inner Padding */
-    .card {
-      background: var(--surface-1); border: 1px solid var(--outline);
-      border-radius: var(--radius-md); padding: var(--sp-6);
-      margin-bottom: var(--sp-6); box-shadow: var(--shadow-1);
-    }
-    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); margin-bottom: var(--sp-6); }
-    .pair > .card { margin-bottom: 0; }
-    .directory ul { padding: 0; list-style: none; margin: var(--sp-4) 0 0; }
-    .directory li {
-      display: flex; justify-content: space-between; align-items: baseline;
-      gap: var(--sp-4); padding: var(--sp-3) 0; border-top: 1px solid var(--outline);
-    }
-    .directory small { white-space: nowrap; }
-    .fleet ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--sp-6); font-size: 0.92rem; }
-    textarea {
-      width: 100%; min-height: 116px; padding: var(--sp-4); border-radius: var(--radius-sm);
-      border: 1px solid var(--outline-strong); background: var(--surface-code); color: var(--on-surface);
-      font-family: var(--mono); font-size: 0.87rem; line-height: 1.5; resize: vertical;
-    }
-    .out {
-      background: var(--surface-code); border: 1px solid var(--outline); border-radius: var(--radius-sm);
-      padding: var(--sp-5); font-family: var(--mono); font-size: 0.85rem; overflow-x: auto;
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    th, td { text-align: left; padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--outline); }
-    th { color: var(--on-surface-muted); font-weight: 600; }
-    code { font-family: var(--mono); font-size: 0.88em; padding: 1px 5px; border-radius: 4px; background: var(--surface-2); }
-    .pill-ok { color: var(--accent); font-weight: 700; }
-    .pill-warn { color: var(--warn); font-weight: 700; }
-    .pill-crit { color: var(--danger); font-weight: 700; }
-    .cta-bar {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: var(--sp-5); margin-top: var(--sp-5); padding: var(--sp-5); border-radius: var(--radius-sm);
-      background: var(--surface-2); border: 1px solid var(--outline-strong);
-    }
-    .hidden { display: none; }
-    footer {
-      margin-top: var(--sp-9); padding-top: var(--sp-6); border-top: 1px solid var(--outline);
-      color: var(--on-surface-muted); font-size: 0.86rem; line-height: 1.6;
-    }
-    /* M3 Medium Window Class (600px–839px) */
-    @media (max-width: 839px) {
-      .wrap { padding: 0 var(--sp-6) var(--sp-9); }
-      .fleet ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    /* M3 Compact Window Class (<600px) */
-    @media (max-width: 599px) {
-      .wrap { padding: 0 var(--sp-5) var(--sp-8); }
-      .pair, .fleet ul { grid-template-columns: 1fr; }
-      .card { padding: var(--sp-5); }
-      nav strong { width: 100%; }
-      .tab, .btn { width: 100%; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; animation: none !important; }
-    }
-  </style>
+    ]
+  }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to catalog</a>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">GodParticle</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#playgrounds">Playgrounds</a>
+        <a href="#pricing">Packs</a>
+        <a href="#mcp">MCP &amp; API</a>
+        <a href="#validators">Validators</a>
+        <a href="#ci-tools">CI &amp; Apps</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="mailto:support@godparticle.dev">support@godparticle.dev</a>
+        <a href="https://github.com/GodParticle72774" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </div>
+
   <div class="wrap">
-    <header>
-      <nav><strong>GodParticle</strong><a href="#systems">Systems</a><a href="#actors">Actors</a><a href="#validators">Validators</a><a href="mailto:support@godparticle.dev">support@godparticle.dev</a><a href="https://github.com/GodParticle72774">GitHub ↗</a></nav>
-      <p class="label">https://godparticle.dev · support@godparticle.dev</p>
-      <h1>GodParticle</h1>
-      <p class="lead"><strong>100% Deterministic · Zero LLM · Zero Cloud Upload · Pay Once for 2027 Ruleset.</strong> Offline compliance validators, pure-stdlib packs, and MCP servers for TLS, IRS 1099/Roth, e-invoicing, and CI/CD cutovers.</p>
-      <p class="muted"><strong>Tiers:</strong> Free Preview (browser/CLI) · $19 Offline Pack (CR-21 pure-stdlib ZIP) · $49 Pro (full workspace + SARIF) · $149 Pro Pass (all 10 offline packs) · $299 5-Seat Team Pack · <a href="https://github.com/GodParticle72774/compliance-agent-skills">MIT skills for skills.sh and Gemini CLI</a></p>
+    <header class="hero">
+      <p class="eyebrow">https://godparticle.dev · support@godparticle.dev</p>
+      <h1>Deterministic 2027 Compliance Suites</h1>
+      <p class="lead"><strong>100% Deterministic · Zero LLM · Zero Cloud Upload · Pay Once for 2027 Ruleset.</strong> Audit 2027 IRS payroll and 1099 cliffs, IFRS 18 P&amp;L subtotals, EU e-invoices, EU Battery Passports, Chrome 164 ECDSA P-256 CA chains, GitHub/npm OIDC cutovers, and Shopify sunset deadlines offline.</p>
+      <p class="muted"><strong>Tiers:</strong> Free Browser Preview · $19 Individual Offline Pack (CR-21 pure-stdlib ZIP) · $49–$59 Polar Pro Hub · $149 Pro Pass (All 10 Offline Packs) · $299 5-Seat Team Pack (Global MoR VAT + 7 License Benefits)</p>
       <div class="controls">
-        <a class="btn btn-green" href="https://payhip.com/b/kwZar" target="_blank" rel="noopener">All 10 Offline Packs — $149 Pro Pass</a>
         <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_R9mWjGaIgxE4mZVwkOIZgGTtsJwEElGrzOvmp4DKuj0?utm_source=godparticle_dev&amp;utm_medium=web" target="_blank" rel="noopener">5-Seat Team Pack (Polar MoR) — $299</a>
+        <a class="btn btn-green" href="https://payhip.com/b/kwZar" target="_blank" rel="noopener">All 10 Offline Packs (Pro Pass) — $149</a>
         <a class="btn" href="https://payhip.com/b/zBwAQ" target="_blank" rel="noopener">5-Seat Team Pack (Payhip) — $299</a>
-        <a class="btn" href="https://skillhq.dev/skills/godparticle72774/ifrs18-esef-2027-validator-pack" target="_blank" rel="noopener">IFRS 18 ESEF ($19 SkillHQ)</a>
-        <a class="btn" href="https://www.agensi.io/skills/ifrs-18-and-esef-2027-validator-pack" target="_blank" rel="noopener">IFRS 18 ESEF ($19 Agensi)</a>
-        <a class="btn" href="https://skillhq.dev/skills/godparticle72774/eu-battery-passport-2027-pack" target="_blank" rel="noopener">EU Battery Passport ($19 SkillHQ)</a>
-        <a class="btn" href="https://www.agensi.io/skills/eu-battery-passport-2027-auditor" target="_blank" rel="noopener">EU Battery Passport ($19 Agensi)</a>
+        <a class="btn" href="#playgrounds">Try 7 Zero-Upload Playgrounds ↓</a>
       </div>
-      <p class="label" id="offline-packs">Individual offline packs · $19 each on Payhip</p>
-      <div class="links" role="group" aria-labelledby="offline-packs">
-        <a href="https://payhip.com/b/5i6Lx" target="_blank" rel="noopener">IFRS 18 &amp; ESEF</a>
-        <a href="https://payhip.com/b/Gcho7" target="_blank" rel="noopener">EU Battery Passport</a>
-        <a href="https://payhip.com/b/6WOwU" target="_blank" rel="noopener">GHA FleetGuard</a>
-        <a href="https://payhip.com/b/AL5PS" target="_blank" rel="noopener">Chrome P-256 CA</a>
-        <a href="https://payhip.com/b/dGDzJ" target="_blank" rel="noopener">GHA Q1 Auth</a>
-        <a href="https://payhip.com/b/zHTy0" target="_blank" rel="noopener">Shopify Expiring Token Audit</a>
-        <a href="https://payhip.com/b/O3ale" target="_blank" rel="noopener">Receipt Binder Ed25519</a>
+      <div class="link-list">
+        <a href="/.well-known/mcp-catalog.json">MCP Catalog JSON ↗</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/feed.xml">Atom Feed</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="https://github.com/GodParticle72774/compliance-agent-skills" target="_blank" rel="noopener">MIT Agent Skills</a>
       </div>
-      <div class="links"><a href="https://godparticle.dev/.well-known/mcp-catalog.json">MCP catalog ↗</a><a href="/llms.txt">llms.txt</a><a href="https://apify.com/godparticle">Apify Store</a><a href="https://marketplace.visualstudio.com/items?itemName=GodParticle.shopguard-vscode">VS Marketplace</a><a href="https://open-vsx.org/extension/GodParticle/shopguard-vscode">Open VSX</a></div>
     </header>
-    <main>
-    <div class="directory" id="systems">
-    <p class="label">01 / Production systems</p>
-    <div class="pair">
-      <section class="card"><h2>Hosted compliance gateway</h2>
-      <p class="muted">Cloudflare Workers v2.0.0 · MCP 2026-07-28 · 6 Ed25519 x402 tools</p>
-      <p>Run 6 deterministic checks over Streamable HTTP: NPI/OIG screening, Shopify ScriptTag sunset, Roth Catch-Up 2027, CA/B SC-081v3 / Chrome 164 TLS, and GHA 2027 CI lint. Each clearance receipt carries an Ed25519 signature via Base USDC x402 or Polar credits.</p>
-      <div class="links"><a href="https://api.godparticle.dev/mcp">MCP endpoint (api.godparticle.dev)</a><a href="https://api.godparticle.dev/.well-known/mcp.json">Discovery JSON</a><a href="https://glama.ai/mcp/connectors/io.github.GodParticle72774/m2m-x402-oracles">Glama Connector</a><a href="https://github.com/GodParticle72774/m2m-x402-oracles">Source</a></div></section>
-      <section class="card"><h2>Official MCP Registry</h2>
-      <p class="muted">7 live servers across Official MCP Registry, Glama, TensorBlock &amp; GitHub .mcpb.</p>
-      <ul><li><span><a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fm2m-x402-oracles/versions/2.0.0">m2m-x402-oracles</a> · <a href="https://glama.ai/mcp/connectors/io.github.GodParticle72774/m2m-x402-oracles">Glama</a></span><small>2.0.0</small></li>
-<li><span><a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fcert-airlock-100/versions/1.2.0">cert-airlock-100</a> · <a href="https://glama.ai/mcp/servers/GodParticle72774/cert-airlock-100">Glama</a></span><small>1.2.0</small></li>
-<li><span><a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fgp-einvoice-mcp/versions/1.1.0">gp-einvoice-mcp</a> · <a href="https://glama.ai/mcp/servers/GodParticle72774/gp-einvoice-mcp">Glama</a> · <a href="https://tensorblock.co/mcp/servers/github-godparticle72774-gp-einvoice-mcp-6db51f42">TensorBlock</a></span><small>1.1.0</small></li>
-<li><span><a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fec01-1099-mcp/versions/1.3.0">ec01-1099-mcp</a> · <a href="https://glama.ai/mcp/servers/GodParticle72774/ec01-1099-mcp">Glama</a> · <a href="https://tensorblock.co/mcp/servers/github-godparticle72774-ec01-1099-mcp-9ef16c83">TensorBlock</a></span><small>1.3.0</small></li>
-<li><span><a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fw2-obbba-mcp/versions/1.0.1">w2-obbba-mcp</a> · <a href="https://glama.ai/mcp/servers/GodParticle72774/w2-obbba-mcp">Glama</a></span><small>1.0.1</small></li>
-<li><span><a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fifrs18-esef-validator/versions/1.0.0">ifrs18-esef-validator</a> · <a href="https://github.com/GodParticle72774/ifrs18-esef-validator/releases/tag/v1.0.0">.mcpb</a></span><small>1.0.0</small></li>
-<li><span><a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Feu-battery-passport-2027/versions/1.0.0">eu-battery-passport-2027</a> · <a href="https://github.com/GodParticle72774/eu-battery-passport-2027/releases/tag/v1.0.0">.mcpb</a></span><small>1.0.0</small></li></ul></section>
-      <section class="card"><h2>Python packages</h2>
-      <p class="muted">Six MCP servers, shared runtime and two rules packages</p>
-      <ul><li><span><a href="https://pypi.org/project/gp-agent-chassis/1.0.1/">gp-agent-chassis</a></span><small>1.0.1</small></li>
-<li><span><a href="https://pypi.org/project/cert-airlock-100/1.2.0/">cert-airlock-100</a></span><small>1.2.0</small></li>
-<li><span><a href="https://pypi.org/project/gp-einvoice-mcp/1.1.0/">gp-einvoice-mcp</a></span><small>1.1.0</small></li>
-<li><span><a href="https://pypi.org/project/w2-obbba-2026/1.0.1/">w2-obbba-2026</a></span><small>1.0.1</small></li>
-<li><span><a href="https://pypi.org/project/ec01-1099-mcp/1.3.0/">ec01-1099-mcp</a></span><small>1.3.0</small></li>
-<li><span><a href="https://pypi.org/project/w2-obbba-mcp/1.0.1/">w2-obbba-mcp</a></span><small>1.0.1</small></li>
-<li><span><a href="https://pypi.org/project/irs-1099-2026/1.0.0/">irs-1099-2026</a></span><small>1.0.0</small></li>
-<li><span><a href="https://pypi.org/project/ifrs18-esef-validator/1.0.0/">ifrs18-esef-validator</a></span><small>1.0.0</small></li>
-<li><span><a href="https://pypi.org/project/eu-battery-passport-2027/1.0.0/">eu-battery-passport-2027</a></span><small>1.0.0</small></li>
-<li id="ec02-einvoice"><a href="/playgrounds/einvoice/">gp-einvoice-mcp · XML preview</a><small>1.1.0</small></li><li><a href="/playgrounds/ec01/">EC-01 preview</a> · <a href="/playgrounds/cert-airlock-100/">CertAirlock preview</a></li>
-</ul>
-      <code>pip install w2-obbba-mcp ec01-1099-mcp</code></section>
-      <section class="card"><h2>ShopGuard</h2>
-      <p class="muted">GodParticle.shopguard-vscode · v1.3.0</p>
-      <p>Catch deprecated Shopify scripts and accessibility issues in the editor. Send SARIF findings to code review through GitHub Actions.</p>
-      <div class="links"><a href="https://open-vsx.org/extension/GodParticle/shopguard-vscode">Open VSX</a><a href="https://marketplace.visualstudio.com/items?itemName=GodParticle.shopguard-vscode">VS Code</a><a href="https://github.com/GodParticle72774/shopguard-ci-action">CI action</a></div>
-      <p><code>code --install-extension GodParticle.shopguard-vscode</code></p></section>
-    </div>
-    <section class="card fleet" id="actors"><h2>Apify Server Actors</h2>
-      <p class="muted">Nine services with OpenAPI 3.1 schemas. Find each authenticated Standby <code>/mcp</code> URL in the <a href="https://godparticle.dev/.well-known/mcp-catalog.json">catalog</a>.</p>
-      <ul><li><span><a href="https://apify.com/godparticle/agent-shield">agent-shield</a></span><small>0.1.6</small></li>
-<li><span><a href="https://apify.com/godparticle/domain-deliverability-audit">domain-deliverability-audit</a></span><small>0.1.4</small></li>
-<li><span><a href="https://apify.com/godparticle/govcon-sam-usaspending-intel">govcon-sam-usaspending-intel</a></span><small>0.1.2</small></li>
-<li><span><a href="https://apify.com/godparticle/npi-oig-provider-verifier">npi-oig-provider-verifier</a></span><small>0.1.5</small></li>
-<li><span><a href="https://apify.com/godparticle/ofac-global-sanctions-screener">ofac-global-sanctions-screener</a></span><small>0.1.5</small></li>
-<li><span><a href="https://apify.com/godparticle/policy-gate">policy-gate</a></span><small>0.1.6</small></li>
-<li><span><a href="https://apify.com/godparticle/sec-edgar-filings-extractor">sec-edgar-filings-extractor</a></span><small>0.1.2</small></li>
-<li><span><a href="https://apify.com/godparticle/shopify-app-store-intel">shopify-app-store-intel</a></span><small>0.1.3</small></li>
-<li><span><a href="https://apify.com/godparticle/shopify-sunset-lead-finder">shopify-sunset-lead-finder</a></span><small>0.1.3</small></li>
-</ul></section>
-    </div>
-    <p class="label" id="validators">02 / Browser validators</p>
-    <h2>Check a sample locally</h2>
-    <p class="muted">Up to three rows or snippets per check. Inputs stay in this tab. 2027 zero-dep playgrounds: <a href="/playgrounds/chrome-p256-chain.html">Chrome 164 P-256 CA Chain</a> · <a href="/playgrounds/roth-catchup-2027.html">Roth Catch-Up 2027 ($155k / $11,750)</a> · <a href="/playgrounds/gha-npm-oidc-2027.html">GHA + npm OIDC + OAuth # 2027</a> · <a href="/playgrounds/ifrs18-esef-2027.html">IFRS 18 &amp; ESEF 2027 P&amp;L</a> · <a href="/playgrounds/eu-einvoice-2027.html">EU 2027 E-Invoice (DE · PL KSeF · SK Peppol)</a> · <a href="/playgrounds/eu-battery-passport-2027.html">EU Battery Passport 2027</a> · <a href="/playgrounds/shopify-expiring-token-audit.html">Shopify 2027 Expiring Token</a>.</p>
-    <div class="tabs" role="tablist">
-      <button class="tab active" data-tab="t1099nec" onclick="switchTab('t1099nec', this)">1. TY2026 1099-NEC / 1099-K State Cliffs</button>
-      <button class="tab" data-tab="t1099da" onclick="switchTab('t1099da', this)">2. TY2026 Form 1099-DA Crypto Lot Splitter</button>
-      <button class="tab" data-tab="tshopify" onclick="switchTab('tshopify', this)">3. Shopify Mar 2027 &amp; Lemon Squeezy Scanner</button>
+
+    <div class="filter-wrap">
+      <div class="filter-bar" role="group" aria-label="Filter catalog by domain">
+        <button class="pill" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="pill" type="button" data-filter="tax" aria-pressed="false">Tax &amp; Payroll</button>
+        <button class="pill" type="button" data-filter="eu" aria-pressed="false">EU &amp; ESG</button>
+        <button class="pill" type="button" data-filter="security" aria-pressed="false">Security &amp; CI/CD</button>
+        <button class="pill" type="button" data-filter="shopify" aria-pressed="false">Shopify</button>
+        <button class="pill" type="button" data-filter="hosted" aria-pressed="false">Hosted x402 &amp; Apify</button>
+        <button class="pill" type="button" data-filter="desktop" aria-pressed="false">Desktop &amp; Game Dev</button>
+      </div>
+      <span id="filterStatus" class="filter-status" aria-live="polite">Showing all catalog items</span>
     </div>
 
-    <!-- TAB 1: 1099-NEC / 1099-K -->
-    <section id="t1099nec" class="card">
-      <h2>TY2026 Form 1099-NEC &amp; 1099-K State Dead-Zone Validator (Free 3-Row Check)</h2>
-      <p class="sub">Enter up to 3 payee rows as <code>STATE,FORM,AMOUNT</code> (e.g. <code>MO,NEC,1450</code> or <code>OK,NEC,850</code> or <code>MA,K,750</code>). For MO enter Missouri-source payments. Add the matching federal duty as YES or NO in column 4 for exceptions or split-source totals. For example, <code>MO,NEC,1200,YES</code> requires direct filing. For MO 1099-K specify the federal duty because transaction count matters.</p>
-      <textarea id="necInput">MO,NEC,1450
+    <main id="main">
+      <!-- SECTION 01: 7 ZERO-DEP PLAYGROUNDS -->
+      <section id="playgrounds" aria-labelledby="h-playgrounds">
+        <p class="label">01 / Zero-egress browser playgrounds</p>
+        <h2 id="h-playgrounds">Zero-Upload 2027 Browser Validators</h2>
+        <p class="capsule">Seven standalone 2027 browser validators run deterministic Vanilla JavaScript under strict <code>Content-Security-Policy: connect-src 'none'</code> with zero analytics beacons and zero cloud uploads. Teams verify statutory boundaries locally in seconds before deploying matching offline Python packs, SARIF CI gates, or MCP servers in production.</p>
+
+        <div class="grid-3">
+          <article class="card catalog-item" data-cat="security">
+            <div class="badge-row"><span class="badge badge-accent">Security &amp; CI/CD</span><span class="badge">Mar 15, 2027</span></div>
+            <h3>Chrome 164 ECDSA P-256 CA Chain</h3>
+            <p class="muted">Pure-JS ASN.1 DER validator checking CA/B Forum SC-081v3 100-day/47-day TLS validity and Chrome 164 ECDSA P-256 CA chain rules.</p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="/playgrounds/chrome-p256-chain.html">Open Playground</a>
+              <a class="btn" href="https://payhip.com/b/AL5PS" target="_blank" rel="noopener">Pack $19</a>
+            </div>
+            <p class="sources">Sources: <a href="https://cabforum.org/working-groups/server/baseline-requirements/" target="_blank" rel="noopener">CA/B Forum BR</a> · <a href="https://www.chromium.org/Home/chromium-security/root-ca-policy/" target="_blank" rel="noopener">Chrome Root Policy</a></p>
+          </article>
+
+          <article class="card catalog-item" data-cat="tax">
+            <div class="badge-row"><span class="badge badge-accent">Tax &amp; Payroll</span><span class="badge">Jan 1, 2027</span></div>
+            <h3>Roth Catch-Up 2027 Payroll Audit</h3>
+            <p class="muted">Checks prior-year 2026 Box 3 FICA wages above $155,000, $25,500 deferral, $8,500 age 50+, $11,750 ages 60–63, and $250 de minimis.</p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="/playgrounds/roth-catchup-2027.html">Open Playground</a>
+              <a class="btn" href="https://buy.polar.sh/polar_cl_gsz9TMlxqXOV3wIUFpUNJKu8BcwPqm9dpYkft0GjCxO" target="_blank" rel="noopener">Polar Pro $49</a>
+            </div>
+            <p class="sources">Source: <a href="https://www.irs.gov/retirement-plans" target="_blank" rel="noopener">IRS Notice 2026-66 / T.D. 10033</a></p>
+          </article>
+
+          <article class="card catalog-item" data-cat="security">
+            <div class="badge-row"><span class="badge badge-accent">Security &amp; CI/CD</span><span class="badge">Q1–Apr 2027</span></div>
+            <h3>GitHub + npm Q1 2027 Auth Cutover</h3>
+            <p class="muted">Audits workflow YAML for Jan 5 token expiry, Feb 1 OAuth <code>#</code> ban, Feb 28 npm OIDC cutover, 40-char SHA pins, and Apr 1 <code>ubuntu-22.04</code> EOS.</p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="/playgrounds/gha-npm-oidc-2027.html">Open Playground</a>
+              <a class="btn" href="https://payhip.com/b/dGDzJ" target="_blank" rel="noopener">Pack $19</a>
+            </div>
+            <p class="sources">Source: <a href="https://docs.github.com/en/actions" target="_blank" rel="noopener">GitHub Actions Docs</a></p>
+          </article>
+
+          <article class="card catalog-item" data-cat="eu">
+            <div class="badge-row"><span class="badge badge-accent">EU &amp; ESG</span><span class="badge">Jan 1, 2027</span></div>
+            <h3>IFRS 18 &amp; ESEF 2027 P&amp;L Validator</h3>
+            <p class="muted">Validates Operating, Investing, and Financing P&amp;L subtotals, Management-defined Performance Measures (MPMs), and ESEF iXBRL tie-outs.</p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="/playgrounds/ifrs18-esef-2027.html">Open Playground</a>
+              <a class="btn" href="https://www.agensi.io/skills/ifrs-18-and-esef-2027-validator-pack" target="_blank" rel="noopener">Agensi $19</a>
+            </div>
+            <p class="sources">Sources: <a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-18-presentation-and-disclosure-in-financial-statements/" target="_blank" rel="noopener">IFRS 18</a> · <a href="https://www.esma.europa.eu/issuer-disclosure/electronic-reporting" target="_blank" rel="noopener">ESMA ESEF</a></p>
+          </article>
+
+          <article class="card catalog-item" data-cat="eu">
+            <div class="badge-row"><span class="badge badge-accent">EU &amp; ESG</span><span class="badge">Jan 1, 2027</span></div>
+            <h3>EU 2027 E-Invoice Preflight</h3>
+            <p class="muted">Checks EN 16931 XML totals and mandates across Germany XRechnung 3.0.2 / ZUGFeRD €800k Wave 2, Poland KSeF FA(3), and Slovakia Peppol.</p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="/playgrounds/eu-einvoice-2027.html">Open Playground</a>
+              <a class="btn" href="https://buy.polar.sh/polar_cl_40m79tpISG59gkVHzXe90THQ1tIhiUhAtGfvm476Kk8" target="_blank" rel="noopener">Polar Pro $49</a>
+            </div>
+            <p class="sources">Source: <a href="https://ec.europa.eu/digital-building-blocks/sites/display/DIGITAL/eInvoicing" target="_blank" rel="noopener">EU EN 16931 Digital</a></p>
+          </article>
+
+          <article class="card catalog-item" data-cat="eu">
+            <div class="badge-row"><span class="badge badge-accent">EU &amp; ESG</span><span class="badge">Feb 18, 2027</span></div>
+            <h3>EU Battery Passport 2027 Validator</h3>
+            <p class="muted">Verifies EU Reg. (EU) 2023/1542 JSON-LD battery passport payloads, carbon-footprint declarations, recycled cobalt/nickel ratios, and GS1 GTIN-14 links.</p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="/playgrounds/eu-battery-passport-2027.html">Open Playground</a>
+              <a class="btn" href="https://www.agensi.io/skills/eu-battery-passport-2027-auditor" target="_blank" rel="noopener">Agensi $19</a>
+            </div>
+            <p class="sources">Source: <a href="https://eur-lex.europa.eu/eli/reg/2023/1542/oj" target="_blank" rel="noopener">EUR-Lex 2023/1542</a></p>
+          </article>
+
+          <article class="card catalog-item" data-cat="shopify">
+            <div class="badge-row"><span class="badge badge-accent">Shopify</span><span class="badge">Jan–Apr 2027</span></div>
+            <h3>Shopify Expiring Token &amp; GraphQL Audit</h3>
+            <p class="muted">Flags Jan 1, Jan 15, and Apr 1, 2027 expiring offline OAuth token regressions and deprecated GraphQL 2026-01/2026-04 API usage locally.</p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="/playgrounds/shopify-expiring-token-audit.html">Open Playground</a>
+              <a class="btn" href="https://payhip.com/b/zHTy0" target="_blank" rel="noopener">Pack $19</a>
+            </div>
+            <p class="sources">Source: <a href="https://shopify.dev/docs/apps/build/authentication-authorization" target="_blank" rel="noopener">Shopify Dev Auth</a></p>
+          </article>
+
+          <article class="card card-tonal catalog-item" data-cat="tax eu security">
+            <div class="badge-row"><span class="badge">Classic Previews</span></div>
+            <h3>XML, CertAirlock &amp; 1099 Previews</h3>
+            <p class="muted">Dedicated preview routes and canonical quick-checks for EN 16931 XML, CertAirlock-100, and TY 2026 1099-NEC / 1099-DA rulesets.</p>
+            <div class="link-list">
+              <a href="/playgrounds/cert-airlock-100/">CertAirlock-100</a>
+              <a href="/playgrounds/einvoice/">EN 16931 XML</a>
+              <a href="/playgrounds/ec01/">EC-01 1099</a>
+              <a href="/1099-nec/">1099-NEC</a>
+              <a href="/1099-da/">1099-DA</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 02: COMMERCIAL LADDER & MoR CHECKOUTS -->
+      <section id="pricing" aria-labelledby="h-pricing">
+        <p class="label">02 / Commercial pricing ladder &amp; MoR checkouts</p>
+        <h2 id="h-pricing">Offline Compliance Packs &amp; Merchant-of-Record Licensing</h2>
+        <p class="capsule">All paid packs ship deterministic Python 3.10+ standard-library code with zero external paywalls, zero cloud calls, and unlimited batch JSON and SARIF 2.1.0 outputs. Polar.sh, Agensi, and SkillHQ act as Merchants of Record for global VAT and invoicing, paired with Payhip instant downloads.</p>
+
+        <div class="grid-3">
+          <article class="card card-tonal catalog-item" data-cat="tax eu security shopify">
+            <div class="badge-row"><span class="badge badge-price">$149 – $299</span><span class="badge badge-accent">All 10 Packs</span></div>
+            <h3>2027 Team &amp; Pro Suites</h3>
+            <p class="muted">Bundle all 10 offline CR-21 packs. The $299 Polar MoR 5-Seat Team Pack includes global VAT handling and 7 automated license benefits.</p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_R9mWjGaIgxE4mZVwkOIZgGTtsJwEElGrzOvmp4DKuj0" target="_blank" rel="noopener">5-Seat Team (Polar MoR) $299</a>
+              <a class="btn btn-green" href="https://payhip.com/b/kwZar" target="_blank" rel="noopener">Pro Pass (Payhip) $149</a>
+              <a class="btn" href="https://payhip.com/b/zBwAQ" target="_blank" rel="noopener">5-Seat Team (Payhip) $299</a>
+            </div>
+            <details>
+              <summary>SHA-256 checksums for all 12 suite &amp; pack ZIPs</summary>
+              <pre>ef93d8b054a08452ead9a33f5b3910d7999eb9ea97f0664706aeae2e8615904e  godparticle-2027-compliance-pro-pass.zip
+5058363a80406346653cdca75faf88e49b65273998fad4edbbc6cdfce79552fd  godparticle-2027-compliance-5seat-team-pack.zip
+5a32f5680617b8987311ca147cdec7de1cd66abb6c417783c299f8dc48d6408b  irs-2027-1099-iris-da-migration-pack.zip
+7a939d463f1ef85f732282798484d31a3d135d24b3decf53ae3e5dada76f5045  de-2027-xrechnung-zugferd-en16931-pack.zip
+68f5117379857cbb9039b8861639599e1aa169e4532e678e78a9fd44aacaa69b  cab-sc081-100day-tls-acme-ari-pack.zip
+6726881db9bfc4fa52e3f774cfb8d870fab3982f0e2b0a7c75c016561f5ea3ad  ifrs18-esef-2027-validator-pack.zip
+6dbd3dff04b82065b503d3535a0a5a19fed9d7c93c9ead17e51e1498244962c1  eu-battery-passport-2027-pack.zip
+70b9d920f48fbd9080813ae3989581e3b001f9bf183902f7e31c5ae2cf580ec2  gha-fleetguard-2027-ci-sunset-pack.zip
+f8ad593050afd3103a0e3c798f7c21f8e415939cedbb2b6f98eda26ca4e520df  chrome-164-p256-ca-gate-pack.zip
+6b3baf27d30e89a0dcf77b15f8d8d378634d620f785a0f2760028a1777d53c77  gha-q1-auth-cutover-2027-pack.zip
+b36934af24836e2094926e44f59daf8afc5422f7deae055e6d81c1bd6e0ba1be  shopify-expiring-token-audit-pack.zip
+2e67c5c4d1c17dcbfc86f9c74998ebfa8e640fb61f91dbd53bcede7f111fb2a2  gp-receipt-as-product-ed25519-pack.zip</pre>
+            </details>
+          </article>
+
+          <article class="card catalog-item" data-cat="tax">
+            <div class="badge-row"><span class="badge badge-price">$19 – $79</span><span class="badge">Tax &amp; Payroll</span></div>
+            <h3>US IRS 1099, W-2 &amp; Roth Packs</h3>
+            <p class="muted">Full 51-state 1099-NEC/K dead-zone matrices, 40-vector 1099-DA lot splitter, TY 2026 W-2 OBBBA suite, and offline CPA LocalVault.</p>
+            <ul class="kv-list">
+              <li><span>IRS 1099 IRIS &amp; DA (MoR / Payhip)</span><span class="link-list"><a href="https://www.agensi.io/skills/irs-2027-1099-iris-1099-da-migration-pack" target="_blank" rel="noopener">Agensi $19</a><a href="https://skillhq.dev/skills/godparticle72774/irs-2027-1099-iris-da-migration-pack" target="_blank" rel="noopener">SkillHQ $19</a><a href="https://payhip.com/b/YjcMb" target="_blank" rel="noopener">Payhip $19</a></span></li>
+              <li><span>51-State 1099-NEC &amp; IRIS Pro</span><a href="https://buy.polar.sh/polar_cl_gsz9TMlxqXOV3wIUFpUNJKu8BcwPqm9dpYkft0GjCxO" target="_blank" rel="noopener">Polar MoR $49</a></li>
+              <li><span>Form 1099-DA 40-Vector Pack</span><a href="https://buy.polar.sh/polar_cl_n4bVIJnOf8g3nLCsKUeEy60m3lHwzQAmL2IRG1QN5ur" target="_blank" rel="noopener">Polar MoR $59</a></li>
+              <li><span>2026 W-2 OBBBA Audit Suite Pro</span><a href="https://buy.polar.sh/polar_cl_OKqtpKZTQT5T0zOWenEMhztfdBYkpKKdfVqDt41tbuN" target="_blank" rel="noopener">Polar MoR $49</a></li>
+              <li><span>DockPack LocalVault Pro</span><a href="https://buy.polar.sh/polar_cl_a1jlff6ONZVin6Xe6QEdwNbVvlDva3SGYkKlK3AjXec" target="_blank" rel="noopener">Polar MoR $79/mo</a></li>
+            </ul>
+          </article>
+
+          <article class="card catalog-item" data-cat="eu">
+            <div class="badge-row"><span class="badge badge-price">$19 – $49</span><span class="badge">EU &amp; ESG</span></div>
+            <h3>EU E-Invoice, IFRS 18 &amp; Battery</h3>
+            <p class="muted">Offline CR-21 packs across MoR storefronts for EN 16931 / XRechnung / ZUGFeRD, IFRS 18 P&amp;L / ESEF, and EU Battery Passport 2023/1542.</p>
+            <ul class="kv-list">
+              <li><span>DE XRechnung &amp; EN 16931</span><span class="link-list"><a href="https://www.agensi.io/skills/germany-2027-xrechnung-zugferd-en-16931-pack" target="_blank" rel="noopener">Agensi $19</a><a href="https://skillhq.dev/skills/godparticle72774/de-2027-xrechnung-zugferd-en16931-pack" target="_blank" rel="noopener">SkillHQ $19</a><a href="https://payhip.com/b/zkQU7" target="_blank" rel="noopener">Payhip $19</a></span></li>
+              <li><span>EN 16931 / KSeF / Peppol Pro</span><a href="https://buy.polar.sh/polar_cl_40m79tpISG59gkVHzXe90THQ1tIhiUhAtGfvm476Kk8" target="_blank" rel="noopener">Polar MoR $49</a></li>
+              <li><span>IFRS 18 &amp; ESEF 2027</span><span class="link-list"><a href="https://www.agensi.io/skills/ifrs-18-and-esef-2027-validator-pack" target="_blank" rel="noopener">Agensi $19</a><a href="https://skillhq.dev/skills/godparticle72774/ifrs18-esef-2027-validator-pack" target="_blank" rel="noopener">SkillHQ $19</a><a href="https://payhip.com/b/5i6Lx" target="_blank" rel="noopener">Payhip $19</a></span></li>
+              <li><span>EU Battery Passport 2027</span><span class="link-list"><a href="https://www.agensi.io/skills/eu-battery-passport-2027-auditor" target="_blank" rel="noopener">Agensi $19</a><a href="https://skillhq.dev/skills/godparticle72774/eu-battery-passport-2027-pack" target="_blank" rel="noopener">SkillHQ $19</a><a href="https://payhip.com/b/Gcho7" target="_blank" rel="noopener">Payhip $19</a></span></li>
+            </ul>
+          </article>
+
+          <article class="card catalog-item" data-cat="security">
+            <div class="badge-row"><span class="badge badge-price">$19 – $249/yr</span><span class="badge">Security &amp; CI/CD</span></div>
+            <h3>TLS, Chrome P-256, GHA &amp; Receipts</h3>
+            <p class="muted">CA/B SC-081v3 fleet auditing, Chrome 164 P-256 CA validation, GitHub Actions cutover packs, and Ed25519 cryptographic receipt binders.</p>
+            <ul class="kv-list">
+              <li><span>CA/B SC-081 100d TLS &amp; ARI</span><span class="link-list"><a href="https://www.agensi.io/skills/ca-b-sc-081-100-day-tls-acme-ari-pack" target="_blank" rel="noopener">Agensi $19</a><a href="https://skillhq.dev/skills/godparticle72774/cab-sc081-100day-tls-acme-ari-pack" target="_blank" rel="noopener">SkillHQ $19</a><a href="https://payhip.com/b/tSJU2" target="_blank" rel="noopener">Payhip $19</a></span></li>
+              <li><span>CertAirlock-100 Pro / Team / Org</span><span class="link-list"><a href="https://buy.polar.sh/polar_cl_KQGTQ8JO2nPjREZ4B990bMPeLZgVdDIQl71243HQw10" target="_blank" rel="noopener">Pro $49</a><a href="https://buy.polar.sh/polar_cl_A67FKIdvXK4HuZzjXoPMh9JAQpLzQ1FqSPe1F0Q1zAr" target="_blank" rel="noopener">Team $149/yr</a><a href="https://buy.polar.sh/polar_cl_dt2ivAiXeC2ndbyvtEeDFA1QZSDxvAbT3Zy3m1nqAak" target="_blank" rel="noopener">Org $249/yr</a></span></li>
+              <li><span>GHA FleetGuard 2027 CI Sunset</span><a href="https://payhip.com/b/6WOwU" target="_blank" rel="noopener">Payhip $19</a></li>
+              <li><span>Chrome 164 P-256 CA Gate</span><a href="https://payhip.com/b/AL5PS" target="_blank" rel="noopener">Payhip $19</a></li>
+              <li><span>GHA Q1 Auth Cutover 2027</span><a href="https://payhip.com/b/dGDzJ" target="_blank" rel="noopener">Payhip $19</a></li>
+              <li><span>Receipt Binder Ed25519</span><a href="https://payhip.com/b/O3ale" target="_blank" rel="noopener">Payhip $19</a></li>
+            </ul>
+          </article>
+
+          <article class="card catalog-item" data-cat="shopify">
+            <div class="badge-row"><span class="badge badge-price">$19 – $49/mo</span><span class="badge">Shopify</span></div>
+            <h3>ShopGuard &amp; Shopify 2027 Packs</h3>
+            <p class="muted">Offline expiring-token and ScriptTag sunset checks for Shopify themes, apps, VS Code workspaces, and organization CI gates.</p>
+            <ul class="kv-list">
+              <li><span>Shopify Expiring Token Audit</span><a href="https://payhip.com/b/zHTy0" target="_blank" rel="noopener">Payhip $19</a></li>
+              <li><span>ShopGuard Offline Pack</span><a href="https://payhip.com/b/ewL8t" target="_blank" rel="noopener">Payhip $29</a></li>
+              <li><span>ShopGuard VS Code Pro</span><a href="https://buy.polar.sh/polar_cl_SiC0WSswTPE6iMBmcb4iJEU5Q0h7LzfCLCPuV14vphh" target="_blank" rel="noopener">Polar MoR $19/mo</a></li>
+              <li><span>ShopGuard CI Team / Org</span><span class="link-list"><a href="https://buy.polar.sh/polar_cl_2DyySWmQvYiNVvV6o360T5vN4phk43H6Ui6wY2ZWVCa" target="_blank" rel="noopener">Team $29/mo</a><a href="https://buy.polar.sh/polar_cl_bvDmKzeX4StvPgnLHBBUElquVmM2W5SbQUVIQ0XWbAi" target="_blank" rel="noopener">Org $49/mo</a></span></li>
+            </ul>
+          </article>
+
+          <article class="card catalog-item" data-cat="hosted desktop">
+            <div class="badge-row"><span class="badge badge-price">$19 – $24</span><span class="badge">Credits &amp; Extension</span></div>
+            <h3>Universal Agent Credits &amp; Frostline</h3>
+            <p class="muted">One metered <code>GPAPI-*</code> key powers batch MCP tool calls across all suites, alongside Frostline Pro for EPA AIM Act HFC compliance.</p>
+            <ul class="kv-list">
+              <li><span>1,000 Universal MCP Credits (GPAPI)</span><a href="https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv" target="_blank" rel="noopener">Polar MoR $19</a></li>
+              <li><span>Frostline Pro (HFC Leak-Rate)</span><a href="https://buy.polar.sh/polar_cl_mhJXFYxyxU35nNvVqSqvQFlkKbcarzLeHGWFE1vXC0C" target="_blank" rel="noopener">Polar MoR $24</a></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 03: MCP SERVERS & PYPI -->
+      <section id="mcp" aria-labelledby="h-mcp">
+        <p class="label">03 / Official MCP Registry, PyPI &amp; Hosted Gateway</p>
+        <h2 id="h-mcp">Seven Live MCP 2026-07-28 Servers &amp; PyPI Packages</h2>
+        <p class="capsule">Six local Python MCP servers ship with PEP 740 GitHub provenance on PyPI, Official MCP Registry listings, and signed GitHub <code>.mcpb</code> desktop bundles, joined by a hosted Cloudflare Worker gateway serving six Ed25519-signed x402 tools via Base USDC or Polar credits.</p>
+
+        <div class="grid-3">
+          <article class="card catalog-item" data-cat="hosted tax security shopify">
+            <div class="badge-row"><span class="badge badge-accent">Hosted Edge</span><span class="badge">v2.0.0</span></div>
+            <h3>m2m-x402-oracles</h3>
+            <p class="muted">Streamable HTTP MCP 2026-07-28 gateway on <code>api.godparticle.dev</code> serving 6 Ed25519-signed tools: NPI/OIG, Shopify ScriptTag, Roth 2027, SC-081v3 TLS, and GHA 2027 lint.</p>
+            <div class="link-list">
+              <a href="https://api.godparticle.dev/mcp" target="_blank" rel="noopener">MCP Endpoint</a>
+              <a href="https://api.godparticle.dev/.well-known/mcp.json" target="_blank" rel="noopener">mcp.json</a>
+              <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fm2m-x402-oracles/versions/2.0.0" target="_blank" rel="noopener">Registry 2.0.0</a>
+              <a href="https://glama.ai/mcp/connectors/io.github.GodParticle72774/m2m-x402-oracles" target="_blank" rel="noopener">Glama</a>
+              <a href="https://github.com/GodParticle72774/m2m-x402-oracles" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <details>
+              <summary>x402 endpoints &amp; Streamable HTTP config</summary>
+              <pre>{
+  "mcpServers": {
+    "godparticle-x402": {
+      "type": "streamable-http",
+      "url": "https://api.godparticle.dev/mcp"
+    }
+  }
+}</pre>
+            </details>
+          </article>
+
+          <article class="card catalog-item" data-cat="security">
+            <div class="badge-row"><span class="badge badge-accent">13 Tools</span><span class="badge">v1.2.0</span></div>
+            <h3>cert-airlock-100</h3>
+            <p class="muted">CA/B SC-081v3 100d/47d TLS, ACME ARI, CycloneDX 1.6 CBOM, BIMI SVG, K8s/Terraform manifests, and Chrome 164 ECDSA P-256 CA chain audit.</p>
+            <div class="link-list">
+              <a href="https://pypi.org/project/cert-airlock-100/1.2.0/" target="_blank" rel="noopener">PyPI 1.2.0</a>
+              <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fcert-airlock-100/versions/1.2.0" target="_blank" rel="noopener">Registry</a>
+              <a href="https://github.com/GodParticle72774/cert-airlock-100/releases/tag/v1.2.0" target="_blank" rel="noopener">.mcpb v1.2.0</a>
+              <a href="https://glama.ai/mcp/servers/GodParticle72774/cert-airlock-100" target="_blank" rel="noopener">Glama</a>
+              <a href="https://github.com/GodParticle72774/cert-airlock-100" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <details>
+              <summary>Install command &amp; .mcpb SHA-256</summary>
+              <pre>pip install cert-airlock-100==1.2.0
+# .mcpb SHA-256: 30cebc3c7038d84298537a23618ff0b9cb1160d82aad9b7ecd66e5bbdf6758fd</pre>
+            </details>
+          </article>
+
+          <article class="card catalog-item" data-cat="eu">
+            <div class="badge-row"><span class="badge badge-accent">9 Tools</span><span class="badge">v1.1.0</span></div>
+            <h3>gp-einvoice-mcp</h3>
+            <p class="muted">EN 16931, Germany XRechnung 3.0.2 &amp; ZUGFeRD, Poland KSeF FA(3) <code>defusedxml</code>, and Slovakia Peppol 2027 preflight validation.</p>
+            <div class="link-list">
+              <a href="https://pypi.org/project/gp-einvoice-mcp/1.1.0/" target="_blank" rel="noopener">PyPI 1.1.0</a>
+              <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fgp-einvoice-mcp/versions/1.1.0" target="_blank" rel="noopener">Registry</a>
+              <a href="https://github.com/GodParticle72774/gp-einvoice-mcp/releases/tag/v1.1.0" target="_blank" rel="noopener">.mcpb v1.1.0</a>
+              <a href="https://glama.ai/mcp/servers/GodParticle72774/gp-einvoice-mcp" target="_blank" rel="noopener">Glama</a>
+              <a href="https://tensorblock.co/mcp/servers/github-godparticle72774-gp-einvoice-mcp-6db51f42" target="_blank" rel="noopener">TensorBlock</a>
+            </div>
+            <details>
+              <summary>Install command</summary>
+              <pre>pip install gp-einvoice-mcp==1.1.0</pre>
+            </details>
+          </article>
+
+          <article class="card catalog-item" data-cat="tax">
+            <div class="badge-row"><span class="badge badge-accent">15 Tools</span><span class="badge">v1.3.0</span></div>
+            <h3>ec01-1099-mcp</h3>
+            <p class="muted">TY 2026 1099-NEC/K state dead-zones, Missouri RSMo 143.591, IRS IRIS preflight, 2027 PFML rates, and IRS Notice 2026-66 Roth Catch-Up 2027.</p>
+            <div class="link-list">
+              <a href="https://pypi.org/project/ec01-1099-mcp/1.3.0/" target="_blank" rel="noopener">PyPI 1.3.0</a>
+              <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fec01-1099-mcp/versions/1.3.0" target="_blank" rel="noopener">Registry</a>
+              <a href="https://github.com/GodParticle72774/ec01-1099-mcp/releases/tag/v1.3.0" target="_blank" rel="noopener">.mcpb v1.3.0</a>
+              <a href="https://glama.ai/mcp/servers/GodParticle72774/ec01-1099-mcp" target="_blank" rel="noopener">Glama</a>
+              <a href="https://tensorblock.co/mcp/servers/github-godparticle72774-ec01-1099-mcp-9ef16c83" target="_blank" rel="noopener">TensorBlock</a>
+            </div>
+            <details>
+              <summary>Install command</summary>
+              <pre>pip install ec01-1099-mcp==1.3.0</pre>
+            </details>
+          </article>
+
+          <article class="card catalog-item" data-cat="tax">
+            <div class="badge-row"><span class="badge badge-accent">7 Tools</span><span class="badge">v1.0.1</span></div>
+            <h3>w2-obbba-mcp</h3>
+            <p class="muted">TY 2026 Form W-2 / W-3 OBBBA Code TT FLSA overtime, TTOC 14b occupations, tips TP, and Trump Account TA deterministic preflight.</p>
+            <div class="link-list">
+              <a href="https://pypi.org/project/w2-obbba-mcp/1.0.1/" target="_blank" rel="noopener">PyPI 1.0.1</a>
+              <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fw2-obbba-mcp/versions/1.0.1" target="_blank" rel="noopener">Registry</a>
+              <a href="https://github.com/GodParticle72774/w2-obbba-mcp/releases/tag/v1.0.1" target="_blank" rel="noopener">.mcpb v1.0.1</a>
+              <a href="https://glama.ai/mcp/servers/GodParticle72774/w2-obbba-mcp" target="_blank" rel="noopener">Glama</a>
+              <a href="https://github.com/GodParticle72774/w2-obbba-mcp" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <details>
+              <summary>Install command</summary>
+              <pre>pip install w2-obbba-mcp==1.0.1</pre>
+            </details>
+          </article>
+
+          <article class="card catalog-item" data-cat="eu">
+            <div class="badge-row"><span class="badge badge-accent">5 Tools</span><span class="badge">v1.0.0</span></div>
+            <h3>ifrs18-esef-validator</h3>
+            <p class="muted">Jan 1, 2027 IFRS 18 Operating, Investing, and Financing P&amp;L subtotals, MPM reconciliation, and ESEF iXBRL <code>defusedxml</code> validation.</p>
+            <div class="link-list">
+              <a href="https://pypi.org/project/ifrs18-esef-validator/1.0.0/" target="_blank" rel="noopener">PyPI 1.0.0</a>
+              <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fifrs18-esef-validator/versions/1.0.0" target="_blank" rel="noopener">Registry</a>
+              <a href="https://github.com/GodParticle72774/ifrs18-esef-validator/releases/tag/v1.0.0" target="_blank" rel="noopener">.mcpb v1.0.0</a>
+              <a href="https://github.com/GodParticle72774/ifrs18-esef-validator" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <details>
+              <summary>Install command</summary>
+              <pre>pip install ifrs18-esef-validator==1.0.0</pre>
+            </details>
+          </article>
+
+          <article class="card catalog-item" data-cat="eu">
+            <div class="badge-row"><span class="badge badge-accent">6 Tools</span><span class="badge">v1.0.0</span></div>
+            <h3>eu-battery-passport-2027</h3>
+            <p class="muted">Feb 18, 2027 Regulation (EU) 2023/1542 battery passport JSON-LD, GS1 Digital Link GTIN-14, carbon-footprint, and recycled-content checks.</p>
+            <div class="link-list">
+              <a href="https://pypi.org/project/eu-battery-passport-2027/1.0.0/" target="_blank" rel="noopener">PyPI 1.0.0</a>
+              <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Feu-battery-passport-2027/versions/1.0.0" target="_blank" rel="noopener">Registry</a>
+              <a href="https://github.com/GodParticle72774/eu-battery-passport-2027/releases/tag/v1.0.0" target="_blank" rel="noopener">.mcpb v1.0.0</a>
+              <a href="https://github.com/GodParticle72774/eu-battery-passport-2027" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <details>
+              <summary>Install command</summary>
+              <pre>pip install eu-battery-passport-2027==1.0.0</pre>
+            </details>
+          </article>
+
+          <article class="card card-tonal catalog-item" data-cat="tax security">
+            <div class="badge-row"><span class="badge">Libraries &amp; Directories</span></div>
+            <h3>Shared PyPI Engines &amp; MCP Indexes</h3>
+            <p class="muted">Core rulesets, shared agent chassis, and merged TensorBlock directory indexing across all 7 live MCP servers.</p>
+            <ul class="kv-list">
+              <li><span><a href="https://pypi.org/project/gp-agent-chassis/1.0.1/" target="_blank" rel="noopener">gp-agent-chassis</a> (PEP 740)</span><small class="mono">1.0.1</small></li>
+              <li><span><a href="https://pypi.org/project/w2-obbba-2026/1.0.1/" target="_blank" rel="noopener">w2-obbba-2026</a> (PEP 740)</span><small class="mono">1.0.1</small></li>
+              <li><span><a href="https://pypi.org/project/irs-1099-2026/1.0.0/" target="_blank" rel="noopener">irs-1099-2026</a></span><small class="mono">1.0.0</small></li>
+              <li><span><a href="https://github.com/TensorBlock/awesome-mcp-servers" target="_blank" rel="noopener">TensorBlock 7/7 Merged</a></span><small class="mono">Indexed</small></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 04: INLINE BROWSER VALIDATORS -->
+      <section id="validators" aria-labelledby="h-validators">
+        <p class="label">04 / Inline local row &amp; snippet validators</p>
+        <h2 id="h-validators">Run Instant Local Row &amp; Snippet Checks</h2>
+        <p class="capsule">Test up to three 1099-NEC or 1099-K payee rows, Form 1099-DA crypto dispositions, or Shopify Liquid and webhook snippets directly inside this browser tab. All parsing executes deterministically in local JavaScript with zero external transmission before upgrading to full 51-state or 40-vector packs.</p>
+
+        <div class="tabs" role="tablist" aria-label="Local Sample Validators">
+          <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="t1099nec" onclick="switchTab('t1099nec', this)">1. TY2026 1099-NEC / 1099-K State Cliffs</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="t1099da" onclick="switchTab('t1099da', this)">2. TY2026 Form 1099-DA Lot Splitter</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="tshopify" onclick="switchTab('tshopify', this)">3. Shopify Mar 2027 &amp; Webhook Scanner</button>
+        </div>
+
+        <section id="t1099nec" class="card card-full catalog-item" data-cat="tax">
+          <h3>TY2026 Form 1099-NEC &amp; 1099-K State Dead-Zone Validator (Free 3-Row Check)</h3>
+          <p class="sub">Enter up to 3 payee rows as <code>STATE,FORM,AMOUNT</code> (e.g. <code>MO,NEC,1450</code>, <code>OK,NEC,850</code>, <code>MA,K,750</code>). For MO enter Missouri-source payments; add <code>YES</code> or <code>NO</code> in column 4 for federal duty (required for MO 1099-K). Source: <a href="https://www.irs.gov/filing/e-file-information-returns-with-iris" target="_blank" rel="noopener">IRS IRIS</a>.</p>
+          <textarea id="necInput" aria-label="1099-NEC and 1099-K sample rows">MO,NEC,1450
 OK,NEC,850
 MA,K,750</textarea>
-      <div class="controls">
-        <button class="btn btn-primary" onclick="runNec()">Validate 3 Rows Locally</button>
-        <button class="btn" onclick="loadNecSample()">Load Tri-State &amp; MT Sample</button>
-      </div>
-      <div id="necOut" class="out">Click "Validate 3 Rows Locally" to run deterministic TY2026 rules.</div>
-      <div class="cta-bar">
-        <div>
-          <strong>Need all 51 jurisdictions, IRIS/Pub 1220 direct-portal flags &amp; Python CLI + SARIF?</strong><br>
-          <span style="color:var(--muted);font-size:0.88rem;">Instant Polar.sh download ($49 one-time) or offline Windows app DockPack LocalVault.</span>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a class="btn btn-green" href="https://buy.polar.sh/polar_cl_gsz9TMlxqXOV3wIUFpUNJKu8BcwPqm9dpYkft0GjCxO?utm_source=godparticle_dev&amp;utm_medium=web" target="_blank" rel="noopener">Buy Full 51-State Pack — $49</a>
-          <a class="btn" href="https://github.com/GodParticle72774/irs-1099-2026-state-thresholds" target="_blank" rel="noopener">MIT 5-State Repo</a>
-        </div>
-      </div>
-    </section>
+          <div class="controls">
+            <button class="btn btn-primary" type="button" onclick="runNec()">Validate 3 Rows Locally</button>
+            <button class="btn" type="button" onclick="loadNecSample()">Load Tri-State &amp; MT Sample</button>
+          </div>
+          <div id="necOut" class="out">Click "Validate 3 Rows Locally" to run deterministic TY2026 rules.</div>
+          <div class="cta-bar">
+            <div>
+              <strong>Need all 51 jurisdictions, IRIS/Pub 1220 direct-portal flags &amp; Python CLI + SARIF?</strong><br>
+              <span class="muted">Polar MoR download ($49 one-time) or offline Windows app DockPack LocalVault.</span>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-green" href="https://buy.polar.sh/polar_cl_gsz9TMlxqXOV3wIUFpUNJKu8BcwPqm9dpYkft0GjCxO?utm_source=godparticle_dev&amp;utm_medium=web" target="_blank" rel="noopener">Buy Full 51-State Pack — $49</a>
+              <a class="btn" href="https://github.com/GodParticle72774/irs-1099-2026-state-thresholds" target="_blank" rel="noopener">MIT 5-State Repo</a>
+            </div>
+          </div>
+        </section>
 
-    <!-- TAB 2: 1099-DA -->
-    <section id="t1099da" class="card hidden">
-      <h2>TY2026 IRS Form 1099-DA 4-Bucket Lot Splitter &amp; De Minimis Checker (Free 3-Row Check)</h2>
-      <p class="sub">Enter up to 3 digital-asset dispositions as <code>ASSET_TYPE,SYMBOL,ACQ_DATE,SALE_DATE,PROCEEDS,FEES,BASIS,DTI</code> where <code>ASSET_TYPE</code> is <code>CRYPTO</code>, <code>STABLECOIN</code>, <code>PDAP</code>, or <code>NFT</code>. Enforces covered (&ge;2026-01-01) vs noncovered (&le;2025-12-31) splits, $10,000 stablecoin net cliff, and $600 all-or-nothing PDAP/NFT cliffs.</p>
-      <textarea id="daInput">CRYPTO,BTC,2025-11-10,2026-06-15,18500,50,12000,4H95J0R2X
+        <section id="t1099da" class="card card-full hidden catalog-item" data-cat="tax">
+          <h3>TY2026 IRS Form 1099-DA 4-Bucket Lot Splitter &amp; De Minimis Checker (Free 3-Row Check)</h3>
+          <p class="sub">Enter up to 3 dispositions as <code>ASSET_TYPE,SYMBOL,ACQ_DATE,SALE_DATE,PROCEEDS,FEES,BASIS,DTI</code> where <code>ASSET_TYPE</code> is <code>CRYPTO</code>, <code>STABLECOIN</code>, <code>PDAP</code>, or <code>NFT</code>. Source: <a href="https://www.irs.gov/forms-pubs/about-form-1099-da" target="_blank" rel="noopener">IRS Form 1099-DA</a>.</p>
+          <textarea id="daInput" aria-label="1099-DA sample rows">CRYPTO,BTC,2025-11-10,2026-06-15,18500,50,12000,4H95J0R2X
 STABLECOIN,USDC,2026-02-01,2026-08-20,10150,200,10150,999999999
 PDAP,ETH,2026-03-01,2026-09-01,605,0,550,XJ95K1M2P</textarea>
-      <div class="controls">
-        <button class="btn btn-primary" onclick="runDa()">Run 1099-DA Rules Locally</button>
-        <button class="btn" onclick="loadDaSample()">Load Cliff Boundary Sample</button>
-      </div>
-      <div id="daOut" class="out">Click "Run 1099-DA Rules Locally" to evaluate TY2026 IRS Form 1099-DA rules.</div>
-      <div class="cta-bar">
-        <div>
-          <strong>Need full FIFO/HIFO/Specific-ID multi-lot splitting, 40 adversarial vectors, JSON Schema &amp; SARIF CI?</strong><br>
-          <span style="color:var(--muted);font-size:0.88rem;">Instant Polar.sh download ($59 one-time) — zero dependencies, Python 3.10+ stdlib.</span>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a class="btn btn-green" href="https://buy.polar.sh/polar_cl_n4bVIJnOf8g3nLCsKUeEy60m3lHwzQAmL2IRG1QN5ur?utm_source=godparticle_dev&amp;utm_medium=web" target="_blank" rel="noopener">Buy Full 40-Vector Pack — $59</a>
-          <a class="btn" href="https://github.com/GodParticle72774/irs-1099-da-2026-crypto-iris-pack" target="_blank" rel="noopener">MIT 5-Vector Repo</a>
-        </div>
-      </div>
-    </section>
+          <div class="controls">
+            <button class="btn btn-primary" type="button" onclick="runDa()">Run 1099-DA Rules Locally</button>
+            <button class="btn" type="button" onclick="loadDaSample()">Load Cliff Boundary Sample</button>
+          </div>
+          <div id="daOut" class="out">Click "Run 1099-DA Rules Locally" to evaluate TY2026 IRS Form 1099-DA rules.</div>
+          <div class="cta-bar">
+            <div>
+              <strong>Need full FIFO/HIFO/Specific-ID multi-lot splitting, 40 adversarial vectors &amp; SARIF CI?</strong><br>
+              <span class="muted">Polar MoR download ($59 one-time) — zero dependencies, Python 3.10+ stdlib.</span>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-green" href="https://buy.polar.sh/polar_cl_n4bVIJnOf8g3nLCsKUeEy60m3lHwzQAmL2IRG1QN5ur?utm_source=godparticle_dev&amp;utm_medium=web" target="_blank" rel="noopener">Buy Full 40-Vector Pack — $59</a>
+              <a class="btn" href="https://github.com/GodParticle72774/irs-1099-da-2026-crypto-iris-pack" target="_blank" rel="noopener">MIT 5-Vector Repo</a>
+            </div>
+          </div>
+        </section>
 
-    <!-- TAB 3: SHOPIFY & LEMON SQUEEZY -->
-    <section id="tshopify" class="card hidden">
-      <h2>Shopify March 1, 2027 ScriptTag &amp; Lemon Squeezy March 31, 2027 Scanner (Free 3-Snippet Check)</h2>
-      <p class="sub">Paste up to 3 lines of Liquid, HTML, JavaScript, or webhook URLs. Detects deprecated <code>ScriptTag</code> / <code>asyncLoad</code> / <code>checkout.liquid</code> patterns and Lemon Squeezy endpoints ahead of the March 2027 hard cutoffs.</p>
-      <textarea id="shopInput">&lt;script src="/assets/klaviyo.js"&gt;&lt;/script&gt;
+        <section id="tshopify" class="card card-full hidden catalog-item" data-cat="shopify">
+          <h3>Shopify March 1, 2027 ScriptTag &amp; Lemon Squeezy March 31, 2027 Scanner (Free 3-Snippet Check)</h3>
+          <p class="sub">Paste up to 3 lines of Liquid, HTML, JavaScript, or webhook code to detect deprecated <code>ScriptTag</code>, <code>asyncLoad</code>, <code>checkout.liquid</code>, and Lemon Squeezy endpoints ahead of March 2027 cutovers.</p>
+          <textarea id="shopInput" aria-label="Shopify and webhook sample snippets">&lt;script src="/assets/klaviyo.js"&gt;&lt;/script&gt;
 Shopify.Checkout.OrderStatus.addContentBox('thank you');
 import "@lemonsqueezy/lemonsqueezy.js";</textarea>
-      <div class="controls">
-        <button class="btn btn-primary" onclick="runShop()">Scan 3 Snippets Locally</button>
-        <button class="btn" onclick="loadShopSample()">Load Checkout &amp; Webhook Sample</button>
-      </div>
-      <div id="shopOut" class="out">Click "Scan 3 Snippets Locally" to detect March 2027 breaking patterns.</div>
-      <div class="cta-bar">
-        <div>
-          <strong>Scan entire repos automatically in VS Code &amp; GitHub Actions SARIF CI:</strong><br>
-          <span style="color:var(--muted);font-size:0.88rem;">Free open-source scanner up to 50 files; Polar Pro unlocks unlimited workspace &amp; CI org gates.</span>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a class="btn btn-green" href="https://buy.polar.sh/polar_cl_SiC0WSswTPE6iMBmcb4iJEU5Q0h7LzfCLCPuV14vphh?utm_source=godparticle_dev&amp;utm_medium=web" target="_blank" rel="noopener">ShopGuard VS Code Pro — $19/mo</a>
-          <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_2DyySWmQvYiNVvV6o360T5vN4phk43H6Ui6wY2ZWVCa?utm_source=godparticle_dev&amp;utm_medium=web" target="_blank" rel="noopener">CI Team — $29/mo</a>
-          <a class="btn" href="https://marketplace.visualstudio.com/items?itemName=GodParticle.shopguard-vscode" target="_blank" rel="noopener">VS Code Marketplace</a>
-        </div>
-      </div>
-    </section>
-    <p class="label">03 / More tools</p>
-    <section class="card"><h2>Desktop, browser, SARIF CI &amp; design</h2>
-    <p>DockPack LocalVault 0.1.1.0 runs offline on Windows (Microsoft Store 9NQ0N96R7HM1). Frostline v1.0.0 tracks refrigerant leaks offline in Chrome and Edge. Six 2027 compliance repos ship MIT SARIF 2.1.0 GitHub Actions.</p>
-    <div class="links"><a href="https://chromewebstore.google.com/detail/frostline-%E2%80%93-hfc-leak-rate/gkajalngoalkpmfcjimpbdnbedcdifjk">Frostline (Chrome)</a><a href="https://microsoftedge.microsoft.com/addons/detail/opilhmpkgdjoelbfhpmbdnkpdigffhmm">Frostline (Edge)</a><a href="https://store.godotengine.org/asset/godparticle/godparticle-touch-gesture-recorder-lite/">Touch Lite (Godot)</a><a href="https://godparticle72774.itch.io/godparticle-godot-touch-gesture-recorder-pro">Touch Pro (itch.io)</a><a href="https://github.com/GodParticle72774/tokenforge-tailwind-v4-figma">TokenForge for Figma</a><a href="https://github.com/GodParticle72774/policy-shield-action">Policy Shield CI</a><a href="https://github.com/GodParticle72774/gha-fleetguard-2027">GHA FleetGuard 2027</a><a href="https://www.agensi.io/creators/godparticle">Agensi (5/5 Live)</a></div></section>
-    <section class="card">
-      <h2>Technical FAQ</h2>
-      <p><strong>Why do sub-$2,000 TY2026 Form 1099-NEC filings create a CF/SF dead-zone?</strong><br>
-      <span style="color:var(--muted);">A state may require direct filing below the ordinary $2,000 federal NEC threshold. Missouri requires direct filing only if the same federal 1099 is required and Missouri-source payments total at least $1,200. Under RSMo 143.591 and DOR instructions, the Sunday deadline of February 28 moves to Monday, March 1, 2027. A $1,450 NEC payment alone does not trigger filing.</span></p>
-      <p><strong>How do the TY2026 Form 1099-DA $10,000 stablecoin and $600 PDAP cliffs work?</strong><br>
-      <span style="color:var(--muted);">Under IRS Form 1099-DA instructions (Reg. 1.6045-1), optional qualifying stablecoin net proceeds &le; $10,000 are exempt (above $10,000 emit one aggregated return per token/DTI). PDAP sales use a $600 all-or-nothing cliff: &le; $600 is exempt, while $600.01+ makes 100% of that customer's PDAP sales reportable.</span></p>
-      <p><strong>Do these validators send data to any server?</strong><br>
-      <span style="color:var(--muted);">The browser validators process your inputs locally. This homepage uses Cloudflare Web Analytics to measure visits. The seven standalone 2027 playgrounds keep <code>connect-src 'none'</code> and load no analytics scripts.</span></p>
-    </section>
+          <div class="controls">
+            <button class="btn btn-primary" type="button" onclick="runShop()">Scan 3 Snippets Locally</button>
+            <button class="btn" type="button" onclick="loadShopSample()">Load Checkout &amp; Webhook Sample</button>
+          </div>
+          <div id="shopOut" class="out">Click "Scan 3 Snippets Locally" to detect March 2027 breaking patterns.</div>
+          <div class="cta-bar">
+            <div>
+              <strong>Scan entire repos automatically in VS Code &amp; GitHub Actions SARIF CI:</strong><br>
+              <span class="muted">Free open-source scanner up to 50 files; Pro unlocks unlimited workspace &amp; CI org gates.</span>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-green" href="https://buy.polar.sh/polar_cl_SiC0WSswTPE6iMBmcb4iJEU5Q0h7LzfCLCPuV14vphh?utm_source=godparticle_dev&amp;utm_medium=web" target="_blank" rel="noopener">ShopGuard VS Code Pro — $19/mo</a>
+              <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_2DyySWmQvYiNVvV6o360T5vN4phk43H6Ui6wY2ZWVCa?utm_source=godparticle_dev&amp;utm_medium=web" target="_blank" rel="noopener">CI Team — $29/mo</a>
+              <a class="btn" href="https://marketplace.visualstudio.com/items?itemName=GodParticle.shopguard-vscode" target="_blank" rel="noopener">VS Marketplace</a>
+            </div>
+          </div>
+        </section>
+      </section>
 
+      <!-- SECTION 05: CI ACTIONS, APIFY, IDE, BROWSER, DESKTOP & GODOT -->
+      <section id="ci-tools" aria-labelledby="h-ci-tools">
+        <p class="label">05 / GitHub Actions, Apify Actors, IDE, Browser &amp; Desktop</p>
+        <h2 id="h-ci-tools">MIT SARIF Actions, Apify Actors, IDE &amp; Desktop Suites</h2>
+        <p class="capsule">Deploy nine MIT-licensed SARIF 2.1.0 GitHub Actions directly into pull requests, invoke nine pay-per-event Apify Server Actors with OpenAPI 3.1 Standby MCP endpoints, or run ShopGuard in VS Code, Frostline in Chrome and Edge, DockPack LocalVault on Windows, and Godot tools offline.</p>
+
+        <div class="grid-3">
+          <article class="card catalog-item" data-cat="security tax eu shopify">
+            <div class="badge-row"><span class="badge badge-accent">9 Repos</span><span class="badge">MIT SARIF 2.1.0</span></div>
+            <h3>MIT SARIF GitHub Actions</h3>
+            <p class="muted">Drop-in CI compliance gates emitting standard SARIF 2.1.0 code-scanning alerts in GitHub Pull Requests.</p>
+            <ul class="kv-list">
+              <li><a href="https://github.com/GodParticle72774/shopguard-ci-action" target="_blank" rel="noopener">shopguard-ci-action</a><small class="mono">Shopify</small></li>
+              <li><a href="https://github.com/GodParticle72774/policy-shield-action" target="_blank" rel="noopener">policy-shield-action</a><small class="mono">Policy</small></li>
+              <li><a href="https://github.com/GodParticle72774/irs-iris-1099-ci-action" target="_blank" rel="noopener">irs-iris-1099-ci-action</a><small class="mono">1099</small></li>
+              <li><a href="https://github.com/GodParticle72774/cert-airlock-100" target="_blank" rel="noopener">cert-airlock-100</a><small class="mono">TLS/CBOM</small></li>
+              <li><a href="https://github.com/GodParticle72774/ec01-1099-mcp" target="_blank" rel="noopener">ec01-1099-mcp</a><small class="mono">1099/Roth</small></li>
+              <li><a href="https://github.com/GodParticle72774/gp-einvoice-mcp" target="_blank" rel="noopener">gp-einvoice-mcp</a><small class="mono">EN 16931</small></li>
+              <li><a href="https://github.com/GodParticle72774/ifrs18-esef-validator" target="_blank" rel="noopener">ifrs18-esef-validator</a><small class="mono">IFRS 18</small></li>
+              <li><a href="https://github.com/GodParticle72774/eu-battery-passport-2027" target="_blank" rel="noopener">eu-battery-passport-2027</a><small class="mono">EU Reg</small></li>
+              <li><a href="https://github.com/GodParticle72774/gha-fleetguard-2027" target="_blank" rel="noopener">gha-fleetguard-2027</a><small class="mono">GHA 2027</small></li>
+            </ul>
+          </article>
+
+          <article class="card catalog-item" data-cat="hosted">
+            <div class="badge-row"><span class="badge badge-accent">9 Actors</span><span class="badge">OpenAPI 3.1 + /mcp</span></div>
+            <h3>Apify PPE Server Actors</h3>
+            <p class="muted">Nine pay-per-event Actors with Standby <code>/mcp</code> endpoints on <a href="https://apify.com/godparticle" target="_blank" rel="noopener">Apify Store</a>.</p>
+            <ul class="kv-list">
+              <li><a href="https://apify.com/godparticle/agent-shield" target="_blank" rel="noopener">agent-shield</a><small class="mono">0.1.6</small></li>
+              <li><a href="https://apify.com/godparticle/domain-deliverability-audit" target="_blank" rel="noopener">domain-deliverability-audit</a><small class="mono">0.1.4</small></li>
+              <li><a href="https://apify.com/godparticle/govcon-sam-usaspending-intel" target="_blank" rel="noopener">govcon-sam-usaspending-intel</a><small class="mono">0.1.2</small></li>
+              <li><a href="https://apify.com/godparticle/npi-oig-provider-verifier" target="_blank" rel="noopener">npi-oig-provider-verifier</a><small class="mono">0.1.5</small></li>
+              <li><a href="https://apify.com/godparticle/ofac-global-sanctions-screener" target="_blank" rel="noopener">ofac-global-sanctions-screener</a><small class="mono">0.1.5</small></li>
+              <li><a href="https://apify.com/godparticle/policy-gate" target="_blank" rel="noopener">policy-gate</a><small class="mono">0.1.6</small></li>
+              <li><a href="https://apify.com/godparticle/sec-edgar-filings-extractor" target="_blank" rel="noopener">sec-edgar-filings-extractor</a><small class="mono">0.1.2</small></li>
+              <li><a href="https://apify.com/godparticle/shopify-app-store-intel" target="_blank" rel="noopener">shopify-app-store-intel</a><small class="mono">0.1.3</small></li>
+              <li><a href="https://apify.com/godparticle/shopify-sunset-lead-finder" target="_blank" rel="noopener">shopify-sunset-lead-finder</a><small class="mono">0.1.3</small></li>
+            </ul>
+          </article>
+
+          <article class="card catalog-item" data-cat="shopify desktop">
+            <div class="badge-row"><span class="badge badge-accent">IDE, Browser &amp; Desktop</span></div>
+            <h3>ShopGuard, Frostline, LocalVault &amp; Godot</h3>
+            <p class="muted">Offline IDE diagnostics, browser compliance trackers, Microsoft Store Windows vault, and Godot QA utilities.</p>
+            <ul class="kv-list">
+              <li><span>ShopGuard v1.3.0</span><span class="link-list"><a href="https://marketplace.visualstudio.com/items?itemName=GodParticle.shopguard-vscode" target="_blank" rel="noopener">VS Marketplace</a><a href="https://open-vsx.org/extension/GodParticle/shopguard-vscode" target="_blank" rel="noopener">Open VSX</a><a href="https://registry.npmjs.org/shopguard-cli/1.2.0" target="_blank" rel="noopener">npm CLI</a></span></li>
+              <li><span>Frostline v1.0.0 (HFC)</span><span class="link-list"><a href="https://chromewebstore.google.com/detail/frostline-%E2%80%93-hfc-leak-rate/gkajalngoalkpmfcjimpbdnbedcdifjk" target="_blank" rel="noopener">Chrome</a><a href="https://microsoftedge.microsoft.com/addons/detail/opilhmpkgdjoelbfhpmbdnkpdigffhmm" target="_blank" rel="noopener">Edge</a></span></li>
+              <li><span>DockPack LocalVault 0.1.1.0</span><a href="https://apps.microsoft.com/detail/9NQ0N96R7HM1" target="_blank" rel="noopener">Microsoft Store</a></li>
+              <li><span>Godot Touch Lite / Pro</span><span class="link-list"><a href="https://store.godotengine.org/asset/godparticle/godparticle-touch-gesture-recorder-lite/" target="_blank" rel="noopener">Godot Lite</a><a href="https://godparticle72774.itch.io/godparticle-godot-touch-gesture-recorder-pro" target="_blank" rel="noopener">itch.io Pro</a></span></li>
+              <li><span>Camera QA Pro &amp; UI SFX</span><span class="link-list"><a href="https://godparticle72774.itch.io/godparticle-camera-qa-occlusion-pro-godot-43-48" target="_blank" rel="noopener">Camera QA</a><a href="https://godparticle72774.itch.io/tactile-branching-ui-sfx-260-procedural-48khz-sounds" target="_blank" rel="noopener">UI SFX</a></span></li>
+              <li><span>Design &amp; Agent Skills</span><span class="link-list"><a href="https://github.com/GodParticle72774/tokenforge-tailwind-v4-figma" target="_blank" rel="noopener">TokenForge</a><a href="https://github.com/GodParticle72774/compliance-agent-skills" target="_blank" rel="noopener">skills.sh</a></span></li>
+            </ul>
+            <details>
+              <summary>CLI install snippet for ShopGuard</summary>
+              <pre>code --install-extension GodParticle.shopguard-vscode
+npx shopguard-cli@1.2.0 --help</pre>
+            </details>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 06: TECHNICAL FAQ -->
+      <section id="faq" aria-labelledby="h-faq">
+        <p class="label">06 / Technical FAQ &amp; Primary Citations</p>
+        <h2 id="h-faq">Deterministic Rules &amp; Primary Sources</h2>
+        <p class="capsule">Every rule in GodParticle validators traces directly to published statutory thresholds, technical standards, and platform sunset notices. Browser playgrounds execute locally without network calls, while standalone packs and MCP servers emit reproducible JSON and SARIF 2.1.0 outputs for engineering review.</p>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>Why do sub-$2,000 TY2026 Form 1099-NEC filings create a CF/SF dead-zone?</h3>
+            <p class="muted">A state may require direct filing below the ordinary $2,000 federal NEC threshold. Missouri requires direct filing only if the same federal 1099 is required and Missouri-source payments total at least $1,200. Under RSMo 143.591 and DOR instructions, the Sunday deadline of February 28 moves to Monday, March 1, 2027.</p>
+          </article>
+
+          <article class="card">
+            <h3>How do the TY2026 Form 1099-DA $10,000 stablecoin and $600 PDAP cliffs work?</h3>
+            <p class="muted">Under <a href="https://www.irs.gov/forms-pubs/about-form-1099-da" target="_blank" rel="noopener">IRS Form 1099-DA</a> instructions (Reg. 1.6045-1), optional qualifying stablecoin net proceeds &le; $10,000 are exempt (above $10,000 emit one aggregated return per token/DTI). PDAP sales use a $600 all-or-nothing cliff: &le; $600 is exempt, while $600.01+ makes 100% of that customer's PDAP sales reportable.</p>
+          </article>
+
+          <article class="card">
+            <h3>What changes on Jan 1 and Feb 18, 2027 for EU &amp; IFRS 18 reporting?</h3>
+            <p class="muted">On January 1, 2027, <a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-18-presentation-and-disclosure-in-financial-statements/" target="_blank" rel="noopener">IFRS 18</a> introduces Operating, Investing, and Financing P&amp;L categories plus MPM reconciliations, while Germany Wave 2 e-invoicing reaches &euro;800k businesses. On February 18, 2027, <a href="https://eur-lex.europa.eu/eli/reg/2023/1542/oj" target="_blank" rel="noopener">Regulation (EU) 2023/1542</a> mandates digital Battery Passports.</p>
+          </article>
+
+          <article class="card">
+            <h3>Do browser validators transmit inputs to any server?</h3>
+            <p class="muted">No. All seven standalone 2027 playgrounds enforce <code>Content-Security-Policy: connect-src 'none'</code> and load zero analytics. This homepage loads cookieless Cloudflare Web Analytics strictly to measure visits. See <a href="/privacy.html">Privacy Policy</a>.</p>
+          </article>
+        </div>
+      </section>
     </main>
+
     <footer>
-      <strong>Notice (IRS Circular 230 &amp; Engineering Disclaimer):</strong> These open-source validators and datasets are deterministic software engineering tools based on published 2026–2027 IRS, state, and platform documentation. They do not constitute tax, legal, or accounting advice; verify filings with a licensed CPA or counsel. Built by GodParticle (<a href="https://godparticle.dev/">godparticle.dev</a>) · <a href="mailto:support@godparticle.dev">support@godparticle.dev</a> · <a href="https://rapid-zyla-edge-api.godparticle.workers.dev/privacy" target="_blank" rel="noopener">Privacy</a>.
+      <strong>Notice (IRS Circular 230 &amp; Engineering Disclaimer):</strong> These open-source validators and datasets are deterministic software engineering tools based on published 2026–2027 IRS, state, EU, IFRS, CA/B Forum, and platform documentation. They do not constitute tax, legal, or accounting advice; verify filings with licensed counsel or a CPA. Built by <strong>GodParticle</strong> (<a href="https://godparticle.dev/">godparticle.dev</a>) · <a href="mailto:support@godparticle.dev">support@godparticle.dev</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/feed.xml">Atom Feed</a>.
     </footer>
   </div>
 
   <script>
+    function applyFilter(cat) {
+      var items = document.querySelectorAll('.catalog-item');
+      var shown = 0;
+      items.forEach(function(el) {
+        var cats = (el.getAttribute('data-cat') || '').split(/\s+/);
+        var match = cat === 'all' || cats.indexOf(cat) !== -1;
+        el.classList.toggle('hidden', !match);
+        if (match) shown += 1;
+      });
+      document.querySelectorAll('.pill[data-filter]').forEach(function(btn) {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-filter') === cat ? 'true' : 'false');
+      });
+      var labelMap = {
+        all: 'All',
+        tax: 'Tax & Payroll',
+        eu: 'EU & ESG',
+        security: 'Security & CI/CD',
+        shopify: 'Shopify',
+        hosted: 'Hosted x402 & Apify',
+        desktop: 'Desktop & Game Dev'
+      };
+      var statusEl = document.getElementById('filterStatus');
+      if (statusEl) {
+        statusEl.textContent = 'Showing ' + shown + ' of ' + items.length + ' items (' + (labelMap[cat] || cat) + ')';
+      }
+    }
+
+    document.querySelectorAll('.pill[data-filter]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        applyFilter(btn.getAttribute('data-filter'));
+      });
+    });
+
     function switchTab(id, btn) {
       ['t1099nec', 't1099da', 'tshopify'].forEach(function(k) {
         document.getElementById(k).classList.toggle('hidden', k !== id);
       });
-      document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
+      document.querySelectorAll('.tab').forEach(function(t) {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
       btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
     }
 
     var NEC_STATES = {
@@ -385,7 +733,7 @@ import "@lemonsqueezy/lemonsqueezy.js";</textarea>
       WI: { nec: 600, k: 20000, mode: 'DIRECT_PORTAL', note: 'Sub-$2,000 CF/SF dead-zone' },
       OK: { nec: 750, k: 20000, mode: 'DIRECT_PORTAL', note: 'Sub-$2,000 CF/SF dead-zone' },
       NJ: { nec: 1000, k: 1000, mode: 'DIRECT_PORTAL', note: 'Sub-$2,000 CF/SF dead-zone' },
-      MO: {"nec": 1200, "k": 1200, "mode": "DIRECT_RSMO_143_591", "requiresFederal": true, "note": "RSMo 143.591 and Missouri DOR 1099 guidance require direct filing only for the same federally required form and at least $1,200 in Missouri-source payments. TY 2026 is due March 1, 2027 because February 28 is Sunday."},
+      MO: { nec: 1200, k: 1200, mode: 'DIRECT_RSMO_143_591', requiresFederal: true, note: 'RSMo 143.591 and Missouri DOR 1099 guidance require direct filing only for the same federally required form and at least $1,200 in Missouri-source payments. TY 2026 is due March 1, 2027 because February 28 is Sunday.' },
       AL: { nec: 1500, k: 20000, mode: 'DIRECT_PORTAL', note: 'Sub-$2,000 CF/SF dead-zone' },
       MA: { nec: 2000, k: 600, mode: 'TIR_26_4_HYBRID', note: 'NEC $2,000 (TIR 26-4); 1099-K $600 direct' },
       VA: { nec: 2000, k: 600, mode: 'HYBRID', note: 'NEC $2,000; 1099-K $600' },
@@ -398,7 +746,7 @@ import "@lemonsqueezy/lemonsqueezy.js";</textarea>
     };
 
     function esc(s) {
-      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
     function loadNecSample() {
@@ -407,15 +755,15 @@ import "@lemonsqueezy/lemonsqueezy.js";</textarea>
     }
 
     function runNec() {
-      var lines = document.getElementById('necInput').value.split(/\r?\n/).map(function(l){return l.trim();}).filter(Boolean);
+      var lines = document.getElementById('necInput').value.split(/\r?\n/).map(function(l) { return l.trim(); }).filter(Boolean);
       var capped = lines.length > 3;
       var rows = lines.slice(0, 3);
       var html = '<table><tr><th>State</th><th>Form</th><th>Amount</th><th>Federal IRIS</th><th>State Filing Verdict</th><th>Statutory Note</th></tr>';
       rows.forEach(function(line) {
-        var parts = line.split(',').map(function(x){return x.trim().toUpperCase();});
+        var parts = line.split(',').map(function(x) { return x.trim().toUpperCase(); });
         var st = parts[0] || '??', form = parts[1] || 'NEC', rawAmt = parts[2] || '', amt = parseFloat(rawAmt);
         if (!/^\d+(?:\.\d{1,2})?$/.test(rawAmt) || isNaN(amt) || !isFinite(amt)) {
-          html += '<tr><td>'+esc(st)+'</td><td>1099-'+esc(form)+'</td><td class="pill-crit">INVALID AMOUNT</td><td>-</td><td class="pill-crit">PARSE ERROR</td><td>Enter a valid non-negative decimal amount</td></tr>';
+          html += '<tr><td>' + esc(st) + '</td><td>1099-' + esc(form) + '</td><td class="pill-crit">INVALID AMOUNT</td><td>-</td><td class="pill-crit">PARSE ERROR</td><td>Enter a valid non-negative decimal amount</td></tr>';
           return;
         }
         var rule = NEC_STATES[st];
@@ -423,16 +771,14 @@ import "@lemonsqueezy/lemonsqueezy.js";</textarea>
         var fedReq = amt >= fedThresh;
         if (rule && rule.requiresFederal) {
           var duty = parts[3] || '';
-          if (!['NEC', 'K'].includes(form) || !/^\d+(\.\d{1,2})?$/.test(parts[2]) ||
-              !isFinite(amt) || parts.length > 4 || !['', 'YES', 'NO'].includes(duty) ||
-              (form === 'K' && !duty)) {
+          if (!['NEC', 'K'].includes(form) || !/^\d+(\.\d{1,2})?$/.test(parts[2]) || !isFinite(amt) || parts.length > 4 || !['', 'YES', 'NO'].includes(duty) || (form === 'K' && !duty)) {
             html += '<tr><td colspan="6">MO needs a valid source amount and a matching federal duty (YES or NO for K).</td></tr>';
             return;
           }
           if (duty) fedReq = duty === 'YES';
         }
         if (!rule) {
-          html += '<tr><td>'+esc(st)+'</td><td>'+esc(form)+'</td><td>$'+amt.toFixed(2)+'</td><td>'+(fedReq?'REQUIRED':'EXEMPT')+'</td><td class="pill-warn">FULL 51-STATE PACK NEEDED</td><td>Unlock all 51 jurisdictions in the $49 Polar pack</td></tr>';
+          html += '<tr><td>' + esc(st) + '</td><td>' + esc(form) + '</td><td>$' + amt.toFixed(2) + '</td><td>' + (fedReq ? 'REQUIRED' : 'EXEMPT') + '</td><td class="pill-warn">FULL 51-STATE PACK NEEDED</td><td>Unlock all 51 jurisdictions in the $49 Polar pack</td></tr>';
           return;
         }
         var stThresh = form === 'K' ? rule.k : rule.nec;
@@ -446,11 +792,11 @@ import "@lemonsqueezy/lemonsqueezy.js";</textarea>
           verdict = 'STATE + FED (' + rule.mode + ')';
           cls = 'pill-warn';
         }
-        html += '<tr><td>'+esc(st)+'</td><td>1099-'+esc(form)+'</td><td>$'+amt.toFixed(2)+'</td><td>'+(fedReq?'REQUIRED':'NO DUTY MODELED')+'</td><td class="'+cls+'">'+esc(verdict)+'</td><td>'+esc(rule.note)+'</td></tr>';
+        html += '<tr><td>' + esc(st) + '</td><td>1099-' + esc(form) + '</td><td>$' + amt.toFixed(2) + '</td><td>' + (fedReq ? 'REQUIRED' : 'NO DUTY MODELED') + '</td><td class="' + cls + '">' + esc(verdict) + '</td><td>' + esc(rule.note) + '</td></tr>';
       });
       html += '</table>';
       if (capped) {
-        html += '<div style="margin-top:10px;color:#f59e0b;">Free browser check limited to 3 rows. Unlock unlimited batch + 51-state JSON/Python/SARIF pack ($49 Polar download).</div>';
+        html += '<div style="margin-top:10px;color:var(--warn);">Free browser check limited to 3 rows. Unlock unlimited batch + 51-state JSON/Python/SARIF pack ($49 Polar download).</div>';
       }
       document.getElementById('necOut').innerHTML = html;
     }
@@ -461,17 +807,17 @@ import "@lemonsqueezy/lemonsqueezy.js";</textarea>
     }
 
     function runDa() {
-      var lines = document.getElementById('daInput').value.split(/\r?\n/).map(function(l){return l.trim();}).filter(Boolean);
+      var lines = document.getElementById('daInput').value.split(/\r?\n/).map(function(l) { return l.trim(); }).filter(Boolean);
       var capped = lines.length > 3;
       var rows = lines.slice(0, 3);
       var html = '<table><tr><th>Type</th><th>Symbol</th><th>Bucket</th><th>Net Proceeds</th><th>DTIF DTI</th><th>1099-DA Verdict</th></tr>';
       rows.forEach(function(line) {
-        var p = line.split(',').map(function(x){return x.trim();});
-        var t = (p[0]||'CRYPTO').toUpperCase(), sym = (p[1]||'ASSET').toUpperCase();
-        var acq = p[2]||'2026-01-01', sale = p[3]||'2026-06-01';
-        var proc = parseFloat(p[4]||'0'), fees = parseFloat(p[5]||'0'), dti = (p[7]||'999999999').toUpperCase();
+        var p = line.split(',').map(function(x) { return x.trim(); });
+        var t = (p[0] || 'CRYPTO').toUpperCase(), sym = (p[1] || 'ASSET').toUpperCase();
+        var acq = p[2] || '2026-01-01', sale = p[3] || '2026-06-01';
+        var proc = parseFloat(p[4] || '0'), fees = parseFloat(p[5] || '0'), dti = (p[7] || '999999999').toUpperCase();
         if (isNaN(proc) || isNaN(fees) || !isFinite(proc) || !isFinite(fees) || proc < 0 || fees < 0) {
-          html += '<tr><td>'+esc(t)+'</td><td>'+esc(sym)+'</td><td>-</td><td class="pill-crit">INVALID AMOUNT</td><td>'+esc(dti)+'</td><td class="pill-crit">Enter valid non-negative proceeds and fees</td></tr>';
+          html += '<tr><td>' + esc(t) + '</td><td>' + esc(sym) + '</td><td>-</td><td class="pill-crit">INVALID AMOUNT</td><td>' + esc(dti) + '</td><td class="pill-crit">Enter valid non-negative proceeds and fees</td></tr>';
           return;
         }
         var net = Math.max(0, proc - fees);
@@ -493,11 +839,11 @@ import "@lemonsqueezy/lemonsqueezy.js";</textarea>
           if (net <= 600) { verdict = 'EXEMPT (<= $600 Specified NFT)'; cls = 'pill-ok'; }
           else { verdict = 'REPORTABLE SPECIFIED NFT (> $600)'; cls = 'pill-crit'; }
         }
-        html += '<tr><td>'+esc(t)+'</td><td>'+esc(sym)+'</td><td>'+esc(bucket)+'</td><td>$'+net.toFixed(2)+'</td><td>'+esc(dtiLabel)+'</td><td class="'+cls+'">'+esc(verdict)+'</td></tr>';
+        html += '<tr><td>' + esc(t) + '</td><td>' + esc(sym) + '</td><td>' + esc(bucket) + '</td><td>$' + net.toFixed(2) + '</td><td>' + esc(dtiLabel) + '</td><td class="' + cls + '">' + esc(verdict) + '</td></tr>';
       });
       html += '</table>';
       if (capped) {
-        html += '<div style="margin-top:10px;color:#f59e0b;">Free browser check limited to 3 rows. Unlock multi-lot FIFO/HIFO/SpecID + 40 vectors ($59 Polar download).</div>';
+        html += '<div style="margin-top:10px;color:var(--warn);">Free browser check limited to 3 rows. Unlock multi-lot FIFO/HIFO/SpecID + 40 vectors ($59 Polar download).</div>';
       }
       document.getElementById('daOut').innerHTML = html;
     }
@@ -508,7 +854,7 @@ import "@lemonsqueezy/lemonsqueezy.js";</textarea>
     }
 
     function runShop() {
-      var lines = document.getElementById('shopInput').value.split(/\r?\n/).map(function(l){return l.trim();}).filter(Boolean);
+      var lines = document.getElementById('shopInput').value.split(/\r?\n/).map(function(l) { return l.trim(); }).filter(Boolean);
       var capped = lines.length > 3;
       var rows = lines.slice(0, 3);
       var RULES = [
@@ -524,23 +870,22 @@ import "@lemonsqueezy/lemonsqueezy.js";</textarea>
         }
         if (matched) {
           var cls = matched.sev === 'CRITICAL' ? 'pill-crit' : 'pill-warn';
-          html += '<tr><td>#'+(idx+1)+'</td><td class="'+cls+'">'+matched.sev+'</td><td>'+esc(matched.cliff)+'</td><td>'+esc(matched.fix)+'</td></tr>';
+          html += '<tr><td>#' + (idx + 1) + '</td><td class="' + cls + '">' + matched.sev + '</td><td>' + esc(matched.cliff) + '</td><td>' + esc(matched.fix) + '</td></tr>';
         } else {
-          html += '<tr><td>#'+(idx+1)+'</td><td class="pill-ok">PASS</td><td>None detected</td><td>No March 2027 sunset pattern in this snippet</td></tr>';
+          html += '<tr><td>#' + (idx + 1) + '</td><td class="pill-ok">PASS</td><td>None detected</td><td>No March 2027 sunset pattern in this snippet</td></tr>';
         }
       });
       html += '</table>';
       if (capped) {
-        html += '<div style="margin-top:10px;color:#f59e0b;">Free browser check limited to 3 snippets. Install ShopGuard VS Code / CI Action for full repo SARIF scans.</div>';
+        html += '<div style="margin-top:10px;color:var(--warn);">Free browser check limited to 3 snippets. Install ShopGuard VS Code / CI Action for full repo SARIF scans.</div>';
       }
       document.getElementById('shopOut').innerHTML = html;
     }
 
+    applyFilter('all');
     runNec();
     if (location.hash === '#tshopify') switchTab('tshopify', document.querySelector('[data-tab="tshopify"]'));
-    if (location.hash === '#t1099da') {
-      switchTab('t1099da', document.querySelector('[data-tab="t1099da"]'));
-    }
+    if (location.hash === '#t1099da') switchTab('t1099da', document.querySelector('[data-tab="t1099da"]'));
   </script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "546ac684174f434b890502f4ebd1506c"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

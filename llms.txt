@@ -1,11 +1,13 @@
 # GodParticle
 https://godparticle.dev/
+https://godparticle.dev/privacy.html
+https://godparticle.dev/feed.xml
 https://github.com/GodParticle72774
 Contact: support@godparticle.dev
 Machine-readable catalog: https://godparticle.dev/.well-known/mcp-catalog.json
 100% Deterministic · Zero LLM · Zero Cloud Upload · Pay Once for 2027 Ruleset
-Tiers: Free Preview / $19 Offline Pack / $49 Pro / $149 Pro Pass (All 10 Offline Packs) / $299 5-Seat Team Pack
-Browser previews run locally. Hosted MCP services process requests remotely. Use synthetic test data.
+Tiers: Free Preview / $19 Offline Pack / $49–$59 Pro / $149 Pro Pass (All 10 Offline Packs) / $299 5-Seat Team Pack
+Browser previews run locally with CSP connect-src 'none'. Hosted MCP services process requests remotely. Use synthetic test data.
 
 ## Official MCP Registry
 - m2m-x402-oracles@2.0.0 · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fm2m-x402-oracles/versions/2.0.0
@@ -18,6 +20,7 @@ Browser previews run locally. Hosted MCP services process requests remotely. Use
 
 ## Hosted Worker · Ed25519 receipts
 https://api.godparticle.dev/.well-known/mcp.json
+https://api.godparticle.dev/mcp
 
 ## PyPI
 - gp-agent-chassis==1.0.1 · https://pypi.org/project/gp-agent-chassis/1.0.1/
@@ -33,10 +36,17 @@ https://api.godparticle.dev/.well-known/mcp.json
 ## MIT skills.sh and Gemini CLI extension
 https://github.com/GodParticle72774/compliance-agent-skills
 
-## ShopGuard 1.3.0 (VS Code & Open VSX)
-https://registry.npmjs.org/shopguard-cli/1.2.0
-https://open-vsx.org/extension/GodParticle/shopguard-vscode
-https://marketplace.visualstudio.com/items?itemName=GodParticle.shopguard-vscode
+## ShopGuard 1.3.0, Frostline 1.0.0, DockPack LocalVault & Godot
+- shopguard-cli==1.2.0 · https://registry.npmjs.org/shopguard-cli/1.2.0
+- ShopGuard Open VSX · https://open-vsx.org/extension/GodParticle/shopguard-vscode
+- ShopGuard VS Marketplace · https://marketplace.visualstudio.com/items?itemName=GodParticle.shopguard-vscode
+- Frostline Chrome · https://chromewebstore.google.com/detail/frostline-%E2%80%93-hfc-leak-rate/gkajalngoalkpmfcjimpbdnbedcdifjk
+- Frostline Edge · https://microsoftedge.microsoft.com/addons/detail/opilhmpkgdjoelbfhpmbdnkpdigffhmm
+- DockPack LocalVault 0.1.1.0 · https://apps.microsoft.com/detail/9NQ0N96R7HM1
+- Godot Touch Gesture Recorder Lite · https://store.godotengine.org/asset/godparticle/godparticle-touch-gesture-recorder-lite/
+- Touch Gesture Recorder Pro · https://godparticle72774.itch.io/godparticle-godot-touch-gesture-recorder-pro
+- Camera QA & Occlusion Pro · https://godparticle72774.itch.io/godparticle-camera-qa-occlusion-pro-godot-43-48
+- Tactile Branching UI SFX · https://godparticle72774.itch.io/tactile-branching-ui-sfx-260-procedural-48khz-sounds
 
 ## Apify Server Actors · OpenAPI 3.1
 Use the catalog standby_mcp field for authenticated /mcp calls.
@@ -50,10 +60,16 @@ Use the catalog standby_mcp field for authenticated /mcp calls.
 - shopify-app-store-intel 0.1.3 · https://apify.com/godparticle/shopify-app-store-intel
 - shopify-sunset-lead-finder 0.1.3 · https://apify.com/godparticle/shopify-sunset-lead-finder
 
-## GitHub Marketplace Actions
-https://github.com/GodParticle72774/shopguard-ci-action
-https://github.com/GodParticle72774/policy-shield-action
-https://github.com/GodParticle72774/irs-iris-1099-ci-action
+## GitHub Marketplace & MIT SARIF 2.1.0 Actions (9 Repos)
+- https://github.com/GodParticle72774/shopguard-ci-action
+- https://github.com/GodParticle72774/policy-shield-action
+- https://github.com/GodParticle72774/irs-iris-1099-ci-action
+- https://github.com/GodParticle72774/cert-airlock-100
+- https://github.com/GodParticle72774/ec01-1099-mcp
+- https://github.com/GodParticle72774/gp-einvoice-mcp
+- https://github.com/GodParticle72774/ifrs18-esef-validator
+- https://github.com/GodParticle72774/eu-battery-passport-2027
+- https://github.com/GodParticle72774/gha-fleetguard-2027
 
 ## Browser playgrounds · local processing
 https://godparticle.dev/playgrounds/chrome-p256-chain.html
@@ -67,27 +83,48 @@ https://godparticle.dev/playgrounds/ec01/
 https://godparticle.dev/playgrounds/einvoice/
 https://godparticle.dev/playgrounds/cert-airlock-100/
 
-## Product checkouts
-- 1099-nec · https://buy.polar.sh/polar_cl_gsz9TMlxqXOV3wIUFpUNJKu8BcwPqm9dpYkft0GjCxO
-- 1099-da · https://buy.polar.sh/polar_cl_n4bVIJnOf8g3nLCsKUeEy60m3lHwzQAmL2IRG1QN5ur
-- localvault · https://buy.polar.sh/polar_cl_a1jlff6ONZVin6Xe6QEdwNbVvlDva3SGYkKlK3AjXec
-- shopguard · https://buy.polar.sh/polar_cl_SiC0WSswTPE6iMBmcb4iJEU5Q0h7LzfCLCPuV14vphh
-- ci-team · https://buy.polar.sh/polar_cl_2DyySWmQvYiNVvV6o360T5vN4phk43H6Ui6wY2ZWVCa
-- ci-org · https://buy.polar.sh/polar_cl_bvDmKzeX4StvPgnLHBBUElquVmM2W5SbQUVIQ0XWbAi
-- frostline · https://buy.polar.sh/polar_cl_mhJXFYxyxU35nNvVqSqvQFlkKbcarzLeHGWFE1vXC0C
-- universal-credits · https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv
-- w2-obbba-mcp · https://buy.polar.sh/polar_cl_OKqtpKZTQT5T0zOWenEMhztfdBYkpKKdfVqDt41tbuN
-- ec02-einvoice · https://buy.polar.sh/polar_cl_40m79tpISG59gkVHzXe90THQ1tIhiUhAtGfvm476Kk8
-- cert-airlock-100 · https://buy.polar.sh/polar_cl_KQGTQ8JO2nPjREZ4B990bMPeLZgVdDIQl71243HQw10
-- cert-airlock-100-team · https://buy.polar.sh/polar_cl_A67FKIdvXK4HuZzjXoPMh9JAQpLzQ1FqSPe1F0Q1zAr
-- cert-airlock-100-org · https://buy.polar.sh/polar_cl_dt2ivAiXeC2ndbyvtEeDFA1QZSDxvAbT3Zy3m1nqAak
-- 2027-compliance-5seat-team-pack-polar · https://buy.polar.sh/polar_cl_R9mWjGaIgxE4mZVwkOIZgGTtsJwEElGrzOvmp4DKuj0
-- 2027-compliance-pro-pass-payhip · https://payhip.com/b/kwZar
-- 2027-compliance-5seat-team-pack-payhip · https://payhip.com/b/zBwAQ
-- ifrs18-esef-2027-validator-pack-skillhq · https://skillhq.dev/skills/godparticle72774/ifrs18-esef-2027-validator-pack
-- ifrs18-esef-2027-validator-pack-agensi · https://www.agensi.io/skills/ifrs-18-and-esef-2027-validator-pack
-- eu-battery-passport-2027-pack-skillhq · https://skillhq.dev/skills/godparticle72774/eu-battery-passport-2027-pack
-- eu-battery-passport-2027-auditor-agensi · https://www.agensi.io/skills/eu-battery-passport-2027-auditor
+## Polar MoR Product Checkouts (14)
+- 1099-nec ($49) · https://buy.polar.sh/polar_cl_gsz9TMlxqXOV3wIUFpUNJKu8BcwPqm9dpYkft0GjCxO
+- 1099-da ($59) · https://buy.polar.sh/polar_cl_n4bVIJnOf8g3nLCsKUeEy60m3lHwzQAmL2IRG1QN5ur
+- localvault ($79/mo) · https://buy.polar.sh/polar_cl_a1jlff6ONZVin6Xe6QEdwNbVvlDva3SGYkKlK3AjXec
+- shopguard ($19/mo) · https://buy.polar.sh/polar_cl_SiC0WSswTPE6iMBmcb4iJEU5Q0h7LzfCLCPuV14vphh
+- ci-team ($29/mo) · https://buy.polar.sh/polar_cl_2DyySWmQvYiNVvV6o360T5vN4phk43H6Ui6wY2ZWVCa
+- ci-org ($49/mo) · https://buy.polar.sh/polar_cl_bvDmKzeX4StvPgnLHBBUElquVmM2W5SbQUVIQ0XWbAi
+- frostline ($24) · https://buy.polar.sh/polar_cl_mhJXFYxyxU35nNvVqSqvQFlkKbcarzLeHGWFE1vXC0C
+- universal-credits ($19) · https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv
+- w2-obbba-mcp ($49) · https://buy.polar.sh/polar_cl_OKqtpKZTQT5T0zOWenEMhztfdBYkpKKdfVqDt41tbuN
+- ec02-einvoice ($49) · https://buy.polar.sh/polar_cl_40m79tpISG59gkVHzXe90THQ1tIhiUhAtGfvm476Kk8
+- cert-airlock-100 ($49) · https://buy.polar.sh/polar_cl_KQGTQ8JO2nPjREZ4B990bMPeLZgVdDIQl71243HQw10
+- cert-airlock-100-team ($149/yr) · https://buy.polar.sh/polar_cl_A67FKIdvXK4HuZzjXoPMh9JAQpLzQ1FqSPe1F0Q1zAr
+- cert-airlock-100-org ($249/yr) · https://buy.polar.sh/polar_cl_dt2ivAiXeC2ndbyvtEeDFA1QZSDxvAbT3Zy3m1nqAak
+- 2027-compliance-5seat-team-pack ($299) · https://buy.polar.sh/polar_cl_R9mWjGaIgxE4mZVwkOIZgGTtsJwEElGrzOvmp4DKuj0
+
+## SkillHQ & Agensi $19 MoR Packs
+- SkillHQ IRS 1099 IRIS/DA · https://skillhq.dev/skills/godparticle72774/irs-2027-1099-iris-da-migration-pack
+- SkillHQ DE XRechnung / EN 16931 · https://skillhq.dev/skills/godparticle72774/de-2027-xrechnung-zugferd-en16931-pack
+- SkillHQ CA/B SC-081 TLS · https://skillhq.dev/skills/godparticle72774/cab-sc081-100day-tls-acme-ari-pack
+- SkillHQ IFRS 18 ESEF 2027 · https://skillhq.dev/skills/godparticle72774/ifrs18-esef-2027-validator-pack
+- SkillHQ EU Battery Passport 2027 · https://skillhq.dev/skills/godparticle72774/eu-battery-passport-2027-pack
+- Agensi IRS 1099 IRIS/DA · https://www.agensi.io/skills/irs-2027-1099-iris-1099-da-migration-pack
+- Agensi DE XRechnung / EN 16931 · https://www.agensi.io/skills/germany-2027-xrechnung-zugferd-en-16931-pack
+- Agensi CA/B SC-081 TLS · https://www.agensi.io/skills/ca-b-sc-081-100-day-tls-acme-ari-pack
+- Agensi IFRS 18 ESEF 2027 · https://www.agensi.io/skills/ifrs-18-and-esef-2027-validator-pack
+- Agensi EU Battery Passport 2027 · https://www.agensi.io/skills/eu-battery-passport-2027-auditor
+
+## Payhip Offline Packs & Suites (13)
+- IRS 1099 IRIS/DA ($19) · https://payhip.com/b/YjcMb
+- DE XRechnung / EN 16931 ($19) · https://payhip.com/b/zkQU7
+- CA/B SC-081 TLS & ACME ARI ($19) · https://payhip.com/b/tSJU2
+- IFRS 18 & ESEF 2027 ($19) · https://payhip.com/b/5i6Lx
+- EU Battery Passport 2027 ($19) · https://payhip.com/b/Gcho7
+- GHA FleetGuard 2027 ($19) · https://payhip.com/b/6WOwU
+- Chrome 164 P-256 CA ($19) · https://payhip.com/b/AL5PS
+- GHA Q1 Auth Cutover 2027 ($19) · https://payhip.com/b/dGDzJ
+- Shopify Expiring Token Audit ($19) · https://payhip.com/b/zHTy0
+- Receipt Binder Ed25519 ($19) · https://payhip.com/b/O3ale
+- ShopGuard Offline Pack ($29) · https://payhip.com/b/ewL8t
+- 2027 Compliance Pro Pass ($149) · https://payhip.com/b/kwZar
+- 2027 Compliance 5-Seat Team Pack ($299) · https://payhip.com/b/zBwAQ
 
 ## MCP tools by server
 - m2m-x402-oracles · npi_oig_verify, npi_oig_batch_10, shopguard_scripttag_audit, roth_catchup_2027_audit, sc081_tls_readiness, gha_2027_sunset_lint

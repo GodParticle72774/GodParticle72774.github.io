@@ -490,8 +490,23 @@
     "ec02-einvoice": "https://buy.polar.sh/polar_cl_40m79tpISG59gkVHzXe90THQ1tIhiUhAtGfvm476Kk8",
     "cert-airlock-100": "https://buy.polar.sh/polar_cl_KQGTQ8JO2nPjREZ4B990bMPeLZgVdDIQl71243HQw10",
     "cert-airlock-100-team": "https://buy.polar.sh/polar_cl_A67FKIdvXK4HuZzjXoPMh9JAQpLzQ1FqSPe1F0Q1zAr",
-    "cert-airlock-100-org": "https://buy.polar.sh/polar_cl_dt2ivAiXeC2ndbyvtEeDFA1QZSDxvAbT3Zy3m1nqAak"
+    "cert-airlock-100-org": "https://buy.polar.sh/polar_cl_dt2ivAiXeC2ndbyvtEeDFA1QZSDxvAbT3Zy3m1nqAak",
+    "2027-compliance-5seat-team-pack": "https://buy.polar.sh/polar_cl_R9mWjGaIgxE4mZVwkOIZgGTtsJwEElGrzOvmp4DKuj0"
   },
+  "playgrounds": [
+    "https://godparticle.dev/playgrounds/chrome-p256-chain.html",
+    "https://godparticle.dev/playgrounds/roth-catchup-2027.html",
+    "https://godparticle.dev/playgrounds/gha-npm-oidc-2027.html",
+    "https://godparticle.dev/playgrounds/ifrs18-esef-2027.html",
+    "https://godparticle.dev/playgrounds/eu-einvoice-2027.html",
+    "https://godparticle.dev/playgrounds/eu-battery-passport-2027.html",
+    "https://godparticle.dev/playgrounds/shopify-expiring-token-audit.html",
+    "https://godparticle.dev/playgrounds/ec01/",
+    "https://godparticle.dev/playgrounds/einvoice/",
+    "https://godparticle.dev/playgrounds/cert-airlock-100/"
+  ],
+  "privacy": "https://godparticle.dev/privacy.html",
+  "feed": "https://godparticle.dev/feed.xml",
   "x402": [
     "https://api.godparticle.dev/v1/x402/npi-oig-verify",
     "https://api.godparticle.dev/v1/x402/npi-oig-batch-10",

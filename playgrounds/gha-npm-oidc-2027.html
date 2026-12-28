@@ -32,6 +32,10 @@
   th{color:var(--muted);font-weight:600}
   code{font:13px ui-monospace,"SF Mono",Consolas,monospace;padding:1px 5px;border-radius:4px;background:var(--surface-2)}
   .ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}.warn{color:var(--warn);font-weight:700}
+  .cta{margin-top:var(--sp-5);padding:var(--sp-5);border-radius:10px;background:var(--surface-2);border:1px solid var(--outline-strong)}
+  .cta-sub{margin:var(--sp-3) 0 var(--sp-4);font-size:13.5px;color:var(--muted)}
+  .cta-links{display:flex;flex-wrap:wrap;gap:var(--sp-3)}
+  .cta .pill:not(.primary):not(.accent){background:var(--surface-1)}
   .tiers{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-4);font-size:13.5px;color:var(--muted);margin-top:var(--sp-4)}
   @media(max-width:839px){body{padding:var(--sp-6) var(--sp-6) var(--sp-9)}}
   @media(max-width:599px){body{padding:var(--sp-5) var(--sp-5) var(--sp-7)}.card{padding:var(--sp-5)}button,.pill{width:100%}}
@@ -52,16 +56,20 @@
       <button id="clear" type="button">Clear</button>
     </div>
     <div id="out"><pre>Click "Test Broken 2027 Sample" to scan a broken ubuntu-22.04 + NODE_AUTH_TOKEN + OAuth # workflow.</pre></div>
+    <section class="cta" aria-label="Full 2027 offline packs">
+      <strong>Unlock full 2027 GHA &amp; npm OIDC offline packs</strong>
+      <p class="cta-sub">Scan entire <code>.github/workflows</code> fleets locally for runner EOS, SHA pinning, npm OIDC, and OAuth cutovers.</p>
+      <div class="cta-links">
+        <a class="pill accent" href="https://payhip.com/b/6WOwU" target="_blank" rel="noopener">GHA FleetGuard ($19 Payhip)</a>
+        <a class="pill primary" href="https://payhip.com/b/dGDzJ" target="_blank" rel="noopener">GHA Q1 Auth ($19 Payhip)</a>
+        <a class="pill" href="https://payhip.com/b/kwZar" target="_blank" rel="noopener">All 10 Packs ($149 Pro Pass)</a>
+        <a class="pill" href="https://buy.polar.sh/polar_cl_R9mWjGaIgxE4mZVwkOIZgGTtsJwEElGrzOvmp4DKuj0" target="_blank" rel="noopener">5-Seat Team ($299 Polar)</a>
+      </div>
+    </section>
   </div>
-  <div class="card">
-    <strong>Pay Once for 2027 Ruleset · 4-Tier Ladder:</strong>
-    <div class="tiers">
-      <span><strong>Free Preview:</strong> Single workflow in browser</span> ·
-      <span><strong>$19 Offline Pack:</strong> Pure-stdlib CR-21 ZIP</span> ·
-      <a class="pill" href="https://payhip.com/b/kwZar" rel="noopener">All 10 Packs ($149 Pro Pass)</a>
-      <a class="pill" href="https://buy.polar.sh/polar_cl_R9mWjGaIgxE4mZVwkOIZgGTtsJwEElGrzOvmp4DKuj0" rel="noopener">5-Seat Team Pack ($299 Polar)</a>
-      <a class="pill" href="/">Back to godparticle.dev</a>
-    </div>
+  <div class="tiers">
+    <a class="pill" href="https://godparticle.dev/">Back to godparticle.dev</a>
+    <span>Free Preview: Single workflow in browser · Deterministic static workflow scanner only.</span>
   </div>
 </main>
 <script>

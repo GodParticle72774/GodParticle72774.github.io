@@ -32,6 +32,10 @@
   th{color:var(--muted);font-weight:600}
   code{font:13px ui-monospace,"SF Mono",Consolas,monospace;padding:1px 5px;border-radius:4px;background:var(--surface-2)}
   .ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}.warn{color:var(--warn);font-weight:700}
+  .cta{margin-top:var(--sp-5);padding:var(--sp-5);border-radius:10px;background:var(--surface-2);border:1px solid var(--outline-strong)}
+  .cta-sub{margin:var(--sp-3) 0 var(--sp-4);font-size:13.5px;color:var(--muted)}
+  .cta-links{display:flex;flex-wrap:wrap;gap:var(--sp-3)}
+  .cta .pill:not(.primary):not(.accent){background:var(--surface-1)}
   .tiers{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-4);font-size:13.5px;color:var(--muted);margin-top:var(--sp-4)}
   .note{font-size:12.5px;color:var(--muted);margin-top:var(--sp-4)}
   @media(max-width:839px){body{padding:var(--sp-6) var(--sp-6) var(--sp-9)}}
@@ -54,17 +58,21 @@
       <button id="clear" type="button">Clear</button>
     </div>
     <div id="out"><pre>Click "Load Broken 2027 Sample" or "Load Compliant Sample" to run IFRS 18 checks locally.</pre></div>
+    <section class="cta" aria-label="Full 2027 offline pack">
+      <strong>Unlock full IFRS 18 &amp; ESEF 2027 offline pack</strong>
+      <p class="cta-sub">Batch-audit P&amp;L categories, integer-cent subtotals, and ESEF XBRL taxonomy rules locally — pure stdlib.</p>
+      <div class="cta-links">
+        <a class="pill accent" href="https://www.agensi.io/skills/ifrs-18-and-esef-2027-validator-pack" target="_blank" rel="noopener">Offline Pack ($19 Agensi)</a>
+        <a class="pill primary" href="https://skillhq.dev/skills/godparticle72774/ifrs18-esef-2027-validator-pack" target="_blank" rel="noopener">Offline Pack ($19 SkillHQ)</a>
+        <a class="pill" href="https://payhip.com/b/5i6Lx" target="_blank" rel="noopener">Offline Pack ($19 Payhip)</a>
+        <a class="pill" href="https://payhip.com/b/kwZar" target="_blank" rel="noopener">All 10 Packs ($149 Pro Pass)</a>
+        <a class="pill" href="https://buy.polar.sh/polar_cl_R9mWjGaIgxE4mZVwkOIZgGTtsJwEElGrzOvmp4DKuj0?utm_source=godparticle_dev&amp;utm_medium=playground" target="_blank" rel="noopener">5-Seat Team ($299 Polar)</a>
+      </div>
+    </section>
   </div>
-  <div class="card">
-    <strong>Pay Once for 2027 Ruleset · 4-Tier Ladder:</strong>
-    <div class="tiers">
-      <span><strong>Free Preview:</strong> Single P&amp;L JSON in browser</span> ·
-      <a class="pill" href="https://skillhq.dev/skills/godparticle72774/ifrs18-esef-2027-validator-pack" target="_blank" rel="noopener">Offline Pack ($19 SkillHQ)</a>
-      <a class="pill" href="https://payhip.com/b/kwZar" target="_blank" rel="noopener">All 10 Packs ($149 Pro Pass)</a>
-      <a class="pill" href="https://buy.polar.sh/polar_cl_R9mWjGaIgxE4mZVwkOIZgGTtsJwEElGrzOvmp4DKuj0?utm_source=godparticle_dev&amp;utm_medium=playground" target="_blank" rel="noopener">5-Seat Team Pack ($299 Polar)</a>
-      <a class="pill" href="/">Back to godparticle.dev</a>
-    </div>
-    <p class="note">Deterministic technical validation software only — not accounting, legal, tax, or audit advice.</p>
+  <div class="tiers">
+    <a class="pill" href="https://godparticle.dev/">Back to godparticle.dev</a>
+    <span>Deterministic technical validation software only — not accounting, legal, tax, or audit advice.</span>
   </div>
 </main>
 <script>

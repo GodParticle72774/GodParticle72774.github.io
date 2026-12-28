@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="GodParticle Deterministic 2027 Compliance Tools">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1017"/>
+      <stop offset="100%" stop-color="#132136"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#5aa3ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="48" y="48" width="1104" height="534" rx="20" fill="#131a24" stroke="#2b3847" stroke-width="2"/>
+  <rect x="88" y="96" width="52" height="52" rx="12" fill="url(#accent)"/>
+  <path d="M126 112H102V132H126V122H114" fill="none" stroke="#0b1017" stroke-width="4.5" stroke-linecap="square"/>
+  <text x="158" y="120" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="700" letter-spacing="2">GODPARTICLE.DEV</text>
+  <text x="158" y="144" fill="#9eb1c4" font-family="-apple-system, Segoe UI, system-ui, sans-serif" font-size="18">support@godparticle.dev</text>
+  <text x="88" y="236" fill="#eef3f9" font-family="-apple-system, Segoe UI, system-ui, sans-serif" font-size="60" font-weight="800" letter-spacing="-1.5">Deterministic 2027</text>
+  <text x="88" y="304" fill="#eef3f9" font-family="-apple-system, Segoe UI, system-ui, sans-serif" font-size="60" font-weight="800" letter-spacing="-1.5">Compliance Suites</text>
+  <text x="88" y="366" fill="#9eb1c4" font-family="-apple-system, Segoe UI, system-ui, sans-serif" font-size="28">100% Deterministic · Zero LLM · Zero Cloud Upload · Pure Stdlib</text>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" font-weight="600">
+    <rect x="88" y="424" width="236" height="48" rx="10" fill="#1a2330" stroke="#3c4e66"/>
+    <text x="112" y="455" fill="#34d399">7 Browser Validators</text>
+    <rect x="342" y="424" width="232" height="48" rx="10" fill="#1a2330" stroke="#3c4e66"/>
+    <text x="366" y="455" fill="#5aa3ff">7 Live MCP Servers</text>
+    <rect x="592" y="424" width="248" height="48" rx="10" fill="#1a2330" stroke="#3c4e66"/>
+    <text x="616" y="455" fill="#eef3f9">9 MIT SARIF Actions</text>
+    <rect x="858" y="424" width="254" height="48" rx="10" fill="#0b6e53" stroke="#34d399"/>
+    <text x="884" y="455" fill="#ffffff">$19 · $149 · $299 Packs</text>
+  </g>
+  <text x="88" y="534" fill="#9eb1c4" font-family="-apple-system, Segoe UI, system-ui, sans-serif" font-size="21">IRS 1099/W-2/Roth · IFRS 18 &amp; ESEF · EU E-Invoice &amp; Battery Passport · Chrome P-256 TLS · Shopify &amp; GHA</text>
+</svg>
