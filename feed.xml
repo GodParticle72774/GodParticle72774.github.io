@@ -5,7 +5,7 @@
   <subtitle>Offline compliance validators, pure-stdlib packs, browser playgrounds, and MCP 2026-07-28 servers.</subtitle>
   <link href="https://godparticle.dev/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://godparticle.dev/" rel="alternate" type="text/html"/>
-  <updated>2026-12-28T08:45:00Z</updated>
+  <updated>2026-12-28T10:15:00Z</updated>
   <author>
     <name>GodParticle</name>
     <email>support@godparticle.dev</email>
@@ -14,10 +14,18 @@
 
   <entry>
     <id>https://godparticle.dev/#suite-2027-refresh</id>
-    <title>GodParticle 2027 Compliance Suites &amp; 7 Zero-Dep Playgrounds Live</title>
+    <title>GodParticle 2027 Compliance Suites &amp; 8 Zero-Dep Playgrounds Live</title>
     <link href="https://godparticle.dev/"/>
-    <updated>2026-12-28T08:45:00Z</updated>
-    <summary>Ten pure-stdlib offline 2027 compliance packs ($19 each, $149 Pro Pass, $299 5-Seat Team Pack on Polar MoR and Payhip) paired with seven zero-egress browser playgrounds and seven live MCP servers.</summary>
+    <updated>2026-12-28T10:15:00Z</updated>
+    <summary>Eleven pure-stdlib offline 2027 compliance packs ($19 each on Payhip/SkillHQ/Agensi, $69 Agensi 5-Pack Bundle, $149 Pro Pass, $299 5-Seat Team Pack on Polar MoR and Payhip) paired with eight zero-egress browser playgrounds and seven live MCP servers.</summary>
+  </entry>
+
+  <entry>
+    <id>https://godparticle.dev/playgrounds/google-cse-shutdown-2027.html</id>
+    <title>Google Custom Search 2027 Shutdown Auditor Playground &amp; $19 Offline Pack</title>
+    <link href="https://godparticle.dev/playgrounds/google-cse-shutdown-2027.html"/>
+    <updated>2026-12-28T10:15:00Z</updated>
+    <summary>Zero-dependency browser validator and pure-stdlib offline pack for the Jan 1, 2027 Google Custom Search JSON API shutdown, googleapiclient AST chains, LangChain/LlamaIndex wrappers, cse.js 50-domain limits, and retired Bing v7.0 endpoints.</summary>
   </entry>
 
   <entry>
