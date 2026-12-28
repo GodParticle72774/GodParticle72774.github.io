@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Lemon Squeezy 2027 Shutdown TCO &amp; Churn Calculator · GodParticle</title>
+<link rel="canonical" href="https://godparticle.dev/playgrounds/ls-shutdown-tco-2027.html">
+<style>
+  :root{color-scheme:dark light;--sp-3:8px;--sp-4:12px;--sp-5:16px;--sp-6:24px;--sp-7:32px;--sp-9:48px;--surface:#0c1117;--surface-1:#141b24;--surface-2:#1b2430;--surface-code:#090d12;--outline:#2b3847;--outline-strong:#3d4f63;--text:#eef3f8;--muted:#9eb0c2;--ok:#34d399;--ok-fill:#0f6b53;--warn:#f59e0b;--bad:#f87171;--primary:#4f9cff;--primary-fill:#1f5fcc;--shadow:0 1px 2px rgba(0,0,0,.28),0 4px 12px rgba(0,0,0,.16)}
+  @media(prefers-color-scheme:light){:root{--surface:#f7f9fc;--surface-1:#ffffff;--surface-2:#eef2f7;--surface-code:#f1f5f9;--outline:#d5dee8;--outline-strong:#aebdcb;--text:#111827;--muted:#4b5c6e;--ok:#047857;--ok-fill:#047857;--warn:#b45309;--bad:#b91c1c;--primary:#0f56c9;--primary-fill:#0f56c9;--shadow:0 1px 2px rgba(15,23,42,.06),0 4px 12px rgba(15,23,42,.05)}}
+  *{box-sizing:border-box}
+  body{margin:0;padding:var(--sp-7) var(--sp-7) var(--sp-9);background:var(--surface);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable","Segoe UI",system-ui,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  main{max-width:880px;margin:0 auto}
+  small{font:600 12px/1.4 ui-monospace,"SF Mono",Consolas,monospace;letter-spacing:.08em;color:var(--ok);text-transform:uppercase}
+  h1{margin:var(--sp-3) 0 var(--sp-4);font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.12;letter-spacing:-.03em}
+  .lead{color:var(--muted);margin:0 0 var(--sp-6);max-width:68ch}
+  .card{background:var(--surface-1);border:1px solid var(--outline);border-radius:12px;padding:var(--sp-6);margin-bottom:var(--sp-6);box-shadow:var(--shadow)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:var(--sp-4);margin-bottom:var(--sp-4)}
+  label{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}
+  input,textarea{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--outline-strong);background:var(--surface-code);color:var(--text);font:13px/1.45 ui-monospace,"SF Mono",Consolas,monospace}
+  textarea{min-height:92px;resize:vertical}
+  .row{display:flex;flex-wrap:wrap;gap:var(--sp-4);margin:var(--sp-5) 0}
+  button,.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:var(--sp-3) var(--sp-5);border-radius:8px;border:1px solid var(--outline-strong);background:var(--surface-2);color:var(--text);font:600 14px/1.2 inherit;cursor:pointer;text-decoration:none;transition:border-color 140ms ease,transform 140ms ease}
+  button:hover,.pill:hover{border-color:var(--primary);transform:translateY(-1px)}
+  :focus-visible{outline:2px solid var(--ok);outline-offset:3px}
+  .primary{background:var(--primary-fill);border-color:var(--primary);color:#fff}
+  .accent{background:var(--ok-fill);border-color:var(--ok);color:#fff}
+  pre{background:var(--surface-code);border:1px solid var(--outline);border-radius:8px;padding:var(--sp-5);overflow-x:auto;font:13px/1.5 ui-monospace,"SF Mono",Consolas,monospace;white-space:pre-wrap;margin:0}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:var(--sp-4)}
+  th,td{padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--outline);text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  code{font:13px ui-monospace,"SF Mono",Consolas,monospace;padding:1px 5px;border-radius:4px;background:var(--surface-2)}
+  .ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}.warn{color:var(--warn);font-weight:700}
+  .cta{margin-top:var(--sp-5);padding:var(--sp-5);border-radius:10px;background:var(--surface-2);border:1px solid var(--outline-strong)}
+  .cta-sub{margin:var(--sp-3) 0 var(--sp-4);font-size:13.5px;color:var(--muted)}
+  .cta-links{display:flex;flex-wrap:wrap;gap:var(--sp-3)}
+  .cta .pill:not(.primary):not(.accent){background:var(--surface-1)}
+  .tiers{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-4);font-size:13.5px;color:var(--muted);margin-top:var(--sp-4)}
+  @media(max-width:599px){body{padding:var(--sp-5)}.card{padding:var(--sp-5)}button,.pill{width:100%}}
+</style>
+</head>
+<body>
+<main class="playground" data-cat="hosted">
+  <small>godparticle.dev · 100% Deterministic · Zero LLM · Zero Cloud Upload · connect-src 'none'</small>
+  <h1>Lemon Squeezy 2027 Shutdown TCO &amp; Churn Calculator</h1>
+  <p class="lead">Models <strong>March 31, 2027 shutdown exposure</strong> locally: stranded non-migratable PayPal MRR, annual license keys expiring after cutoff, and exact 24-month fee math comparing Stripe Managed Payments (<code>4.4%+$0.30</code> promo vs. Dec 2027 <code>6.4%+$0.30</code> step-up + <code>0.7%</code> Billing + external key/file delivery) against Polar &amp; Paddle (<code>5.0%+$0.50</code>, native keys/files included).</p>
+  <div class="card">
+    <div class="grid">
+      <div><label for="grossMo">Monthly Gross USD</label><input id="grossMo" type="number" min="0" step="1" value="8000"></div>
+      <div><label for="aov">Avg Order Value USD</label><input id="aov" type="number" min="1" step="0.01" value="29"></div>
+      <div><label for="recPct">Recurring Share %</label><input id="recPct" type="number" min="0" max="100" step="1" value="75"></div>
+      <div><label for="ppMrr">Stranded PayPal MRR USD</label><input id="ppMrr" type="number" min="0" step="1" value="1450"></div>
+      <div><label for="keysAfter">Keys Expiring &gt; 2027-03-31</label><input id="keysAfter" type="number" min="0" step="1" value="140"></div>
+      <div><label for="delivMo">External Key/File Host $/mo</label><input id="delivMo" type="number" min="0" step="1" value="49"></div>
+    </div>
+    <label for="csvIn">Optional exported CSV rows (<code>TYPE,METHOD_OR_EXPIRY,AMOUNT_USD</code> — e.g. <code>SUB,paypal,29</code> or <code>KEY,2027-09-15,149</code>):</label>
+    <textarea id="csvIn" spellcheck="false">SUB,paypal,29
+SUB,paypal,149
+SUB,card,49
+KEY,2027-09-15,149
+KEY,2027-11-30,99</textarea>
+    <div class="row">
+      <button id="highBtn" class="accent" type="button">Load High-Risk SaaS</button>
+      <button id="lowBtn" type="button">Load Card-Only Baseline</button>
+      <button id="runBtn" class="primary" type="button">Calculate 24-Mo TCO</button>
+      <button id="clearBtn" type="button">Clear</button>
+    </div>
+    <div id="out"><pre>Click "Calculate 24-Mo TCO" to compare 24-month processor fees and shutdown churn offline.</pre></div>
+    <section class="cta" aria-label="Full 2027 offline pack">
+      <strong>Unlock full Lemon Squeezy 2027 Shutdown Churn Audit Pack</strong>
+      <p class="cta-sub">Audit unlimited exported subscription, order, and key CSVs plus local repo checkout/API scans with JSON, CSV, and SARIF 2.1.0 outputs — pure stdlib.</p>
+      <div class="cta-links">
+        <a class="pill accent" href="https://payhip.com/b/hB923" target="_blank" rel="noopener">Offline Pack ($19 Payhip)</a>
+        <a class="pill primary" href="https://skillhq.dev/skills/godparticle72774" target="_blank" rel="noopener">Offline Pack ($19 SkillHQ MoR)</a>
+        <a class="pill primary" href="https://www.agensi.io/bundles/godparticle-2027-us-eu-compliance-5-pack-bundle" target="_blank" rel="noopener">5-Pack Bundle ($69 Agensi MoR)</a>
+        <a class="pill" href="https://buy.polar.sh/polar_cl_R9mWjGaIgxE4mZVwkOIZgGTtsJwEElGrzOvmp4DKuj0?utm_source=godparticle_dev&amp;utm_medium=playground" target="_blank" rel="noopener">5-Seat Team ($299 Polar MoR)</a>
+        <a class="pill" href="https://payhip.com/b/kwZar" target="_blank" rel="noopener">All Packs ($149 Pro Pass)</a>
+      </div>
+    </section>
+  </div>
+  <div class="tiers">
+    <a class="pill" href="https://godparticle.dev/">Back to godparticle.dev</a>
+    <a class="pill" href="https://godparticle.dev/privacy.html">Privacy</a>
+    <a class="pill" href="mailto:support@godparticle.dev">support@godparticle.dev</a>
+    <span>Deterministic technical fee and migration calculator only — verify against official processor terms.</span>
+  </div>
+</main>
+<script>
+(function(){
+const el=id=>document.getElementById(id),esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fmt=c=>(c<0?'-':'')+'$'+(Math.abs(c)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fee=(c,bps,fix)=>Math.round(c*bps/10000)+fix;
+function parseCsv(){
+  let ppRows=0,ppMrrC=0,keyCliff=0;
+  for(const raw of el('csvIn').value.split(/\r?\n/)){
+    const ln=raw.trim();if(!ln)continue;
+    const p=ln.split(',').map(x=>x.trim());if(p.length<3)continue;
+    const t=p[0].toUpperCase(),v=p[1].toLowerCase(),amt=Math.round((+p[2]||0)*100);
+    if(t==='SUB'&&v.includes('paypal')){ppRows++;ppMrrC+=amt;}
+    if(t==='KEY'&&v>'2027-03-31'){keyCliff++;}
+  }
+  return{ppRows,ppMrrC,keyCliff};
+}
+function run(){
+  const grossC=Math.round((+el('grossMo').value||0)*100),aovC=Math.max(100,Math.round((+el('aov').value||29)*100));
+  const recShare=Math.min(1,Math.max(0,(+el('recPct').value||0)/100));
+  const ppMrrC=Math.round((+el('ppMrr').value||0)*100),keysAfter=Math.max(0,+el('keysAfter').value||0);
+  const delivC=Math.round((+el('delivMo').value||0)*100),csv=parseCsv();
+  const ordersMo=Math.max(1,Math.round(grossC/aovC)),orderC=Math.round(grossC/ordersMo);
+  const recOrders=Math.round(ordersMo*recShare);
+  // 24 months from 2027-04-01: Months 0..7 (Apr-Nov 2027 = 8 promo mos), Months 8..23 (Dec 2027-Mar 2029 = 16 standard mos)
+  let sPromo=0,sStd=0,sCal=0,sBill=0,pol=0,pad=0;
+  for(let m=0;m<24;m++){
+    const isPromo=m<8;
+    const pFee=ordersMo*fee(orderC,440,30),stFee=ordersMo*fee(orderC,640,30),bFee=recOrders*fee(orderC,70,0);
+    sPromo+=pFee;sStd+=stFee;sBill+=bFee;sCal+=(isPromo?pFee:stFee)+bFee;
+    const morFee=ordersMo*fee(orderC,500,50);pol+=morFee;pad+=morFee;
+  }
+  const sPlusDeliv=sCal+delivC*24,gross24=grossC*24,delta=sPlusDeliv-pol;
+  const pp24=ppMrrC*24;
+  let h='<p><strong>24-Mo Gross:</strong> '+fmt(gross24)+' · <strong>PayPal MRR at Risk:</strong> <span class="'+(ppMrrC?'bad':'ok')+'">'+fmt(ppMrrC)+'/mo ('+fmt(pp24)+'/24mo)</span> · <strong>Post-Cutoff Keys:</strong> <span class="'+(keysAfter?'warn':'ok')+'">'+keysAfter+'</span>';
+  if(csv.ppRows||csv.keyCliff)h+=' · <em>CSV adds '+csv.ppRows+' PayPal sub(s) ('+fmt(csv.ppMrrC)+'/mo), '+csv.keyCliff+' cliff key(s)</em>';
+  h+='</p><table><tr><th>24-Mo Scenario (Apr 2027–Mar 2029)</th><th>Fees + Delivery</th><th>24-Mo Net</th><th>Notes</th></tr>';
+  h+='<tr><td>Stripe MP Calendar (8m promo + 16m step-up + 0.7% Billing + key host)</td><td class="'+(delta>0?'bad':'ok')+'">'+fmt(sPlusDeliv)+'</td><td>'+fmt(gross24-sPlusDeliv)+'</td><td>Promo ends Dec 2027; +'+fmt(delivC*24)+' external key/file host</td></tr>';
+  h+='<tr><td>Stripe MP Full Standard + Billing (no promo)</td><td>'+fmt(sStd+sBill)+'</td><td>'+fmt(gross24-sStd-sBill)+'</td><td>6.4% + $0.30 + 0.7% Billing (no native keys)</td></tr>';
+  h+='<tr><td>Polar / Paddle MoR (5.0% + $0.50 flat)</td><td class="ok">'+fmt(pol)+'</td><td>'+fmt(gross24-pol)+'</td><td>Native license keys &amp; file delivery included</td></tr>';
+  h+='</table><p><strong>24-Mo Delta (Stripe Cal + Delivery vs. Polar/Paddle):</strong> <span class="'+(delta>0?'bad':'ok')+'">'+(delta>=0?'+':'')+fmt(delta)+'</span></p>';
+  el('out').innerHTML=h;
+}
+el('highBtn').onclick=()=>{el('grossMo').value=8000;el('aov').value=29;el('recPct').value=80;el('ppMrr').value=1450;el('keysAfter').value=140;el('delivMo').value=49;run();};
+el('lowBtn').onclick=()=>{el('grossMo').value=5000;el('aov').value=99;el('recPct').value=40;el('ppMrr').value=0;el('keysAfter').value=0;el('delivMo').value=0;el('csvIn').value='SUB,card,99';run();};
+el('runBtn').onclick=run;
+el('clearBtn').onclick=()=>{el('csvIn').value='';el('out').innerHTML='<pre>Cleared.</pre>';};
+})();
+</script>
+</body>
+</html>

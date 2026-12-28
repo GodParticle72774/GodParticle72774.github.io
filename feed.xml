@@ -5,7 +5,7 @@
   <subtitle>Offline compliance validators, pure-stdlib packs, browser playgrounds, and MCP 2026-07-28 servers.</subtitle>
   <link href="https://godparticle.dev/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://godparticle.dev/" rel="alternate" type="text/html"/>
-  <updated>2026-12-28T10:15:00Z</updated>
+  <updated>2026-12-28T11:00:00Z</updated>
   <author>
     <name>GodParticle</name>
     <email>support@godparticle.dev</email>
@@ -14,10 +14,18 @@
 
   <entry>
     <id>https://godparticle.dev/#suite-2027-refresh</id>
-    <title>GodParticle 2027 Compliance Suites &amp; 8 Zero-Dep Playgrounds Live</title>
+    <title>GodParticle 2027 Compliance Suites &amp; 13 Zero-Dep Playgrounds Live</title>
     <link href="https://godparticle.dev/"/>
-    <updated>2026-12-28T10:15:00Z</updated>
-    <summary>Eleven pure-stdlib offline 2027 compliance packs ($19 each on Payhip/SkillHQ/Agensi, $69 Agensi 5-Pack Bundle, $149 Pro Pass, $299 5-Seat Team Pack on Polar MoR and Payhip) paired with eight zero-egress browser playgrounds and seven live MCP servers.</summary>
+    <updated>2026-12-28T11:00:00Z</updated>
+    <summary>Eighteen Payhip offline packs ($19 each, $149 Pro Pass, $299 5-Seat Team Pack), eight live Agensi skills plus $69 5-Pack and $42 Security 3-Pack Bundles, thirteen zero-egress browser playgrounds, and seven live MCP servers.</summary>
+  </entry>
+
+  <entry>
+    <id>https://godparticle.dev/playgrounds/ai-model-sunset-2027.html</id>
+    <title>5 New 2027 Browser Playgrounds: Lemon Squeezy, W-2 OBBBA, IRS IRIS 100-Row, M365 SMTP &amp; AI Model Sunsets</title>
+    <link href="https://godparticle.dev/playgrounds/ai-model-sunset-2027.html"/>
+    <updated>2026-12-28T11:00:00Z</updated>
+    <summary>Added five zero-egress client-side playgrounds (ls-shutdown-tco-2027, w2-obbba-2027, irs-iris-100row-splitter-2027, m365-smtp-basic-auth-2027, ai-model-sunset-2027) paired with $19 Payhip offline CLI + SARIF packs.</summary>
   </entry>
 
   <entry>

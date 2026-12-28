@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>IRS IRIS 100-Payee CSV Splitter &amp; 2027 State Gate · GodParticle</title>
+<link rel="canonical" href="https://godparticle.dev/playgrounds/irs-iris-100row-splitter-2027.html">
+<style>
+  :root{color-scheme:dark light;--sp-3:8px;--sp-4:12px;--sp-5:16px;--sp-6:24px;--sp-7:32px;--sp-9:48px;--surface:#0c1117;--surface-1:#141b24;--surface-2:#1b2430;--surface-code:#090d12;--outline:#2b3847;--outline-strong:#3d4f63;--text:#eef3f8;--muted:#9eb0c2;--ok:#34d399;--ok-fill:#0f6b53;--warn:#f59e0b;--bad:#f87171;--primary:#4f9cff;--primary-fill:#1f5fcc;--shadow:0 1px 2px rgba(0,0,0,.28),0 4px 12px rgba(0,0,0,.16)}
+  @media(prefers-color-scheme:light){:root{--surface:#f7f9fc;--surface-1:#ffffff;--surface-2:#eef2f7;--surface-code:#f1f5f9;--outline:#d5dee8;--outline-strong:#aebdcb;--text:#111827;--muted:#4b5c6e;--ok:#047857;--ok-fill:#047857;--warn:#b45309;--bad:#b91c1c;--primary:#0f56c9;--primary-fill:#0f56c9;--shadow:0 1px 2px rgba(15,23,42,.06),0 4px 12px rgba(15,23,42,.05)}}
+  *{box-sizing:border-box}
+  body{margin:0;padding:var(--sp-7) var(--sp-7) var(--sp-9);background:var(--surface);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable","Segoe UI",system-ui,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  main{max-width:880px;margin:0 auto}
+  small{font:600 12px/1.4 ui-monospace,"SF Mono",Consolas,monospace;letter-spacing:.08em;color:var(--ok);text-transform:uppercase}
+  h1{margin:var(--sp-3) 0 var(--sp-4);font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.12;letter-spacing:-.03em}
+  .lead{color:var(--muted);margin:0 0 var(--sp-6);max-width:68ch}
+  .card{background:var(--surface-1);border:1px solid var(--outline);border-radius:12px;padding:var(--sp-6);margin-bottom:var(--sp-6);box-shadow:var(--shadow)}
+  label{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:6px}
+  textarea{width:100%;min-height:140px;padding:var(--sp-4);border-radius:8px;border:1px solid var(--outline-strong);background:var(--surface-code);color:var(--text);font:13px/1.45 ui-monospace,"SF Mono",Consolas,monospace;resize:vertical}
+  .row{display:flex;flex-wrap:wrap;gap:var(--sp-4);margin:var(--sp-5) 0}
+  button,.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:var(--sp-3) var(--sp-5);border-radius:8px;border:1px solid var(--outline-strong);background:var(--surface-2);color:var(--text);font:600 14px/1.2 inherit;cursor:pointer;text-decoration:none;transition:border-color 140ms ease,transform 140ms ease}
+  button:hover,.pill:hover{border-color:var(--primary);transform:translateY(-1px)}
+  :focus-visible{outline:2px solid var(--ok);outline-offset:3px}
+  .primary{background:var(--primary-fill);border-color:var(--primary);color:#fff}
+  .accent{background:var(--ok-fill);border-color:var(--ok);color:#fff}
+  pre{background:var(--surface-code);border:1px solid var(--outline);border-radius:8px;padding:var(--sp-4);overflow-x:auto;font:12.5px/1.45 ui-monospace,"SF Mono",Consolas,monospace;white-space:pre-wrap;margin:var(--sp-3) 0 0}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:var(--sp-4)}
+  th,td{padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--outline);text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  code{font:13px ui-monospace,"SF Mono",Consolas,monospace;padding:1px 5px;border-radius:4px;background:var(--surface-2)}
+  .ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}.warn{color:var(--warn);font-weight:700}
+  details{margin-top:var(--sp-4)}
+  summary{cursor:pointer;font:600 13.5px/1.4 inherit;color:var(--primary)}
+  .cta{margin-top:var(--sp-5);padding:var(--sp-5);border-radius:10px;background:var(--surface-2);border:1px solid var(--outline-strong)}
+  .cta-sub{margin:var(--sp-3) 0 var(--sp-4);font-size:13.5px;color:var(--muted)}
+  .cta-links{display:flex;flex-wrap:wrap;gap:var(--sp-3)}
+  .cta .pill:not(.primary):not(.accent){background:var(--surface-1)}
+  .tiers{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-4);font-size:13.5px;color:var(--muted);margin-top:var(--sp-4)}
+  @media(max-width:599px){body{padding:var(--sp-5)}.card{padding:var(--sp-5)}button,.pill{width:100%}}
+</style>
+</head>
+<body>
+<main class="playground" data-cat="tax">
+  <small>godparticle.dev · 100% Deterministic · Zero LLM · Zero Cloud Upload · connect-src 'none'</small>
+  <h1>IRS IRIS 100-Payee CSV Splitter &amp; 2027 State Gate</h1>
+  <p class="lead">Client-side <strong>IRS IRIS 100-payee CSV splitter</strong> with header-repeating chunks, <strong>card / 1099-K exclusion</strong>, <strong>attorney &amp; medical corp flags</strong>, <strong>$2,000 OBBBA federal threshold</strong>, and state direct-portal format checks (e.g. <strong>MT <code>IRIS_XML</code></strong> vs. <strong>IN <code>PUB_1220</code></strong>). Use synthetic IDs only.</p>
+  <div class="card">
+    <label for="csvIn">Paste payee CSV (<code>payee_id,state,form_type,amount,payment_method,is_corp,state_withholding</code>):</label>
+    <textarea id="csvIn" spellcheck="false">payee_id,state,form_type,amount,payment_method,is_corp,state_withholding
+P-001,MT,NEC,650.00,ach,no,0
+P-002,IN,NEC,2100.00,ach,no,0
+P-003,IN,NEC,2100.00,ach,no,105.00
+P-004,TX,NEC,2500.00,card,no,0
+P-005,TX,ATTORNEY,650.00,check,yes,0
+P-006,CA,MEDICAL,2200.00,ach,yes,0
+P-007,MO,NEC,1250.00,ach,no,0</textarea>
+    <div class="row">
+      <button id="sample105" class="accent" type="button">Load 105-Row Split Sample</button>
+      <button id="runBtn" class="primary" type="button">Validate &amp; Split 100-Row Chunks</button>
+      <button id="clearBtn" type="button">Clear</button>
+    </div>
+    <div id="out"><pre>Click "Validate &amp; Split 100-Row Chunks" or "Load 105-Row Split Sample" to run offline.</pre></div>
+    <section class="cta" aria-label="Full 2027 1099 &amp; IRIS offline pack">
+      <strong>Unlock full 51-State 1099-NEC / IRIS / 1099-DA Suite</strong>
+      <p class="cta-sub">Get full 51-jurisdiction TY 2026 matrices, Missouri RSMo 143.591, Notice 2025-33 1099-DA withholding gates, Python CLI, and SARIF 2.1.0 outputs offline.</p>
+      <div class="cta-links">
+        <a class="pill accent" href="https://buy.polar.sh/polar_cl_gsz9TMlxqXOV3wIUFpUNJKu8BcwPqm9dpYkft0GjCxO" target="_blank" rel="noopener">51-State 1099 Pro ($49 Polar MoR)</a>
+        <a class="pill primary" href="https://www.agensi.io/skills/irs-2027-1099-iris-1099-da-migration-pack" target="_blank" rel="noopener">Jan-1 Deal ($15 Agensi MoR)</a>
+        <a class="pill primary" href="https://www.agensi.io/bundles/godparticle-2027-us-eu-compliance-5-pack-bundle" target="_blank" rel="noopener">5-Pack Bundle ($69 Agensi MoR)</a>
+        <a class="pill primary" href="https://skillhq.dev/skills/godparticle72774/irs-2027-1099-iris-da-migration-pack" target="_blank" rel="noopener">Offline Pack ($19 SkillHQ MoR)</a>
+        <a class="pill" href="https://payhip.com/b/YjcMb" target="_blank" rel="noopener">Offline Pack ($19 Payhip)</a>
+      </div>
+    </section>
+  </div>
+  <div class="tiers">
+    <a class="pill" href="https://godparticle.dev/">Back to godparticle.dev</a>
+    <a class="pill" href="https://godparticle.dev/privacy.html">Privacy</a>
+    <a class="pill" href="mailto:support@godparticle.dev">support@godparticle.dev</a>
+    <span>Deterministic technical pre-flight utility only — not tax, legal, or CPA advice.</span>
+  </div>
+</main>
+<script>
+(function(){
+const ST={MT:{n:600,fmt:'IRIS_XML',cfsf:false,note:'MT TAP requires direct IRIS_XML (PUB_1220 deprecated; sub-$2k dead-zone)'},IN:{n:null,fmt:'PUB_1220',cfsf:false,note:'IN Tier 5: $0 WH = no general NEC filing; WH > $0 = INTIME PUB_1220'},OK:{n:750,fmt:'PUB_1220',cfsf:false,note:'OkTAP direct PUB_1220'},MO:{n:1200,fmt:'PUB_1220',cfsf:false,fed:true,note:'RSMo 143.591 needs Fed duty + >=$1,200; due 2027-03-01'},DC:{n:600,fmt:'PUB_1220',cfsf:false,note:'Direct MyTax.DC PUB_1220'},VT:{n:2000,fmt:'IRIS_XML',cfsf:false,note:'myVTax IRIS_XML'},RI:{n:2000,fmt:'IRIS_XML',cfsf:false,note:'RI IRIS_XML'},AR:{n:2500,fmt:'PUB_1220',cfsf:false,note:'ATAP > $2,500 PUB_1220'},CA:{n:2000,fmt:'PUB_1220',cfsf:true,note:'CF/SF OK'},TX:{n:null,fmt:'NONE',cfsf:false,note:'No state income tax'}};
+const CARD_M=new Set(['card','credit_card','debit_card','paypal','stripe','1099k','pse']);
+const el=id=>document.getElementById(id),esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function evalRow(cols,lineNo){
+  const [id,stRaw,frmRaw,amtRaw,methRaw,corpRaw,whRaw]=cols.map(x=>(x||'').trim());
+  const st=stRaw.toUpperCase(),frm=frmRaw.toUpperCase(),amt=+amtRaw||0,meth=methRaw.toLowerCase();
+  const isCorp=/^(1|true|yes|y)$/i.test(corpRaw),wh=+whRaw||0;
+  if(CARD_M.has(meth))return{id,st,frm,amt,cls:'warn',status:'EXCLUDED (1099-K)',iris:false,detail:'Payment card/PSE ('+meth+') excluded from 1099-NEC/MISC; PSE files Form 1099-K.'};
+  const isAtty=frm.includes('ATTORNEY')||frm.includes('BOX10'),isMed=frm.includes('MEDICAL')||frm.includes('BOX6');
+  if(isCorp&&!isAtty&&!isMed)return{id,st,frm,amt,cls:'ok',status:'EXEMPT CORP',iris:false,detail:'General corporate payee exempt under IRC 6041.'};
+  const fedMin=isAtty?600:(isMed?600:2000),fedReq=amt>=fedMin;
+  const sr=ST[st]||{n:2000,fmt:'PUB_1220',cfsf:true,note:'Standard $2,000 check'},stReq=(wh>0)||(sr.n!==null&&amt>=sr.n&&(!sr.fed||fedReq));
+  const tags=[];
+  if(isCorp&&(isAtty||isMed))tags.push((isAtty?'ATTORNEY':'MEDICAL')+' CORP REPORTABLE');
+  if(fedReq)tags.push('FED IRIS >= $'+fedMin);else tags.push('BELOW $'+fedMin+' OBBBA');
+  if(stReq)tags.push(st+' '+sr.fmt+' ('+(wh>0?'WH>0':'direct/threshold')+')');else tags.push(st+' NO-FILE');
+  const cls=(isCorp&&(isAtty||isMed))?'warn':(fedReq||stReq?'ok':'muted');
+  return{id,st,frm,amt,cls,status:tags.join(' · '),iris:fedReq,detail:sr.note};
+}
+function run(){
+  const lines=el('csvIn').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(lines.length<2){el('out').innerHTML='<pre class="warn">Include a CSV header row plus at least 1 payee row.</pre>';return;}
+  const hdr=lines[0],rows=lines.slice(1).map((l,i)=>({raw:l,res:evalRow(l.split(','),i+2)}));
+  const irisRows=rows.filter(r=>r.res.iris);
+  const chunks=[];
+  for(let i=0;i<irisRows.length;i+=100)chunks.push([hdr,...irisRows.slice(i,i+100).map(r=>r.raw)].join('\n'));
+  const excl=rows.filter(r=>r.res.status.includes('1099-K')).length,corpFlag=rows.filter(r=>r.res.status.includes('CORP REPORTABLE')).length;
+  let h='<p><strong>Parsed:</strong> '+rows.length+' row(s) · <strong>Fed IRIS Reportable:</strong> <span class="ok">'+irisRows.length+'</span> ('+chunks.length+' 100-row chunk(s)) · <strong>1099-K Card Excl:</strong> <span class="warn">'+excl+'</span> · <strong>Atty/Med Corp Flags:</strong> <span class="warn">'+corpFlag+'</span></p>';
+  if(irisRows.length>=10)h+='<p class="ok">Aggregate >= 10 returns: mandatory IRS IRIS e-file (FIRE retired).</p>';
+  h+='<table><tr><th>Payee</th><th>State / Form</th><th>Amount</th><th>Determination</th><th>Rule Detail</th></tr>';
+  rows.slice(0,12).forEach(({res:r})=>{h+='<tr><td>'+esc(r.id)+'</td><td>'+esc(r.st)+' / '+esc(r.frm)+'</td><td>$'+r.amt.toFixed(2)+'</td><td class="'+r.cls+'">'+esc(r.status)+'</td><td>'+esc(r.detail)+'</td></tr>';});
+  h+='</table>';if(rows.length>12)h+='<p class="warn">Showing first 12 rows in table; all '+rows.length+' rows processed into chunks below.</p>';
+  chunks.forEach((txt,idx)=>{
+    const cnt=txt.split('\n').length-1;
+    h+='<details'+(idx===0?' open':'')+'><summary>Chunk '+(idx+1)+' ('+cnt+' payee rows + repeated header)</summary><pre>'+esc(txt.split('\n').slice(0,6).join('\n')+(cnt>5?'\n... ('+(cnt-5)+' more rows in chunk)':''))+'</pre></details>';
+  });
+  el('out').innerHTML=h;
+}
+el('sample105').onclick=()=>{
+  const hdr='payee_id,state,form_type,amount,payment_method,is_corp,state_withholding';
+  const out=[hdr,'P-001,MT,NEC,650.00,ach,no,0','P-002,IN,NEC,2100.00,ach,no,0','P-003,IN,NEC,2100.00,ach,no,105.00','P-004,TX,NEC,2500.00,card,no,0','P-005,TX,ATTORNEY,650.00,check,yes,0','P-006,CA,MEDICAL,2200.00,ach,yes,0'];
+  for(let i=7;i<=107;i++)out.push('P-'+String(i).padStart(3,'0')+',CA,NEC,2400.00,ach,no,0');
+  el('csvIn').value=out.join('\n');run();
+};
+el('runBtn').onclick=run;
+el('clearBtn').onclick=()=>{el('csvIn').value='';el('out').innerHTML='<pre>Cleared.</pre>';};
+})();
+</script>
+</body>
+</html>

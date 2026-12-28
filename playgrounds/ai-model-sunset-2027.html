@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>AI Model &amp; API Sunset 2027 Auditor · GodParticle</title>
+<link rel="canonical" href="https://godparticle.dev/playgrounds/ai-model-sunset-2027.html">
+<style>
+  :root{color-scheme:dark light;--sp-3:8px;--sp-4:12px;--sp-5:16px;--sp-6:24px;--sp-7:32px;--sp-9:48px;--surface:#0c1117;--surface-1:#141b24;--surface-2:#1b2430;--surface-code:#090d12;--outline:#2b3847;--outline-strong:#3d4f63;--text:#eef3f8;--muted:#9eb0c2;--ok:#34d399;--ok-fill:#0f6b53;--warn:#f59e0b;--bad:#f87171;--primary:#4f9cff;--primary-fill:#1f5fcc;--shadow:0 1px 2px rgba(0,0,0,.28),0 4px 12px rgba(0,0,0,.16)}
+  @media(prefers-color-scheme:light){:root{--surface:#f7f9fc;--surface-1:#ffffff;--surface-2:#eef2f7;--surface-code:#f1f5f9;--outline:#d5dee8;--outline-strong:#aebdcb;--text:#111827;--muted:#4b5c6e;--ok:#047857;--ok-fill:#047857;--warn:#b45309;--bad:#b91c1c;--primary:#0f56c9;--primary-fill:#0f56c9;--shadow:0 1px 2px rgba(15,23,42,.06),0 4px 12px rgba(15,23,42,.05)}}
+  *{box-sizing:border-box}
+  body{margin:0;padding:var(--sp-7) var(--sp-7) var(--sp-9);background:var(--surface);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable","Segoe UI",system-ui,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  main{max-width:880px;margin:0 auto}
+  small{font:600 12px/1.4 ui-monospace,"SF Mono",Consolas,monospace;letter-spacing:.08em;color:var(--ok);text-transform:uppercase}
+  h1{margin:var(--sp-3) 0 var(--sp-4);font-size:clamp(1.65rem,4vw,2.35rem);line-height:1.12;letter-spacing:-.03em}
+  .lead{color:var(--muted);margin:0 0 var(--sp-6);max-width:68ch}
+  .card{background:var(--surface-1);border:1px solid var(--outline);border-radius:12px;padding:var(--sp-6);margin-bottom:var(--sp-6);box-shadow:var(--shadow)}
+  label{display:block;margin-bottom:var(--sp-3)}
+  textarea{width:100%;min-height:200px;padding:var(--sp-4);border-radius:8px;border:1px solid var(--outline-strong);background:var(--surface-code);color:var(--text);font:13px/1.5 ui-monospace,"SF Mono",Consolas,monospace;resize:vertical}
+  .row{display:flex;flex-wrap:wrap;gap:var(--sp-4);margin:var(--sp-5) 0}
+  button,.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:var(--sp-3) var(--sp-5);border-radius:8px;border:1px solid var(--outline-strong);background:var(--surface-2);color:var(--text);font:600 14px/1.2 inherit;cursor:pointer;text-decoration:none;transition:border-color 140ms ease,transform 140ms ease}
+  button:hover,.pill:hover{border-color:var(--primary);transform:translateY(-1px)}
+  :focus-visible{outline:2px solid var(--ok);outline-offset:3px}
+  .primary{background:var(--primary-fill);border-color:var(--primary);color:#fff}
+  .accent{background:var(--ok-fill);border-color:var(--ok);color:#fff}
+  pre{background:var(--surface-code);border:1px solid var(--outline);border-radius:8px;padding:var(--sp-5);overflow-x:auto;font:13px/1.5 ui-monospace,"SF Mono",Consolas,monospace;white-space:pre-wrap;margin:0}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:var(--sp-4)}
+  th,td{padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--outline);text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  code{font:13px ui-monospace,"SF Mono",Consolas,monospace;padding:1px 5px;border-radius:4px;background:var(--surface-2)}
+  .ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}.warn{color:var(--warn);font-weight:700}
+  details{margin-top:var(--sp-4)}
+  summary{cursor:pointer;font:600 13.5px/1.4 inherit;color:var(--primary)}
+  .cta{margin-top:var(--sp-5);padding:var(--sp-5);border-radius:10px;background:var(--surface-2);border:1px solid var(--outline-strong)}
+  .cta-sub{margin:var(--sp-3) 0 var(--sp-4);font-size:13.5px;color:var(--muted)}
+  .cta-links{display:flex;flex-wrap:wrap;gap:var(--sp-3)}
+  .cta .pill:not(.primary):not(.accent){background:var(--surface-1)}
+  .tiers{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-4);font-size:13.5px;color:var(--muted);margin-top:var(--sp-4)}
+  @media(max-width:839px){body{padding:var(--sp-6) var(--sp-6) var(--sp-9)}}
+  @media(max-width:599px){body{padding:var(--sp-5) var(--sp-5) var(--sp-7)}.card{padding:var(--sp-5)}button,.pill{width:100%}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="playground" data-cat="security">
+  <small>godparticle.dev · 100% Deterministic · Zero LLM · Zero Cloud Upload · connect-src 'none'</small>
+  <h1>AI Model &amp; API Sunset 2027 Auditor</h1>
+  <p class="lead">Scans Python, TS, YAML, <code>.env</code>, Azure deployment maps, and exported <code>n8n</code> workflow JSON (including <code>Execute Workflow</code> child parameters) locally for <strong>Jan/Feb 2027 removals</strong>: NYT API (Jan 4), <code>tts-1</code> (Jan 6), <code>gpt-4o</code>/<code>4.1</code> (Jan 14), <code>gpt-realtime</code> (Jan 20), Meta <code>v21.0</code> (Jan 21), <code>claude-opus-4-5</code> (Jan 22), Atlassian Connect (Jan 31), and <code>whisper-1</code> (Feb 26).</p>
+  <div class="card">
+    <label for="codeIn"><strong>Paste source code, YAML/<code>.env</code>, or exported <code>n8n</code> workflow JSON</strong> (synthetic data only):</label>
+    <textarea id="codeIn" spellcheck="false"></textarea>
+    <div class="row">
+      <button id="brokenBtn" class="accent" type="button">Load Broken 2027 Stack</button>
+      <button id="okBtn" type="button">Load Migrated Sample</button>
+      <button id="run" class="primary" type="button">Scan Locally</button>
+      <button id="sarifBtn" type="button">Export SARIF 2.1.0</button>
+      <button id="clear" type="button">Clear</button>
+    </div>
+    <div id="out"><pre>Click "Load Broken 2027 Stack" or paste code/n8n JSON to scan offline.</pre></div>
+    <section class="cta" aria-label="Full 2027 offline pack">
+      <strong>Unlock full AI Model &amp; API Sunset 2027 offline pack</strong>
+      <p class="cta-sub">Scan entire repos with Python AST alias tracking, Azure OpenAI deployment mapping, recursive n8n Execute Workflow graphs, and CI SARIF 2.1.0 exports — pure stdlib.</p>
+      <div class="cta-links">
+        <a class="pill accent" href="https://payhip.com/b/luB5o" target="_blank" rel="noopener">Offline Pack ($19 Payhip)</a>
+        <a class="pill primary" href="https://www.agensi.io/bundles/godparticle-2027-developer-ci-security-3-pack-bundle" target="_blank" rel="noopener">CI Security 3-Pack ($42 Agensi MoR)</a>
+        <a class="pill" href="https://buy.polar.sh/polar_cl_R9mWjGaIgxE4mZVwkOIZgGTtsJwEElGrzOvmp4DKuj0?utm_source=godparticle_dev&amp;utm_medium=playground" target="_blank" rel="noopener">5-Seat Team ($299 Polar MoR)</a>
+        <a class="pill" href="https://payhip.com/b/kwZar" target="_blank" rel="noopener">All Packs ($149 Pro Pass)</a>
+      </div>
+    </section>
+  </div>
+  <div class="tiers">
+    <a class="pill" href="https://godparticle.dev/">Back to godparticle.dev</a>
+    <a class="pill" href="https://godparticle.dev/privacy.html">Privacy</a>
+    <a class="pill" href="mailto:support@godparticle.dev">support@godparticle.dev</a>
+    <span>Deterministic technical static-analysis preview only — verify model deprecation dates against official provider changelogs.</span>
+  </div>
+</main>
+<script>
+(function(){
+const BROKEN=`# Multi-provider + n8n Execute Workflow synthetic sample
+OPENAI_CHAT_MODEL=gpt-4o
+OPENAI_MINI_MODEL=gpt-4.1-mini
+OPENAI_TTS_MODEL=tts-1-hd
+REALTIME_MODEL=gpt-realtime
+WHISPER_MODEL=whisper-1
+ANTHROPIC_MODEL=claude-opus-4-5-20251101
+META_GRAPH_URL=https://graph.facebook.com/v21.0/me/insights
+NYT_FEED_URL=https://api.nytimes.com/svc/search/v2/articlesearch.json
+ATLASSIAN_PKG=atlassian-connect-express`;
+const COMPLIANT=`# Migrated 2027 stack
+OPENAI_CHAT_MODEL=gpt-5-mini
+OPENAI_TTS_MODEL=gpt-4o-mini-tts
+TRANSCRIBE_MODEL=gpt-4o-transcribe
+ANTHROPIC_MODEL=claude-sonnet-4-6
+META_GRAPH_URL=https://graph.facebook.com/v24.0/me/insights`;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'),el=id=>document.getElementById(id);
+const ln=(t,i)=>t.slice(0,i).split('\n').length;
+function audit(txt){
+  const fn=[],add=(r,c,l,m,f)=>fn.push({s:'bad',r,c,l,m,f});
+  const scan=(re,r,c,msg,fix)=>{let m;const g=new RegExp(re.source,re.flags.includes('g')?re.flags:re.flags+'g');while((m=g.exec(txt)))add(r,c,ln(txt,m.index),msg(m),fix);};
+  scan(/(?:https?:\/\/)?api\.nytimes\.com\/svc\/[^\s"'<>`]*|\bNYT(?:IMES)?_API_KEY\b|\bpynytimes\b/i,'AI-SUNSET-NYT-01','2027-01-04',m=>'NYT Developer API "'+m[0]+'" deleted Jan 4, 2027.','Remove NYT API dependency');
+  scan(/(?<![A-Za-z0-9_.-])tts-1(?:-hd)?(?:-1106)?(?![A-Za-z0-9_.-])/,'AI-SUNSET-OAI-TTS-01','2027-01-06',m=>'Legacy TTS "'+m[0]+'" retires Jan 6, 2027.','Switch to gpt-4o-mini-tts');
+  scan(/(?<![A-Za-z0-9_.-])(?:gpt-4o(?:-mini)?(?:-\d{4}-\d{2}-\d{2})?(?!-(?:tts|transcribe|realtime))|chatgpt-4o-latest|gpt-4\.1(?:-mini)?(?:-\d{4}-\d{2}-\d{2})?(?!-nano))(?![A-Za-z0-9_.-])/,'AI-SUNSET-OAI-CHAT-01','2027-01-14',m=>'Model "'+m[0]+'" retires Jan 14, 2027.','Upgrade to gpt-5 / gpt-5-mini / gpt-4.1-nano');
+  scan(/(?<![A-Za-z0-9_.-])(?:gpt-realtime(?:-\d{4}-\d{2}-\d{2})?|gpt-4o(?:-mini)?-realtime-preview(?:-\d{4}-\d{2}-\d{2})?)(?![A-Za-z0-9_.-])/,'AI-SUNSET-OAI-RT-01','2027-01-20',m=>'Realtime model "'+m[0]+'" retires Jan 20, 2027.','Upgrade to GA Realtime model');
+  scan(/(?:https?:\/\/)?graph\.(?:facebook|instagram)\.com\/v21\.0\b|\b(?:META_GRAPH_VERSION|GRAPH_API_VERSION|graph_version|api_version)\b\s*[:=]\s*["']?v?21\.0\b/i,'AI-SUNSET-META-01','2027-01-21',m=>'Meta Graph v21.0 "'+m[0]+'" sunsets Jan 21, 2027.','Upgrade to Meta Graph v22.0+');
+  scan(/(?<![A-Za-z0-9_.-])(?:anthropic\.)?claude-opus-4-5(?:-\d{8})?(?![A-Za-z0-9_.-])/,'AI-SUNSET-ANT-01','2027-01-22',m=>'Anthropic "'+m[0]+'" retires Jan 22, 2027.','Upgrade to claude-opus-4-6 / claude-sonnet-4-6');
+  scan(/\batlassian-connect-(?:express|spring-boot)\b|\/rest\/atlassian-connect\/\d+\/|\bAP\.request\s*\(|atlassian-connect\.json/i,'AI-SUNSET-ATL-01','2027-01-31',m=>'Atlassian Connect "'+m[0]+'" EOS Jan 31, 2027.','Migrate to Atlassian Forge');
+  scan(/(?<![A-Za-z0-9_.-])(?:openai\/)?whisper-1(?![A-Za-z0-9_.-])/,'AI-SUNSET-WHISPER-01','2027-02-26',m=>'Whisper "'+m[0]+'" sunsets Feb 26, 2027.','Switch to gpt-4o-transcribe / gpt-4o-mini-transcribe');
+  fn.sort((a,b)=>a.c.localeCompare(b.c)||a.l-b.l);
+  return fn;
+}
+function toSarif(fn){
+  return{version:'2.1.0',$schema:'https://json.schemastore.org/sarif-2.1.0.json',runs:[{tool:{driver:{name:'ai-model-sunset-2027-playground',version:'1.0.0'}},results:fn.map(x=>({ruleId:x.r,level:'error',message:{text:x.m+' Fix: '+x.f},locations:[{physicalLocation:{artifactLocation:{uri:'snippet'},region:{startLine:x.l}}}]}))}]};
+}
+function render(showSarif){
+  const txt=el('codeIn').value;if(!txt.trim()){el('out').innerHTML='<pre class="warn">Paste code, YAML/.env, or n8n JSON first.</pre>';return;}
+  const fn=audit(txt),er=fn.length,payload=showSarif?toSarif(fn):{window:'2027-01-04 to 2027-02-26',error_count:er,passed:er===0,findings:fn};
+  let h='<p>'+(er?'<span class="bad">FAIL: '+er+' sunset dependency(ies)</span>':'<span class="ok">PASS: 0 Jan/Feb 2027 sunset dependencies</span>')+'</p>';
+  if(fn.length){h+='<table><tr><th>Rule</th><th>Cutoff</th><th>Line</th><th>Finding</th><th>Migration</th></tr>';fn.forEach(x=>h+='<tr><td><code>'+esc(x.r)+'</code></td><td><code>'+esc(x.c)+'</code></td><td>'+x.l+'</td><td class="bad">'+esc(x.m)+'</td><td>'+esc(x.f)+'</td></tr>');h+='</table>';}
+  h+='<details'+(showSarif?' open':'')+'><summary>'+(showSarif?'SARIF 2.1.0':'Deterministic JSON')+' output</summary><pre>'+esc(JSON.stringify(payload,null,2))+'</pre></details>';
+  el('out').innerHTML=h;
+}
+el('brokenBtn').onclick=()=>{el('codeIn').value=BROKEN;render(false);};
+el('okBtn').onclick=()=>{el('codeIn').value=COMPLIANT;render(false);};
+el('run').onclick=()=>render(false);
+el('sarifBtn').onclick=()=>render(true);
+el('clear').onclick=()=>{el('codeIn').value='';el('out').innerHTML='<pre>Cleared.</pre>';};
+})();
+</script>
+</body>
+</html>

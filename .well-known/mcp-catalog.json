@@ -501,9 +501,51 @@
     "https://godparticle.dev/playgrounds/eu-einvoice-2027.html",
     "https://godparticle.dev/playgrounds/eu-battery-passport-2027.html",
     "https://godparticle.dev/playgrounds/shopify-expiring-token-audit.html",
+    "https://godparticle.dev/playgrounds/google-cse-shutdown-2027.html",
+    "https://godparticle.dev/playgrounds/ls-shutdown-tco-2027.html",
+    "https://godparticle.dev/playgrounds/w2-obbba-2027.html",
+    "https://godparticle.dev/playgrounds/irs-iris-100row-splitter-2027.html",
+    "https://godparticle.dev/playgrounds/m365-smtp-basic-auth-2027.html",
+    "https://godparticle.dev/playgrounds/ai-model-sunset-2027.html",
     "https://godparticle.dev/playgrounds/ec01/",
     "https://godparticle.dev/playgrounds/einvoice/",
     "https://godparticle.dev/playgrounds/cert-airlock-100/"
+  ],
+  "agensi": {
+    "skills": [
+      "https://www.agensi.io/skills/eu-battery-passport-2027-auditor",
+      "https://www.agensi.io/skills/ifrs-18-and-esef-2027-validator-pack",
+      "https://www.agensi.io/skills/irs-2027-1099-iris-1099-da-migration-pack",
+      "https://www.agensi.io/skills/germany-2027-xrechnung-zugferd-en-16931-pack",
+      "https://www.agensi.io/skills/ca-b-sc-081-100-day-tls-acme-ari-pack",
+      "https://www.agensi.io/skills/gha-fleetguard-2027-ci-sunset-pack",
+      "https://www.agensi.io/skills/chrome-164-p-256-ca-gate",
+      "https://www.agensi.io/skills/shopify-expiring-token-audit"
+    ],
+    "bundles": [
+      "https://www.agensi.io/bundles/godparticle-2027-us-eu-compliance-5-pack-bundle",
+      "https://www.agensi.io/bundles/godparticle-2027-developer-ci-security-3-pack-bundle"
+    ]
+  },
+  "payhip": [
+    "https://payhip.com/b/YjcMb",
+    "https://payhip.com/b/zkQU7",
+    "https://payhip.com/b/tSJU2",
+    "https://payhip.com/b/ewL8t",
+    "https://payhip.com/b/kwZar",
+    "https://payhip.com/b/zBwAQ",
+    "https://payhip.com/b/5i6Lx",
+    "https://payhip.com/b/Gcho7",
+    "https://payhip.com/b/6WOwU",
+    "https://payhip.com/b/AL5PS",
+    "https://payhip.com/b/dGDzJ",
+    "https://payhip.com/b/zHTy0",
+    "https://payhip.com/b/O3ale",
+    "https://payhip.com/b/JV94h",
+    "https://payhip.com/b/hB923",
+    "https://payhip.com/b/vWJuR",
+    "https://payhip.com/b/zX5iC",
+    "https://payhip.com/b/luB5o"
   ],
   "privacy": "https://godparticle.dev/privacy.html",
   "feed": "https://godparticle.dev/feed.xml",
