@@ -5,12 +5,20 @@
   <subtitle>Offline compliance validators, pure-stdlib packs, browser playgrounds, and MCP 2026-07-28 servers.</subtitle>
   <link href="https://godparticle.dev/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://godparticle.dev/" rel="alternate" type="text/html"/>
-  <updated>2026-12-28T11:00:00Z</updated>
+  <updated>2026-12-29T03:45:00Z</updated>
   <author>
     <name>GodParticle</name>
     <email>support@godparticle.dev</email>
     <uri>https://godparticle.dev/</uri>
   </author>
+
+  <entry>
+    <id>https://pypi.org/project/gha-fleetguard-2027/1.0.0/</id>
+    <title>gha-fleetguard-2027 1.0.0 Live (PyPI, MCP Registry, .mcpb &amp; Glama) + 11/11 Agensi &amp; 6/6 mcpservers.org</title>
+    <link href="https://pypi.org/project/gha-fleetguard-2027/1.0.0/"/>
+    <updated>2026-12-29T03:45:00Z</updated>
+    <summary>Shipped gha-fleetguard-2027 1.0.0 across PyPI (PEP 740), Official MCP Registry, GitHub Releases (.mcpb + SHA256SUMS.txt), and Glama (8/8 live MCP servers). Reached 11/11 live Agensi skills (+ $69 and $42 bundles), 6/6 approved mcpservers.org listings (+ 2 queued), and 16 zero-egress browser playgrounds.</summary>
+  </entry>
 
   <entry>
     <id>https://godparticle.dev/#suite-2027-refresh</id>

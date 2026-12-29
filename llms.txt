@@ -17,6 +17,7 @@ Browser previews run locally with CSP connect-src 'none'. Hosted MCP services pr
 - w2-obbba-mcp@1.0.1 · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fw2-obbba-mcp/versions/1.0.1
 - ifrs18-esef-validator@1.0.0 · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fifrs18-esef-validator/versions/1.0.0
 - eu-battery-passport-2027@1.0.0 · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Feu-battery-passport-2027/versions/1.0.0
+- gha-fleetguard-2027@1.0.0 · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fgha-fleetguard-2027/versions/1.0.0
 
 ## Hosted Worker · Ed25519 receipts
 https://api.godparticle.dev/.well-known/mcp.json
@@ -32,6 +33,7 @@ https://api.godparticle.dev/mcp
 - irs-1099-2026==1.0.0 · https://pypi.org/project/irs-1099-2026/1.0.0/
 - ifrs18-esef-validator==1.0.0 · https://pypi.org/project/ifrs18-esef-validator/1.0.0/
 - eu-battery-passport-2027==1.0.0 · https://pypi.org/project/eu-battery-passport-2027/1.0.0/
+- gha-fleetguard-2027==1.0.0 · https://pypi.org/project/gha-fleetguard-2027/1.0.0/
 
 ## MIT skills.sh and Gemini CLI extension
 https://github.com/GodParticle72774/compliance-agent-skills
@@ -119,8 +121,28 @@ https://godparticle.dev/playgrounds/cert-airlock-100/
 - Agensi GHA FleetGuard 2027 · https://www.agensi.io/skills/gha-fleetguard-2027-ci-sunset-pack
 - Agensi Chrome 164 P-256 CA Gate · https://www.agensi.io/skills/chrome-164-p-256-ca-gate
 - Agensi Shopify Expiring Token Audit · https://www.agensi.io/skills/shopify-expiring-token-audit
+- Agensi GHA Q1 Auth Cutover 2027 · https://www.agensi.io/skills/gha-q1-auth-cutover-2027-pack
+- Agensi Google CSE 2027 Shutdown Auditor · https://www.agensi.io/skills/google-cse-shutdown-2027-pack
+- Agensi Receipt Binder Ed25519 · https://www.agensi.io/skills/gp-receipt-as-product-ed25519-pack
 - Agensi 2027 US & EU Compliance 5-Pack Bundle ($69) · https://www.agensi.io/bundles/godparticle-2027-us-eu-compliance-5-pack-bundle
 - Agensi 2027 Developer & CI Security 3-Pack Bundle ($42) · https://www.agensi.io/bundles/godparticle-2027-developer-ci-security-3-pack-bundle
+
+## MCP Directories (Glama 8/8, mcpservers.org 6/6 Live + 2 Queued, TensorBlock 7/7 + PR #13481)
+- Glama m2m-x402-oracles · https://glama.ai/mcp/connectors/io.github.GodParticle72774/m2m-x402-oracles
+- Glama cert-airlock-100 · https://glama.ai/mcp/servers/GodParticle72774/cert-airlock-100
+- Glama gp-einvoice-mcp · https://glama.ai/mcp/servers/GodParticle72774/gp-einvoice-mcp
+- Glama ec01-1099-mcp · https://glama.ai/mcp/servers/GodParticle72774/ec01-1099-mcp
+- Glama w2-obbba-mcp · https://glama.ai/mcp/servers/GodParticle72774/w2-obbba-mcp
+- Glama ifrs18-esef-validator · https://glama.ai/mcp/servers/GodParticle72774/ifrs18-esef-validator
+- Glama eu-battery-passport-2027 · https://glama.ai/mcp/servers/GodParticle72774/eu-battery-passport-2027
+- Glama gha-fleetguard-2027 · https://glama.ai/mcp/servers/GodParticle72774/gha-fleetguard-2027
+- mcpservers.org cert-airlock-100 · https://mcpservers.org/servers/godparticle72774/cert-airlock-100
+- mcpservers.org gp-einvoice-mcp · https://mcpservers.org/servers/godparticle72774/gp-einvoice-mcp
+- mcpservers.org ec01-1099-mcp · https://mcpservers.org/servers/godparticle72774/ec01-1099-mcp
+- mcpservers.org w2-obbba-mcp · https://mcpservers.org/servers/godparticle72774/w2-obbba-mcp
+- mcpservers.org ifrs18-esef-validator · https://mcpservers.org/servers/godparticle72774/ifrs18-esef-validator
+- mcpservers.org eu-battery-passport-2027 · https://mcpservers.org/servers/godparticle72774/eu-battery-passport-2027
+- TensorBlock PR #13481 (gha-fleetguard-2027) · https://github.com/TensorBlock/awesome-mcp-servers/pull/13481
 
 ## Payhip Offline Packs & Suites (18)
 - IRS 1099 IRIS/DA ($19) · https://payhip.com/b/YjcMb
@@ -151,6 +173,7 @@ https://godparticle.dev/playgrounds/cert-airlock-100/
 - gp-einvoice-mcp · einvoice_extract_pdf, einvoice_validate, einvoice_check_totals, einvoice_check_identifiers, einvoice_de_mandate_check, einvoice_batch_audit, einvoice_pl_ksef_fa3_validate, einvoice_sk_peppol_2027_validate, einvoice_eu_2027_dispatch
 - ifrs18-esef-validator · ifrs18_validate_pnl, ifrs18_check_mpm_reconciliation, ifrs18_validate_esef_ixbrl, ifrs18_get_rules_2027, ifrs18_batch_audit
 - eu-battery-passport-2027 · battery_validate_passport, battery_validate_gs1_link, battery_check_carbon_footprint, battery_check_recycled_content, battery_full_preflight, battery_batch_audit
+- gha-fleetguard-2027 · gha_audit_workflow, gha_audit_action, gha_sunset_schedule, gha_audit_fleet_batch, gha_export_sarif
 
 ## x402 endpoints
 https://api.godparticle.dev/v1/x402/npi-oig-verify
