@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>EU Data Act Cloud Switching Auditor (EU 2023/2854) · GodParticle</title>
+<link rel="canonical" href="https://godparticle.dev/playgrounds/eu-data-act-jan12-2027.html">
+<style>
+:root{color-scheme:dark light;--bg:#0b0f15;--s1:#111822;--s2:#17212e;--s3:#1f2c3d;--sc:#080c11;--ol:#233041;--os:#34465d;--tx:#f1f5f9;--mu:#97a9bc;--ok:#34d399;--of:#0c6e53;--oks:rgba(52,211,153,.13);--wn:#fbbf24;--bd:#f87171;--pr:#5ba4ff;--pf:#1b5dd3;--m:ui-monospace,"SF Mono",Consolas,monospace;--sh:0 1px 2px rgba(0,0,0,.3),0 8px 20px rgba(0,0,0,.18)}
+@media(prefers-color-scheme:light){:root{--bg:#f7f9fc;--s1:#fff;--s2:#eef3f9;--s3:#e3ebf5;--sc:#f1f5f9;--ol:#d5dfeb;--os:#aebecd;--tx:#0f172a;--mu:#475569;--ok:#047857;--of:#047857;--oks:rgba(4,120,87,.1);--wn:#b45309;--bd:#b91c1c;--pr:#1453c2;--pf:#1453c2;--sh:0 1px 2px rgba(15,23,42,.05),0 6px 18px rgba(15,23,42,.05)}}
+*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;padding:24px max(16px,4vw,env(safe-area-inset-left)) max(48px,env(safe-area-inset-bottom)) max(16px,4vw,env(safe-area-inset-right));background:var(--bg);color:var(--tx);font:16px/1.58 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:960px;margin:0 auto}a{color:var(--pr);text-decoration:none}a:hover{text-decoration:underline}
+.pg-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;padding-bottom:14px;margin-bottom:24px;border-bottom:1px solid var(--ol)}
+.pg-back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:.9rem;color:var(--tx)}.pg-back:hover{color:var(--pr);text-decoration:none}
+.pg-badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;border:1px solid rgba(52,211,153,.35);background:var(--oks);font:600 .73rem/1.35 var(--m);letter-spacing:.05em;color:var(--ok);text-transform:uppercase}
+h1{margin:0 0 12px;font-size:clamp(1.65rem,3.8vw,2.35rem);line-height:1.12;letter-spacing:-.03em;font-weight:750}
+.lead{color:var(--mu);margin:0 0 24px;max-width:68ch;font-size:1.01rem;line-height:1.6}.lead strong{color:var(--tx);font-weight:600}
+.card{background:var(--s1);border:1px solid var(--ol);border-radius:14px;padding:24px;margin-bottom:24px;box-shadow:var(--sh)}
+label{display:block;font-size:.86rem;color:var(--mu);font-weight:600;margin-bottom:6px}label strong{color:var(--tx)}
+textarea{width:100%;min-height:165px;padding:11px 13px;border-radius:10px;border:1px solid var(--os);background:var(--sc);color:var(--tx);font:.84rem/1.5 var(--m);resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+button,.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;border-radius:10px;border:1px solid var(--os);background:var(--s2);color:var(--tx);font:600 .88rem/1.2 inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
+button:hover,.pill:hover{border-color:var(--pr);background:var(--s3);text-decoration:none}:focus-visible{outline:2px solid var(--ok);outline-offset:3px}
+.primary{background:var(--pf);border-color:var(--pr);color:#fff}.primary:hover{background:var(--pr);color:#07101d}
+.accent{background:var(--of);border-color:var(--ok);color:#fff}.accent:hover{background:var(--ok);color:#071510}
+#out{margin-top:4px}#out>p:first-child{margin:0 0 12px;padding:11px 14px;border-radius:10px;background:var(--s2);border:1px solid var(--ol);font-size:.91rem}
+pre{background:var(--sc);border:1px solid var(--ol);border-radius:10px;padding:14px 16px;overflow-x:auto;font:.81rem/1.5 var(--m);white-space:pre-wrap;margin:0}
+.table-wrap{width:100%;overflow-x:auto;border:1px solid var(--ol);border-radius:10px;background:var(--s1);margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:.86rem;line-height:1.48;font-variant-numeric:tabular-nums}
+th,td{padding:10px 14px;border-bottom:1px solid var(--ol);text-align:left;vertical-align:top}tbody tr:last-child td{border-bottom:none}
+thead th{background:var(--s2);color:var(--mu);font:600 .73rem/1.35 var(--m);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+code{font:.84em var(--m);padding:2px 6px;border-radius:5px;background:var(--s2);overflow-wrap:break-word}
+.ok{color:var(--ok);font-weight:650}.bad{color:var(--bd);font-weight:650}.warn{color:var(--wn);font-weight:650}
+details{margin-top:12px;border:1px solid var(--ol);border-radius:10px;background:var(--sc);padding:0 14px}details[open]{padding-bottom:12px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:600 .85rem/1.4 inherit;color:var(--mu)}summary:hover{color:var(--tx)}
+details[open] summary{border-bottom:1px solid var(--ol);margin-bottom:10px;color:var(--tx)}
+.cta{margin-top:20px;padding:18px 20px;border-radius:12px;background:var(--s2);border:1px solid var(--ol)}
+.cta-sub{margin:6px 0 14px;font-size:.88rem;color:var(--mu)}.cta-links{display:flex;flex-wrap:wrap;gap:8px}.cta .pill:not(.primary):not(.accent){background:var(--s1);border-color:var(--ol)}
+.tiers{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:.85rem;color:var(--mu);margin-top:16px}
+@media(max-width:679px){.table-wrap{border:none;background:transparent;overflow-x:visible}table.resp-table,table.resp-table tbody{display:block;width:100%}table.resp-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}table.resp-table tbody tr{display:block;padding:14px;margin-bottom:10px;background:var(--s2);border:1px solid var(--ol);border-radius:10px}table.resp-table tbody tr:last-child{margin-bottom:0}table.resp-table td{display:block;padding:7px 0;border-bottom:1px solid var(--ol);white-space:normal;overflow-wrap:break-word}table.resp-table td:last-child{border-bottom:none}table.resp-table td::before{content:attr(data-label);display:block;margin-bottom:3px;font:600 .71rem/1.3 var(--m);letter-spacing:.05em;text-transform:uppercase;color:var(--mu)}}
+@media(max-width:599px){.card{padding:16px}button,.pill{white-space:normal;text-align:center}.row button{flex:1 1 100%}.cta-links .pill{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="playground" data-cat="eu">
+<div class="pg-bar"><a class="pg-back" href="https://godparticle.dev/">&larr; Back to godparticle.dev</a><span class="pg-badge">Zero Cloud Upload · connect-src 'none'</span></div>
+<h1>EU Data Act Cloud Switching Auditor (EU 2023/2854)</h1>
+<p class="lead">Audits SaaS export manifests, contract windows, and billing SKUs locally against <strong>Regulation (EU) 2023/2854 Chapter VI</strong> ahead of the <strong>Jan 12, 2027</strong> switching cliff: Art. 23 manifest completeness &amp; retention windows, Art. 25 <code>&le; 2</code>-month notice / <code>&ge; 30d</code> transition &amp; retrieval floors, and Art. 29 zero-egress billing checks.</p>
+<div class="card">
+<label for="payloadIn"><strong>Cloud Switching Manifest JSON</strong> (synthetic test data only):</label>
+<textarea id="payloadIn" spellcheck="false"></textarea>
+<div class="row"><button id="brokenBtn" class="accent" type="button">Load Broken 2027 Sample</button><button id="okBtn" type="button">Load Compliant Sample</button><button id="runBtn" class="primary" type="button">Audit Manifest Locally</button><button id="sarifBtn" type="button">Export SARIF 2.1.0</button><button id="clearBtn" type="button">Clear</button></div>
+<div id="out"><pre>Click "Load Broken 2027 Sample" or "Load Compliant Sample" to run EU Data Act checks locally.</pre></div>
+<section class="cta" aria-label="Full 2027 offline pack">
+<strong>Unlock full EU Data Act Cloud Switching Auditor offline pack</strong>
+<p class="cta-sub">Batch-audit SaaS switching manifests, export SARIF 2.1.0 findings, and enforce Chapter VI statutory thresholds offline — pure Python stdlib.</p>
+<div class="cta-links">
+<a class="pill accent" href="https://payhip.com/b/nIH1d" target="_blank" rel="noopener">Offline Pack ($19 Payhip)</a>
+<a class="pill primary" href="https://payhip.com/b/kwZar" target="_blank" rel="noopener">All Packs ($149 Pro Pass)</a>
+<a class="pill" href="https://buy.polar.sh/polar_cl_R9mWjGaIgxE4mZVwkOIZgGTtsJwEElGrzOvmp4DKuj0?utm_source=godparticle_dev&amp;utm_medium=playground" target="_blank" rel="noopener">5-Seat Team ($299 Polar MoR)</a>
+</div>
+</section>
+</div>
+<div class="tiers"><a class="pill" href="https://godparticle.dev/">Back to godparticle.dev</a><a class="pill" href="https://godparticle.dev/privacy.html">Privacy</a><a class="pill" href="mailto:support@godparticle.dev">support@godparticle.dev</a><span>Deterministic technical validation software only — not legal, regulatory, or compliance advice.</span></div>
+</main>
+<script>
+(function(){
+const R23="DA-ACT-ART23-MANIFEST-COMPLETE",R25="DA-ACT-ART25-NOTICE-WINDOWS",R29="DA-ACT-ART29-ZERO-EGRESS-BILLING";
+const BROKEN={"record_id":"rec-err-1","effective_cliff":"2026-12-15","manifest":{"data_categories":["customer_records","telemetry"],"retention_windows_days":{"customer_records":365},"export_format":"proprietary-dump"},"contract_metadata":{"notice_months":3.5,"transition_days":20,"retrieval_days":15},"billing_skus":[{"sku_id":"SKU-ZERO","egress_tier":"zero-egress"}]};
+const COMPLIANT={"record_id":"rec-001","effective_cliff":"2027-01-12","manifest":{"data_categories":["customer_records","telemetry"],"retention_windows_days":{"customer_records":365,"telemetry":90},"export_format":"json-lines"},"contract_metadata":{"notice_months":2.0,"transition_days":45,"retrieval_days":60},"billing_skus":[{"sku_id":"SKU-A","egress_tier":"standard"},{"sku_id":"SKU-B","egress_tier":"premium"}]};
+const FMTS=new Set(["json-lines","csv","parquet","xml"]),esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+const el=id=>document.getElementById(id),num=v=>typeof v==="number"&&Number.isFinite(v);
+function evaluate(rec){
+if(!rec||typeof rec!=="object"||Array.isArray(rec))throw Error("Root JSON must be a record object.");
+const fn=[],add=(s,r,f,m)=>fn.push({s,r,f,m}),cliff=String(rec.effective_cliff||"").trim();
+if(!/^\d{4}-\d{2}-\d{2}$/.test(cliff)||isNaN(Date.parse(cliff+"T00:00:00Z")))add("bad",R25,"effective_cliff","Missing or invalid effective_cliff ISO date (expected 2027-01-12).");
+else if(cliff!=="2027-01-12")add("warn",R25,"effective_cliff","Effective cliff "+cliff+" != 2027-01-12.");
+const man=rec.manifest;
+if(!man||typeof man!=="object"||Array.isArray(man))add("bad",R23,"manifest","Manifest object missing.");
+else{
+const cats=man.data_categories,wins=man.retention_windows_days,fmt=String(man.export_format||"").trim().toLowerCase();
+if(!Array.isArray(cats)||!cats.length)add("bad",R23,"data_categories","data_categories must be non-empty.");
+else if(cats.some(c=>typeof c!=="string"||!c.trim()))add("warn",R23,"data_categories","Each category must be a non-empty string.");
+if(!wins||typeof wins!=="object"||Array.isArray(wins)||!Object.keys(wins).length)add("bad",R23,"retention_windows_days","retention_windows_days mapping required.");
+else{
+if(Array.isArray(cats)){const miss=cats.filter(c=>typeof c==="string"&&!(c in wins));if(miss.length)add("warn",R23,"retention_windows_days","Missing retention for: "+miss.join(", "));}
+for(const [k,v] of Object.entries(wins))if(!num(v)||v<=0)add("warn",R23,"retention."+k,"Invalid retention days: "+v);
+}
+if(!FMTS.has(fmt))add("warn",R23,"export_format","export_format must be json-lines/csv/parquet/xml.");
+}
+const cm=rec.contract_metadata;
+if(!cm||typeof cm!=="object"||Array.isArray(cm))add("bad",R25,"contract_metadata","contract_metadata object missing.");
+else{
+if(!num(cm.notice_months))add("bad",R25,"notice_months","Must be numeric.");else if(cm.notice_months>2.0)add("warn",R25,"notice_months",cm.notice_months+" mo > 2 mo cap.");
+if(!num(cm.transition_days))add("bad",R25,"transition_days","Must be numeric.");else if(cm.transition_days<30)add("warn",R25,"transition_days",cm.transition_days+"d < 30d floor.");
+if(!num(cm.retrieval_days))add("bad",R25,"retrieval_days","Must be numeric.");else if(cm.retrieval_days<30)add("warn",R25,"retrieval_days",cm.retrieval_days+"d < 30d floor.");
+}
+if(Array.isArray(rec.billing_skus))rec.billing_skus.forEach((sku,i)=>{
+if(!sku||typeof sku!=="object")return;
+const tier=String(sku.egress_tier||"").toLowerCase(),id=String(sku.sku_id||("index-"+i));
+if(tier.includes("zero-egress")||tier.includes("no-egress")||tier.includes("flat-rate-zero")||/\bzero[-_ ]?egress\b/.test(tier))add("warn",R29,id,"SKU "+id+" uses prohibited zero-egress tier.");
+});
+return fn;
+}
+function render(showSarif){
+const raw=el("payloadIn").value.trim();
+if(!raw){el("out").innerHTML='<pre class="warn">Paste a JSON manifest first.</pre>';return;}
+try{
+const doc=JSON.parse(raw),fn=evaluate(doc),recId=String(doc.record_id||"unknown"),cnt=fn.length;
+const payload=showSarif?{$schema:"https://json.schemastore.org/sarif-2.1.0.json",version:"2.1.0",runs:[{tool:{driver:{name:"eu-data-act-airlock",version:"1.0.0"}},results:fn.map(x=>({ruleId:x.r,level:x.s==="bad"?"error":"warning",message:{text:x.m},locations:[{physicalLocation:{artifactLocation:{uri:recId}}}]}))}]}:{record_id:recId,cliff:"2027-01-12",passed:cnt===0,findings_count:cnt,findings:fn};
+let h="<p>"+(cnt?'<span class="bad">ACTION REQUIRED: '+cnt+" discrepancy(ies)</span>":'<span class="ok">PASS: 0 EU Data Act Chapter VI discrepancies</span>')+" · Record: <code>"+esc(recId)+"</code></p>";
+if(cnt){
+h+='<div class="table-wrap"><table class="resp-table"><thead><tr><th scope="col">Rule</th><th scope="col">Field</th><th scope="col">Finding</th></tr></thead><tbody>';
+fn.forEach(x=>{h+='<tr><td data-label="Rule"><code>'+esc(x.r)+'</code></td><td data-label="Field"><code>'+esc(x.f)+'</code></td><td data-label="Finding" class="'+x.s+'">'+esc(x.m)+"</td></tr>";});
+h+="</tbody></table></div>";
+}
+h+="<details"+(showSarif?" open":"")+"><summary>"+(showSarif?"SARIF 2.1.0":"Deterministic JSON")+" output</summary><pre>"+esc(JSON.stringify(payload,null,2))+"</pre></details>";
+el("out").innerHTML=h;
+}catch(e){el("out").innerHTML='<pre class="bad">'+esc(e.message)+"</pre>";}
+}
+el("brokenBtn").onclick=()=>{el("payloadIn").value=JSON.stringify(BROKEN,null,2);render(false);};
+el("okBtn").onclick=()=>{el("payloadIn").value=JSON.stringify(COMPLIANT,null,2);render(false);};
+el("runBtn").onclick=()=>render(false);
+el("sarifBtn").onclick=()=>render(true);
+el("clearBtn").onclick=()=>{el("payloadIn").value="";el("out").innerHTML="<pre>Cleared.</pre>";};
+})();
+</script>
+</body>
+</html>

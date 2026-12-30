@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status_basis": "Live releases through 2026-12-28",
+  "status_basis": "Live releases through 2026-12-30",
   "polar_universal_credits": {
     "meter_id": "e40570bd-9295-4fa9-b5a4-14329df42591",
     "meter_event_name": "mcp_tool_call",
@@ -548,6 +548,7 @@
     "https://godparticle.dev/playgrounds/irs-iris-100row-splitter-2027.html",
     "https://godparticle.dev/playgrounds/m365-smtp-basic-auth-2027.html",
     "https://godparticle.dev/playgrounds/ai-model-sunset-2027.html",
+    "https://godparticle.dev/playgrounds/eu-data-act-jan12-2027.html",
     "https://godparticle.dev/playgrounds/ec01/",
     "https://godparticle.dev/playgrounds/einvoice/",
     "https://godparticle.dev/playgrounds/cert-airlock-100/"
@@ -589,7 +590,11 @@
     "https://payhip.com/b/hB923",
     "https://payhip.com/b/vWJuR",
     "https://payhip.com/b/zX5iC",
-    "https://payhip.com/b/luB5o"
+    "https://payhip.com/b/luB5o",
+    "https://payhip.com/b/nIH1d",
+    "https://payhip.com/b/9mAn3",
+    "https://payhip.com/b/4lIGY",
+    "https://payhip.com/b/qNLJr"
   ],
   "privacy": "https://godparticle.dev/privacy.html",
   "feed": "https://godparticle.dev/feed.xml",

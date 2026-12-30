@@ -88,6 +88,7 @@ https://godparticle.dev/playgrounds/w2-obbba-2027.html
 https://godparticle.dev/playgrounds/irs-iris-100row-splitter-2027.html
 https://godparticle.dev/playgrounds/m365-smtp-basic-auth-2027.html
 https://godparticle.dev/playgrounds/ai-model-sunset-2027.html
+https://godparticle.dev/playgrounds/eu-data-act-jan12-2027.html
 https://godparticle.dev/playgrounds/ec01/
 https://godparticle.dev/playgrounds/einvoice/
 https://godparticle.dev/playgrounds/cert-airlock-100/
@@ -147,7 +148,7 @@ https://godparticle.dev/playgrounds/cert-airlock-100/
 - mcpservers.org gha-fleetguard-2027 · https://mcpservers.org/servers/godparticle72774/gha-fleetguard-2027
 - TensorBlock gha-fleetguard-2027 (8/8 merged) · https://tensorblock.co/mcp/servers/github-godparticle72774-gha-fleetguard-2027-0c126385
 
-## Payhip Offline Packs & Suites (18)
+## Payhip Offline Packs & Suites (22)
 - IRS 1099 IRIS/DA ($19) · https://payhip.com/b/YjcMb
 - DE XRechnung / EN 16931 ($19) · https://payhip.com/b/zkQU7
 - CA/B SC-081 TLS & ACME ARI ($19) · https://payhip.com/b/tSJU2
@@ -163,6 +164,10 @@ https://godparticle.dev/playgrounds/cert-airlock-100/
 - TY 2026 Form W-2 OBBBA Filing & Overtime Auditor ($19) · https://payhip.com/b/vWJuR
 - Microsoft 365 SMTP Basic Auth 2027 Auditor ($19) · https://payhip.com/b/zX5iC
 - AI Model & API Sunset 2027 Auditor ($19) · https://payhip.com/b/luB5o
+- EU Data Act Cloud Switching Auditor (EU 2023/2854) ($19) · https://payhip.com/b/nIH1d
+- FedRAMP 20x OSCAL Validator ($19) · https://payhip.com/b/9mAn3
+- US HTS Chapter 99 Tariff Checker ($19) · https://payhip.com/b/4lIGY
+- Terraform State Secret Validator ($19) · https://payhip.com/b/qNLJr
 - ShopGuard Offline Pack ($29) · https://payhip.com/b/ewL8t
 - 2027 Compliance Pro Pass ($149) · https://payhip.com/b/kwZar
 - 2027 Compliance 5-Seat Team Pack ($299) · https://payhip.com/b/zBwAQ
