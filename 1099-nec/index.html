@@ -1,33 +1,93 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'none'; img-src 'self'; base-uri 'none'">
-  <title>1099-NEC · Check state filing thresholds | GodParticle</title>
-  <meta name="description" content="Compare a contractor payment with federal and state rules for tax year 2026. Try up to three sample rows, including Missouri and Oklahoma.">
-  <meta property="og:title" content="1099-NEC · Check state filing thresholds">
-  <meta property="og:description" content="Compare a contractor payment with federal and state rules for tax year 2026. Try up to three sample rows, including Missouri and Oklahoma.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'none'; img-src 'self' data:; base-uri 'none'">
+  <title>Form 1099-NEC · TY 2026 State Filing Thresholds &amp; CF/SF Gaps | GodParticle</title>
+  <meta name="description" content="Compare TY 2026 contractor payments against the $2,000 federal Form 1099-NEC threshold and sub-$2,000 direct-filing states including Missouri, Montana, and Oklahoma.">
+  <meta property="og:title" content="Form 1099-NEC · TY 2026 State Filing Thresholds &amp; CF/SF Gaps">
+  <meta property="og:description" content="Compare contractor payments against TY 2026 federal and state 1099-NEC rules locally in your browser.">
   <meta property="og:image" content="https://godparticle.dev/validators.png">
   <link rel="canonical" href="https://godparticle.dev/1099-nec/">
+  <link rel="stylesheet" href="/styles.css">
   <script defer src="../analytics.js"></script>
-  <style>
-    body { margin:0; background:radial-gradient(at top right,#162244,#090f21 78%); min-height:100vh; color:#f1f5ff; font:1.18rem/1.6 system-ui,sans-serif }
-    main { max-width:38rem; margin:auto; padding:15vh 7vw 4rem }
-    header { color:#54e9c5; letter-spacing:.13em; font:600 .9rem monospace }
-    h1 { font-size:clamp(2.5rem,7vw,4.3rem); line-height:1.06; letter-spacing:-.045em; margin:.45em 0 }
-    p,small { color:#bbcbe7 }
-    a { display:inline-block; margin:1rem 0 2rem; font-weight:650; background:#54e9c5; color:#0b1a30; padding:.75em 1.2em; border-radius:.5em; text-decoration:none }
-    a:hover { background:white }
-  </style>
 </head>
 <body>
-  <main>
-    <header>GODPARTICLE &nbsp; / &nbsp; 1099-NEC</header>
-    <h1>Check state filing thresholds</h1>
-    <p>Compare a contractor payment with federal and state rules for tax year 2026. Try up to three sample rows, including Missouri and Oklahoma.</p>
-    <a href="../#t1099nec">Open 1099-NEC validator &rarr;</a>
-    <footer><small>Free to try. Calculations stay in your browser.<br>Use sample data. For education only.</small></footer>
-  </main>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">G</span><span>GodParticle</span></a>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/#t1099nec">1099-NEC Live Check</a>
+        <a href="/playgrounds/irs-iris-100row-splitter-2027.html">IRIS 100-Row Splitter</a>
+        <a href="/1099-da/">1099-DA Guide</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section class="hero" aria-labelledby="nec-title">
+      <p class="eyebrow">GodParticle · IRS Form 1099-NEC &amp; State Portal Reference</p>
+      <h1 id="nec-title">TY 2026 Form 1099-NEC State Filing Gaps</h1>
+      <p class="lead">With the federal Form 1099-NEC threshold at <strong>$2,000</strong> for Tax Year 2026 (filed in early 2027), payments between <strong>$600 and $1,999.99</strong> can trigger direct state portal mandates without IRS Combined Federal/State Filing (CF/SF) forwarding.</p>
+      <div class="controls">
+        <a class="btn btn-primary" href="/#t1099nec">Open 1099-NEC State Validator &rarr;</a>
+        <a class="btn" href="/playgrounds/irs-iris-100row-splitter-2027.html">Open IRIS 100-Row CSV Splitter</a>
+        <a class="btn btn-green" href="https://buy.polar.sh/polar_cl_gsz9TMlxqXOV3wIUFpUNJKu8BcwPqm9dpYkft0GjCxO" target="_blank" rel="noopener">Full 51-State Suite — $49</a>
+      </div>
+    </section>
+
+    <main id="main">
+      <div class="card card-full">
+        <h2>Key TY 2026 State Threshold Patterns</h2>
+        <div class="table-wrap">
+          <table class="resp-table" aria-label="TY 2026 state 1099-NEC threshold patterns">
+            <thead>
+              <tr>
+                <th scope="col">Jurisdiction Pattern</th>
+                <th scope="col">State Threshold</th>
+                <th scope="col">Sub-$2,000 Filing Behavior</th>
+                <th scope="col">Portal / Format</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Jurisdiction Pattern"><strong>DC, MT, WI, MS</strong></td>
+                <td data-label="State Threshold"><code>$600.00</code></td>
+                <td data-label="Sub-$2,000 Filing Behavior">Direct state filing required between $600 and $1,999.99</td>
+                <td data-label="Portal / Format">MT TAP requires <code>IRIS_XML</code>; others direct portal</td>
+              </tr>
+              <tr>
+                <td data-label="Jurisdiction Pattern"><strong>Oklahoma / New Jersey / Alabama</strong></td>
+                <td data-label="State Threshold"><code>$750 / $1,000 / $1,500</code></td>
+                <td data-label="Sub-$2,000 Filing Behavior">Direct state filing required in sub-$2,000 gap</td>
+                <td data-label="Portal / Format">OkTAP, NJ Portal, My Alabama Taxes</td>
+              </tr>
+              <tr>
+                <td data-label="Jurisdiction Pattern"><strong>Missouri (RSMo 143.591)</strong></td>
+                <td data-label="State Threshold"><code>$1,200.00</code> + Fed Duty</td>
+                <td data-label="Sub-$2,000 Filing Behavior">Required only when a matching federal 1099 is required and MO-source &ge; $1,200</td>
+                <td data-label="Portal / Format">Direct MO DOR (due Monday, Mar 1, 2027)</td>
+              </tr>
+              <tr>
+                <td data-label="Jurisdiction Pattern"><strong>Arkansas</strong></td>
+                <td data-label="State Threshold"><code>$2,500.00</code></td>
+                <td data-label="Sub-$2,000 Filing Behavior">Federal-only between $2,000 and $2,499.99; state starts at $2,500</td>
+                <td data-label="Portal / Format">Direct Arkansas ATAP</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      Free browser preview executes locally. Use synthetic test data only; deterministic engineering tool, not tax or legal advice. · <a href="https://godparticle.dev/">godparticle.dev</a> · <a href="/privacy.html">Privacy Policy</a>
+    </footer>
+  </div>
 </body>
 </html>

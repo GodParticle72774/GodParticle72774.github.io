@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self';">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2334d399'/%3E%3Cpath d='M23 10H9V22H23V16H16' fill='none' stroke='%230b1017' stroke-width='3'/%3E%3C/svg%3E">
   <title>Privacy Policy · GodParticle (godparticle.dev)</title>
@@ -12,59 +12,143 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="topbar">
+  <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="/">GodParticle</a>
+      <div class="brand-row">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">G</span><span>GodParticle</span></a>
+      </div>
       <nav class="nav-links" aria-label="Primary">
         <a href="/">Home</a>
         <a href="/#playgrounds">Playgrounds</a>
-        <a href="/#pricing">Packs</a>
-        <a href="/#mcp">MCP &amp; API</a>
-        <a href="mailto:support@godparticle.dev">support@godparticle.dev</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#mcp">MCP &amp; PyPI</a>
+        <a href="/#validators">Live Check</a>
+        <a class="nav-cta" href="mailto:support@godparticle.dev">Contact Support</a>
       </nav>
     </div>
-  </div>
+  </header>
 
   <div class="wrap">
-    <header class="hero">
-      <p class="eyebrow">https://godparticle.dev/privacy.html</p>
-      <h1>Privacy Policy</h1>
-      <p class="lead"><strong>Effective Date:</strong> December 28, 2026 · <strong>Publisher:</strong> GodParticle · <strong>Contact:</strong> <a href="mailto:support@godparticle.dev">support@godparticle.dev</a></p>
-      <p class="capsule">GodParticle builds deterministic, offline-first developer and compliance validation tools. Browser playgrounds run locally with zero network egress, standalone packs process files on your machine, and Merchants of Record handle payment card data directly.</p>
-    </header>
+    <section class="hero" aria-labelledby="privacy-title">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Privacy &amp; Data Isolation Architecture</p>
+          <h1 id="privacy-title">Privacy Policy</h1>
+          <p class="lead"><strong>Effective Date:</strong> December 28, 2026 · <strong>Publisher:</strong> GodParticle · <strong>Contact:</strong> <a href="mailto:support@godparticle.dev">support@godparticle.dev</a></p>
+          <p class="section-desc">GodParticle builds deterministic, local-first developer and compliance validation software. Browser playgrounds execute entirely in local memory with zero network egress, standalone Python packs run offline on your machine, and Merchants of Record process payment card data directly.</p>
+        </div>
+
+        <aside class="spec-pane" aria-label="Privacy at a glance">
+          <p class="spec-title">At-a-Glance Summary</p>
+          <dl class="spec-dl">
+            <div class="spec-row">
+              <dt>Playgrounds</dt>
+              <dd>Zero network calls (<code>connect-src 'none'</code>)</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Offline Packs</dt>
+              <dd>100% air-gapped Python 3.10+ stdlib execution</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Payments</dt>
+              <dd>Handled by Polar.sh, Agensi, SkillHQ &amp; Payhip</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Data Sales</dt>
+              <dd>Zero tracking cookies, ad profiles, or data brokers</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
 
     <main id="main">
-      <div class="grid-2">
-        <section class="card">
-          <h2>1. Zero-Egress Browser Playgrounds</h2>
-          <p class="prose">All seven standalone 2027 browser playgrounds under <code>/playgrounds/</code> and the inline sample tabs on the homepage process inputs solely inside browser memory. Each standalone playground enforces <code>Content-Security-Policy: connect-src 'none'</code>, sets no tracking cookies, and executes zero analytics beacons.</p>
-        </section>
+      <section aria-labelledby="h-matrix">
+        <div class="section-head">
+          <span class="label">01 · Data Handling Matrix</span>
+          <h2 id="h-matrix">Surface-by-Surface Network &amp; Retention Behavior</h2>
+        </div>
 
-        <section class="card">
-          <h2>2. Offline Packs, CLI, MCP &amp; IDE Tools</h2>
-          <p class="prose">Offline Python packs, PyPI packages, MIT GitHub Actions, ShopGuard VS Code/Open VSX, Frostline browser extensions, and DockPack LocalVault run locally on your workstation or CI runner. They do not transmit source code, tax rows, payroll exports, or certificates unless you explicitly configure a remote license check or <code>--online</code> endpoint.</p>
-        </section>
+        <div class="card card-full">
+          <div class="table-wrap">
+            <table class="resp-table" aria-label="Data handling by product surface">
+              <thead>
+                <tr>
+                  <th scope="col">Product Surface</th>
+                  <th scope="col">Network Egress</th>
+                  <th scope="col">Analytics</th>
+                  <th scope="col">Payload Retention</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Product Surface"><strong>16 Standalone Playgrounds</strong> (<code>/playgrounds/*</code>)</td>
+                  <td data-label="Network Egress"><code>connect-src 'none'</code> (Zero egress)</td>
+                  <td data-label="Analytics">None</td>
+                  <td data-label="Payload Retention">Browser RAM only; cleared on tab close</td>
+                </tr>
+                <tr>
+                  <td data-label="Product Surface"><strong>Offline Python Packs, CLI &amp; Local MCP</strong></td>
+                  <td data-label="Network Egress">None by default (100% local)</td>
+                  <td data-label="Analytics">None</td>
+                  <td data-label="Payload Retention">Remains solely on your workstation or CI runner</td>
+                </tr>
+                <tr>
+                  <td data-label="Product Surface"><strong>Homepage</strong> (<code>godparticle.dev/</code>)</td>
+                  <td data-label="Network Egress">Inline validators run locally in JS</td>
+                  <td data-label="Analytics">Cookieless Cloudflare page counter</td>
+                  <td data-label="Payload Retention">Validator inputs never leave your browser</td>
+                </tr>
+                <tr>
+                  <td data-label="Product Surface"><strong>Hosted MCP &amp; Apify Actors</strong> (<code>api.godparticle.dev</code>)</td>
+                  <td data-label="Network Egress">HTTPS request to stateless worker</td>
+                  <td data-label="Analytics">Metered credit counter only</td>
+                  <td data-label="Payload Retention">Stateless evaluation; use synthetic or redacted data</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
 
-        <section class="card">
-          <h2>3. Hosted Endpoints &amp; Analytics</h2>
-          <p class="prose">The homepage (<code>https://godparticle.dev/</code>) loads cookieless Cloudflare Web Analytics solely to count page visits. This privacy page and all playgrounds exclude analytics scripts. When you call hosted endpoints at <code>api.godparticle.dev</code> or Apify Standby <code>/mcp</code> servers, requests are processed statelessly; use synthetic or redacted test inputs rather than unmasked PII or TINs.</p>
-        </section>
+      <section aria-labelledby="h-details">
+        <div class="section-head">
+          <span class="label">02 · Policy Details</span>
+          <h2 id="h-details">Detailed Terms &amp; Safeguards</h2>
+        </div>
 
-        <section class="card">
-          <h2>4. Merchant of Record (MoR) Billing</h2>
-          <p class="prose">Paid licenses and downloads are sold through third-party Merchants of Record and marketplaces (Polar.sh, Payhip, SkillHQ, Agensi, and Microsoft Store). Those providers collect payment details, compute tax/VAT, and issue receipts under their respective privacy policies. GodParticle never sees or stores payment card numbers and receives only order fulfillment and license entitlement metadata.</p>
-        </section>
+        <div class="grid-2">
+          <article class="card">
+            <h3>1. Zero-Egress Browser Playgrounds</h3>
+            <p class="muted">All sixteen browser playgrounds under <code>/playgrounds/</code> and the inline sample checkers on the homepage process inputs solely inside local browser memory. Every standalone playground enforces <code>Content-Security-Policy: connect-src 'none'</code>, sets no tracking cookies, and executes zero analytics beacons.</p>
+          </article>
 
-        <section class="card">
-          <h2>5. Support &amp; Data Requests</h2>
-          <p class="prose">If you email <a href="mailto:support@godparticle.dev">support@godparticle.dev</a> regarding a license key, bug report, or data inquiry, your message is used solely to resolve your support request. GodParticle does not sell personal data, build advertising profiles, or share user payloads with third-party data brokers.</p>
-        </section>
+          <article class="card">
+            <h3>2. Offline Packs, CLI, MCP &amp; IDE Tools</h3>
+            <p class="muted">Offline Python packs, PyPI packages, MIT GitHub Actions, ShopGuard VS Code/Open VSX extensions, Frostline browser extensions, and DockPack LocalVault run locally on your workstation or CI runner. They do not transmit source code, tax rows, payroll exports, or certificates unless you explicitly configure a remote license check or hosted endpoint.</p>
+          </article>
 
-        <section class="card">
-          <h2>6. Engineering Disclaimer</h2>
-          <p class="prose">All GodParticle validators are deterministic software engineering tools based on published 2026–2027 technical specifications and statutory guidance. Outputs are provided as-is for engineering verification and do not constitute legal, tax, accounting, or audit advice.</p>
-        </section>
-      </div>
+          <article class="card">
+            <h3>3. Hosted Endpoints &amp; Analytics</h3>
+            <p class="muted">Only the homepage (<code>https://godparticle.dev/</code>) and summary landing guides load cookieless Cloudflare Web Analytics to count aggregate visits. This privacy page and all playgrounds exclude analytics scripts. When calling hosted endpoints at <code>api.godparticle.dev</code> or Apify Standby <code>/mcp</code> servers, requests are evaluated statelessly; always submit synthetic or redacted test records rather than raw SSNs or unmasked TINs.</p>
+          </article>
+
+          <article class="card">
+            <h3>4. Merchant of Record (MoR) Billing</h3>
+            <p class="muted">Paid licenses and downloads are fulfilled through third-party Merchants of Record and marketplaces (Polar.sh, Payhip, SkillHQ, Agensi, and Microsoft Store). Those providers collect payment details, calculate applicable VAT/sales tax, and issue invoices under their respective privacy policies. GodParticle never sees or stores payment card numbers.</p>
+          </article>
+
+          <article class="card">
+            <h3>5. Support &amp; Data Requests</h3>
+            <p class="muted">If you email <a href="mailto:support@godparticle.dev">support@godparticle.dev</a> regarding a license entitlement, bug report, or privacy inquiry, your correspondence is used solely to resolve your request. GodParticle does not sell personal data, build advertising profiles, or share user data with third-party data brokers.</p>
+          </article>
+
+          <article class="card">
+            <h3>6. Engineering Disclaimer</h3>
+            <p class="muted">All GodParticle validators are deterministic software engineering utilities based on published 2026–2027 technical specifications and statutory publications. Outputs are provided as-is for technical verification and do not constitute legal, tax, accounting, or CPA audit advice.</p>
+          </article>
+        </div>
+      </section>
     </main>
 
     <footer>

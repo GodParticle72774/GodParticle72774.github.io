@@ -1,33 +1,92 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'none'; img-src 'self'; base-uri 'none'">
-  <title>1099-DA · Check a digital asset sale | GodParticle</title>
-  <meta name="description" content="Try a three-row example with proceeds, fees and cost basis. Review lot splits and reporting thresholds for tax year 2026.">
-  <meta property="og:title" content="1099-DA · Check a digital asset sale">
-  <meta property="og:description" content="Try a three-row example with proceeds, fees and cost basis. Review lot splits and reporting thresholds for tax year 2026.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'none'; img-src 'self' data:; base-uri 'none'">
+  <title>Form 1099-DA · TY 2026 Digital Asset Thresholds &amp; Lot Rules | GodParticle</title>
+  <meta name="description" content="Review TY 2026 IRS Form 1099-DA reporting thresholds ($10,000 qualifying stablecoins, $600 PDAP cliff, covered vs. noncovered lots) and test sample dispositions locally.">
+  <meta property="og:title" content="Form 1099-DA · TY 2026 Digital Asset Thresholds &amp; Lot Rules">
+  <meta property="og:description" content="Review TY 2026 IRS Form 1099-DA reporting thresholds and test sample digital asset dispositions locally in your browser.">
   <meta property="og:image" content="https://godparticle.dev/validators.png">
   <link rel="canonical" href="https://godparticle.dev/1099-da/">
+  <link rel="stylesheet" href="/styles.css">
   <script defer src="../analytics.js"></script>
-  <style>
-    body { margin:0; background:radial-gradient(at top right,#162244,#090f21 78%); min-height:100vh; color:#f1f5ff; font:1.18rem/1.6 system-ui,sans-serif }
-    main { max-width:38rem; margin:auto; padding:15vh 7vw 4rem }
-    header { color:#54e9c5; letter-spacing:.13em; font:600 .9rem monospace }
-    h1 { font-size:clamp(2.5rem,7vw,4.3rem); line-height:1.06; letter-spacing:-.045em; margin:.45em 0 }
-    p,small { color:#bbcbe7 }
-    a { display:inline-block; margin:1rem 0 2rem; font-weight:650; background:#54e9c5; color:#0b1a30; padding:.75em 1.2em; border-radius:.5em; text-decoration:none }
-    a:hover { background:white }
-  </style>
 </head>
 <body>
-  <main>
-    <header>GODPARTICLE &nbsp; / &nbsp; 1099-DA</header>
-    <h1>Check a digital asset sale</h1>
-    <p>Try a three-row example with proceeds, fees and cost basis. Review lot splits and reporting thresholds for tax year 2026.</p>
-    <a href="../#t1099da">Open 1099-DA calculator &rarr;</a>
-    <footer><small>Free to try. Calculations stay in your browser.<br>Use sample data. For education only.</small></footer>
-  </main>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">G</span><span>GodParticle</span></a>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/#t1099da">1099-DA Live Check</a>
+        <a href="/1099-nec/">1099-NEC Guide</a>
+        <a href="/#pricing">Offline Packs</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section class="hero" aria-labelledby="da-title">
+      <p class="eyebrow">GodParticle · IRS Form 1099-DA Reference &amp; Local Checker</p>
+      <h1 id="da-title">TY 2026 Form 1099-DA Digital Asset Thresholds</h1>
+      <p class="lead">Review the four statutory reporting buckets and optional de minimis thresholds for Tax Year 2026 digital asset dispositions (filed in early 2027), then test sample rows locally in your browser with zero cloud uploads.</p>
+      <div class="controls">
+        <a class="btn btn-primary" href="/#t1099da">Open Interactive 1099-DA Calculator &rarr;</a>
+        <a class="btn btn-green" href="https://buy.polar.sh/polar_cl_n4bVIJnOf8g3nLCsKUeEy60m3lHwzQAmL2IRG1QN5ur" target="_blank" rel="noopener">Full 40-Vector Python Suite — $59</a>
+      </div>
+    </section>
+
+    <main id="main">
+      <div class="card card-full">
+        <h2>TY 2026 Form 1099-DA Statutory Matrix</h2>
+        <div class="table-wrap">
+          <table class="resp-table" aria-label="TY 2026 Form 1099-DA reporting thresholds">
+            <thead>
+              <tr>
+                <th scope="col">Asset Category</th>
+                <th scope="col">Annual De Minimis Threshold</th>
+                <th scope="col">Basis &amp; Reporting Rule</th>
+                <th scope="col">Machine Bucket Code</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Asset Category"><strong>Pre-2026 Acquired Crypto</strong></td>
+                <td data-label="Annual De Minimis Threshold">None ($0.01+)</td>
+                <td data-label="Basis &amp; Reporting Rule">Gross proceeds only; check Box 9 noncovered security</td>
+                <td data-label="Machine Bucket Code"><code>NONCOVERED_BOX9</code></td>
+              </tr>
+              <tr>
+                <td data-label="Asset Category"><strong>2026+ Covered Crypto</strong></td>
+                <td data-label="Annual De Minimis Threshold">None ($0.01+)</td>
+                <td data-label="Basis &amp; Reporting Rule">Mandatory cost basis + short-term / long-term holding split</td>
+                <td data-label="Machine Bucket Code"><code>COVERED_ST / COVERED_LT</code></td>
+              </tr>
+              <tr>
+                <td data-label="Asset Category"><strong>Qualifying Stablecoins</strong></td>
+                <td data-label="Annual De Minimis Threshold"><code>&le; $10,000</code> net proceeds exempt</td>
+                <td data-label="Basis &amp; Reporting Rule">Above $10,000: 1 aggregated Form 1099-DA per token/DTIF DTI</td>
+                <td data-label="Machine Bucket Code"><code>STABLECOIN_10K_AGG</code></td>
+              </tr>
+              <tr>
+                <td data-label="Asset Category"><strong>Specified PDAPs</strong></td>
+                <td data-label="Annual De Minimis Threshold"><code>&le; $600</code> gross sales exempt</td>
+                <td data-label="Basis &amp; Reporting Rule">All-or-nothing cliff: $600.01+ makes 100% of PDAP sales reportable</td>
+                <td data-label="Machine Bucket Code"><code>PDAP_600_CLIFF</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      Free browser preview executes locally. Use synthetic test data only; deterministic engineering tool, not tax or legal advice. · <a href="https://godparticle.dev/">godparticle.dev</a> · <a href="/privacy.html">Privacy Policy</a>
+    </footer>
+  </div>
 </body>
 </html>
