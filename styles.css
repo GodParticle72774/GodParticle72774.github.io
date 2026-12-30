@@ -330,9 +330,17 @@ footer {
 }
 footer a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
 
+section[id] { scroll-margin-top: 184px; }
+
 /* M3 Expanded / Medium (600px - 1199px): 2-col */
 @media (max-width: 1199px) {
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Unpin sticky nav & filter bar wherever the topbar wraps onto multiple rows or vertical space is tight */
+@media (max-width: 1079px), (max-height: 599px) {
+  .topbar, .filter-wrap { position: static; }
+  section[id] { scroll-margin-top: var(--sp-4); }
 }
 
 /* M3 Compact (<600px): 1-col */
@@ -340,7 +348,6 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; padding:
   .topbar-inner, .wrap { padding-left: var(--sp-4); padding-right: var(--sp-4); }
   .grid-3, .grid-2 { grid-template-columns: 1fr; }
   .card { padding: var(--sp-5); }
-  .filter-wrap { position: static; }
   .btn, .pill, .tab { width: 100%; }
 }
 
