@@ -49,6 +49,7 @@ https://github.com/GodParticle72774/compliance-agent-skills
 - Touch Gesture Recorder Pro · https://godparticle72774.itch.io/godparticle-godot-touch-gesture-recorder-pro
 - Camera QA & Occlusion Pro · https://godparticle72774.itch.io/godparticle-camera-qa-occlusion-pro-godot-43-48
 - Tactile Branching UI SFX · https://godparticle72774.itch.io/tactile-branching-ui-sfx-260-procedural-48khz-sounds
+- Tactile & Branching UI SFX Pack (Epic Games Fab) · https://www.fab.com/listings/13aa2d65-eb6a-4ae8-affd-4f243baca012
 
 ## Apify Server Actors · OpenAPI 3.1
 Use the catalog standby_mcp field for authenticated /mcp calls.
@@ -127,22 +128,24 @@ https://godparticle.dev/playgrounds/cert-airlock-100/
 - Agensi 2027 US & EU Compliance 5-Pack Bundle ($69) · https://www.agensi.io/bundles/godparticle-2027-us-eu-compliance-5-pack-bundle
 - Agensi 2027 Developer & CI Security 3-Pack Bundle ($42) · https://www.agensi.io/bundles/godparticle-2027-developer-ci-security-3-pack-bundle
 
-## MCP Directories (Glama 8/8, mcpservers.org 6/6 Live + 2 Queued, TensorBlock 7/7 + PR #13481)
+## MCP Directories (Glama 8/8 incl. gha-fleetguard-2027 1.0.1 & ec01-1099-mcp 1.3.0, mcpservers.org 8/8 Live, TensorBlock 8/8 Merged, MCP Shelf 8/8 Free Queue >= 2027-01-25/26)
 - Glama m2m-x402-oracles · https://glama.ai/mcp/connectors/io.github.GodParticle72774/m2m-x402-oracles
 - Glama cert-airlock-100 · https://glama.ai/mcp/servers/GodParticle72774/cert-airlock-100
 - Glama gp-einvoice-mcp · https://glama.ai/mcp/servers/GodParticle72774/gp-einvoice-mcp
-- Glama ec01-1099-mcp · https://glama.ai/mcp/servers/GodParticle72774/ec01-1099-mcp
+- Glama ec01-1099-mcp (1.3.0) · https://glama.ai/mcp/servers/GodParticle72774/ec01-1099-mcp
 - Glama w2-obbba-mcp · https://glama.ai/mcp/servers/GodParticle72774/w2-obbba-mcp
 - Glama ifrs18-esef-validator · https://glama.ai/mcp/servers/GodParticle72774/ifrs18-esef-validator
 - Glama eu-battery-passport-2027 · https://glama.ai/mcp/servers/GodParticle72774/eu-battery-passport-2027
-- Glama gha-fleetguard-2027 · https://glama.ai/mcp/servers/GodParticle72774/gha-fleetguard-2027
+- Glama gha-fleetguard-2027 (1.0.1) · https://glama.ai/mcp/servers/GodParticle72774/gha-fleetguard-2027
+- mcpservers.org m2m-x402-oracles · https://mcpservers.org/servers/godparticle72774/m2m-x402-oracles
 - mcpservers.org cert-airlock-100 · https://mcpservers.org/servers/godparticle72774/cert-airlock-100
 - mcpservers.org gp-einvoice-mcp · https://mcpservers.org/servers/godparticle72774/gp-einvoice-mcp
 - mcpservers.org ec01-1099-mcp · https://mcpservers.org/servers/godparticle72774/ec01-1099-mcp
 - mcpservers.org w2-obbba-mcp · https://mcpservers.org/servers/godparticle72774/w2-obbba-mcp
 - mcpservers.org ifrs18-esef-validator · https://mcpservers.org/servers/godparticle72774/ifrs18-esef-validator
 - mcpservers.org eu-battery-passport-2027 · https://mcpservers.org/servers/godparticle72774/eu-battery-passport-2027
-- TensorBlock PR #13481 (gha-fleetguard-2027) · https://github.com/TensorBlock/awesome-mcp-servers/pull/13481
+- mcpservers.org gha-fleetguard-2027 · https://mcpservers.org/servers/godparticle72774/gha-fleetguard-2027
+- TensorBlock gha-fleetguard-2027 (8/8 merged) · https://tensorblock.co/mcp/servers/github-godparticle72774-gha-fleetguard-2027-0c126385
 
 ## Payhip Offline Packs & Suites (18)
 - IRS 1099 IRIS/DA ($19) · https://payhip.com/b/YjcMb

@@ -31,6 +31,8 @@
         "streamable-http"
       ],
       "discovery": "https://api.godparticle.dev/.well-known/mcp.json",
+      "glama_url": "https://glama.ai/mcp/connectors/io.github.GodParticle72774/m2m-x402-oracles",
+      "mcpservers_org_url": "https://mcpservers.org/servers/godparticle72774/m2m-x402-oracles",
       "receipts": "Ed25519",
       "access": [
         "x402 USDC on Base",
@@ -258,7 +260,9 @@
       "registry_id": "io.github.GodParticle72774/gha-fleetguard-2027",
       "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fgha-fleetguard-2027/versions/1.0.0",
       "glama_url": "https://glama.ai/mcp/servers/GodParticle72774/gha-fleetguard-2027",
-      "tensorblock_pr": "https://github.com/TensorBlock/awesome-mcp-servers/pull/13481"
+      "glama_indexed_version": "1.0.1",
+      "mcpservers_org_url": "https://mcpservers.org/servers/godparticle72774/gha-fleetguard-2027",
+      "tensorblock_url": "https://tensorblock.co/mcp/servers/github-godparticle72774-gha-fleetguard-2027-0c126385"
     }
   ],
   "cli": [
@@ -614,12 +618,17 @@
       "https://mcpservers.org/servers/godparticle72774/w2-obbba-mcp",
       "https://mcpservers.org/servers/godparticle72774/ec01-1099-mcp",
       "https://mcpservers.org/servers/godparticle72774/gp-einvoice-mcp",
-      "https://mcpservers.org/servers/godparticle72774/cert-airlock-100"
+      "https://mcpservers.org/servers/godparticle72774/cert-airlock-100",
+      "https://mcpservers.org/servers/godparticle72774/m2m-x402-oracles",
+      "https://mcpservers.org/servers/godparticle72774/gha-fleetguard-2027"
     ],
-    "mcpservers_org_queued": [
-      "io.github.GodParticle72774/m2m-x402-oracles",
-      "io.github.GodParticle72774/gha-fleetguard-2027"
-    ]
+    "mcpservers_org_queued": [],
+    "tensorblock_merged": [
+      "https://tensorblock.co/mcp/servers/github-godparticle72774-gp-einvoice-mcp-6db51f42",
+      "https://tensorblock.co/mcp/servers/github-godparticle72774-ec01-1099-mcp-9ef16c83",
+      "https://tensorblock.co/mcp/servers/github-godparticle72774-gha-fleetguard-2027-0c126385"
+    ],
+    "mcp_shelf_queued": "8/8 Free queue (>= 2027-01-25/26)"
   },
   "skills": {
     "repository": "https://github.com/GodParticle72774/compliance-agent-skills",
