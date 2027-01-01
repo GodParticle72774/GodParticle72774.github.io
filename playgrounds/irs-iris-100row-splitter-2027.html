@@ -8,216 +8,69 @@
 <title>IRS IRIS 100-Payee CSV Splitter &amp; 2027 State Gate · GodParticle</title>
 <link rel="canonical" href="https://godparticle.dev/playgrounds/irs-iris-100row-splitter-2027.html">
 <style>
-  /* GodParticle Design System: Material Design 3 Layout + Apple HIG */
-  :root {
-    color-scheme: dark light;
-    --sp-2: 6px; --sp-3: 8px; --sp-4: 12px; --sp-5: 16px; --sp-6: 24px; --sp-7: 32px; --sp-9: 48px;
-    --surface: #0b0f15; --surface-1: #111822; --surface-2: #17212e; --surface-3: #1f2c3d; --surface-code: #080c11;
-    --outline: #233041; --outline-strong: #34465d;
-    --text: #f1f5f9; --muted: #97a9bc;
-    --ok: #34d399; --ok-fill: #0c6e53; --ok-sub: rgba(52,211,153,.13);
-    --warn: #fbbf24; --bad: #f87171;
-    --primary: #5ba4ff; --primary-fill: #1b5dd3;
-    --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
-    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 20px rgba(0,0,0,.18);
-    /* aliases used in compact inline rules */
-    --bg: var(--surface); --s1: var(--surface-1); --s2: var(--surface-2); --sc: var(--surface-code);
-    --ol: var(--outline); --os: var(--outline-strong); --tx: var(--text); --mu: var(--muted);
-    --of: var(--ok-fill); --wn: var(--warn); --bd: var(--bad); --pr: var(--primary); --pf: var(--primary-fill);
-    --m: var(--mono); --sh: var(--shadow);
-  }
-  @media (prefers-color-scheme: light) {
-    :root {
-      --surface: #f7f9fc; --surface-1: #ffffff; --surface-2: #eef3f9; --surface-3: #e3ebf5; --surface-code: #f1f5f9;
-      --outline: #d5dfeb; --outline-strong: #aebecd;
-      --text: #0f172a; --muted: #475569;
-      --ok: #047857; --ok-fill: #047857; --ok-sub: rgba(4,120,87,.1);
-      --warn: #b45309; --bad: #b91c1c;
-      --primary: #1453c2; --primary-fill: #1453c2;
-      --shadow: 0 1px 2px rgba(15,23,42,.05), 0 6px 18px rgba(15,23,42,.05);
-    }
-  }
-  *, *::before, *::after { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    padding: var(--sp-6) max(16px, 4vw, env(safe-area-inset-left)) max(48px, env(safe-area-inset-bottom)) max(16px, 4vw, env(safe-area-inset-right));
-    background: var(--surface); color: var(--text);
-    font: 16px/1.58 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable", "Segoe UI", system-ui, Roboto, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  main { max-width: 960px; margin: 0 auto; }
-  a { color: var(--primary); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .pg-bar {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px;
-    padding-bottom: 14px; margin-bottom: 24px; border-bottom: 1px solid var(--outline);
-  }
-  .pg-back {
-    display: inline-flex; align-items: center; min-height: 44px;
-    font-weight: 600; font-size: 0.9rem; color: var(--text);
-  }
-  .pg-back:hover { color: var(--primary); text-decoration: none; }
-  .pg-badge {
-    display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
-    border: 1px solid rgba(52,211,153,.35); background: var(--ok-sub);
-    font: 600 0.73rem/1.35 var(--mono); letter-spacing: .05em; color: var(--ok); text-transform: uppercase;
-  }
-  small { font: 600 0.74rem/1.4 var(--mono); letter-spacing: .06em; color: var(--ok); text-transform: uppercase; }
-  h1 { margin: 0 0 12px; font-size: clamp(1.65rem, 3.8vw, 2.35rem); line-height: 1.12; letter-spacing: -.03em; font-weight: 750; }
-  .lead { color: var(--muted); margin: 0 0 24px; max-width: 68ch; font-size: 1.01rem; line-height: 1.6; }
-  .lead strong { color: var(--text); font-weight: 600; }
-  .card {
-    background: var(--surface-1); border: 1px solid var(--outline); border-radius: 14px;
-    padding: 24px; margin-bottom: 24px; box-shadow: var(--shadow);
-  }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 14px; }
-  label { display: block; font-size: 0.86rem; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
-  label strong { color: var(--text); }
-  input, select, textarea {
-    width: 100%; padding: 11px 13px; border-radius: 10px;
-    border: 1px solid var(--outline-strong); background: var(--surface-code); color: var(--text);
-    font: 0.84rem/1.5 var(--mono);
-  }
-  select { min-height: 44px; margin-bottom: 14px; max-width: 360px; }
-  textarea { min-height: 150px; resize: vertical; }
-  .row { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
-  button, .pill {
-    display: inline-flex; align-items: center; justify-content: center;
-    min-height: 44px; padding: 9px 16px; border-radius: 10px;
-    border: 1px solid var(--outline-strong); background: var(--surface-2); color: var(--text);
-    font: 600 0.88rem/1.2 inherit; cursor: pointer; text-decoration: none; white-space: nowrap;
-    transition: background-color 140ms ease, border-color 140ms ease;
-  }
-  button:hover, .pill:hover { border-color: var(--primary); background: var(--surface-3); text-decoration: none; }
-  :focus-visible { outline: 2px solid var(--ok); outline-offset: 3px; }
-  .primary { background: var(--primary-fill); border-color: var(--primary); color: #ffffff; }
-  .primary:hover { background: var(--primary); color: #07101d; }
-  .accent { background: var(--ok-fill); border-color: var(--ok); color: #ffffff; }
-  .accent:hover { background: var(--ok); color: #071510; }
-  #out { margin-top: 4px; }
-  #out > p:first-child {
-    margin: 0 0 12px; padding: 11px 14px; border-radius: 10px;
-    background: var(--surface-2); border: 1px solid var(--outline); font-size: 0.91rem;
-  }
-  pre {
-    background: var(--surface-code); border: 1px solid var(--outline); border-radius: 10px;
-    padding: 14px 16px; overflow-x: auto; font: 0.81rem/1.5 var(--mono); white-space: pre-wrap; margin: 0;
-  }
-  .table-wrap {
-    width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
-    border: 1px solid var(--outline); border-radius: 10px; background: var(--surface-1);
-    margin-top: 12px;
-  }
-  table {
-    width: 100%; border-collapse: collapse; font-size: 0.86rem; line-height: 1.48;
-    font-variant-numeric: tabular-nums; overflow-wrap: normal; word-break: normal;
-  }
-  th, td {
-    padding: 10px 14px; border-bottom: 1px solid var(--outline);
-    text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal;
-  }
-  tbody tr:last-child td { border-bottom: none; }
-  thead th, tr:first-child th {
-    background: var(--surface-2); color: var(--muted);
-    font: 600 0.73rem/1.35 var(--mono); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap;
-  }
-  code { font: 0.84em var(--mono); padding: 2px 6px; border-radius: 5px; background: var(--surface-2); overflow-wrap: break-word; }
-  .ok { color: var(--ok); font-weight: 650; }
-  .bad { color: var(--bad); font-weight: 650; }
-  .warn { color: var(--warn); font-weight: 650; }
-  details {
-    margin-top: 12px; border: 1px solid var(--outline); border-radius: 10px;
-    background: var(--surface-code); padding: 0 14px;
-  }
-  details[open] { padding-bottom: 12px; }
-  summary {
-    cursor: pointer; min-height: 44px; display: flex; align-items: center;
-    font: 600 0.85rem/1.4 inherit; color: var(--muted);
-  }
-  summary:hover { color: var(--text); }
-  details[open] summary { border-bottom: 1px solid var(--outline); margin-bottom: 10px; color: var(--text); }
-  .cta {
-    margin-top: 20px; padding: 18px 20px; border-radius: 12px;
-    background: var(--surface-2); border: 1px solid var(--outline);
-  }
-  .cta-sub { margin: 6px 0 14px; font-size: 0.88rem; color: var(--muted); }
-  .cta-links { display: flex; flex-wrap: wrap; gap: 8px; }
-  .cta .pill:not(.primary):not(.accent) { background: var(--surface-1); border-color: var(--outline); }
-  .tiers {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
-    font-size: 0.85rem; color: var(--muted); margin-top: 16px;
-  }
-  .note { font-size: 0.82rem; color: var(--muted); margin-top: 12px; }
-  @media (max-width: 679px) {
-    .table-wrap { border: none; background: transparent; overflow-x: visible; }
-    table.resp-table, table.resp-table tbody { display: block; width: 100%; }
-    table.resp-table thead {
-      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
-    }
-    table.resp-table tbody tr {
-      display: block; padding: 14px; margin-bottom: 10px;
-      background: var(--surface-2); border: 1px solid var(--outline); border-radius: 10px;
-    }
-    table.resp-table tbody tr:last-child { margin-bottom: 0; }
-    table.resp-table td {
-      display: block; padding: 7px 0; border-bottom: 1px solid var(--outline);
-      white-space: normal; overflow-wrap: break-word;
-    }
-    table.resp-table td:first-child { padding-top: 0; }
-    table.resp-table td:last-child { padding-bottom: 0; border-bottom: none; }
-    table.resp-table td::before {
-      content: attr(data-label); display: block; margin-bottom: 3px;
-      font: 600 0.71rem/1.3 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted);
-    }
-  }
-  @media (max-width: 599px) {
-    .card { padding: 16px; }
-    .grid { grid-template-columns: 1fr; }
-    button, .pill { white-space: normal; text-align: center; }
-    .row button { flex: 1 1 100%; }
-    select { width: 100%; max-width: none; }
-    .cta-links .pill { flex: 1 1 auto; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition: none !important; }
-  }
+:root{color-scheme:dark light;--bg:#0b0f15;--s1:#111822;--s2:#17212e;--s3:#1f2c3d;--sc:#080c11;--ol:#233041;--os:#34465d;--tx:#f1f5f9;--mu:#97a9bc;--ok:#34d399;--of:#0c6e53;--oks:rgba(52,211,153,.13);--wn:#fbbf24;--bd:#f87171;--pr:#5ba4ff;--pf:#1b5dd3;--m:ui-monospace,"SF Mono",Consolas,monospace;--sh:0 1px 2px rgba(0,0,0,.3),0 8px 20px rgba(0,0,0,.18)}
+@media(prefers-color-scheme:light){:root{--bg:#f7f9fc;--s1:#fff;--s2:#eef3f9;--s3:#e3ebf5;--sc:#f1f5f9;--ol:#d5dfeb;--os:#aebecd;--tx:#0f172a;--mu:#475569;--ok:#047857;--of:#047857;--oks:rgba(4,120,87,.1);--wn:#b45309;--bd:#b91c1c;--pr:#1453c2;--pf:#1453c2;--sh:0 1px 2px rgba(15,23,42,.05),0 6px 18px rgba(15,23,42,.05)}}
+*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;padding:24px max(16px,4vw,env(safe-area-inset-left)) max(48px,env(safe-area-inset-bottom)) max(16px,4vw,env(safe-area-inset-right));background:var(--bg);color:var(--tx);font:16px/1.58 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:960px;margin:0 auto}a{color:var(--pr);text-decoration:none}a:hover{text-decoration:underline}
+.pg-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;padding-bottom:14px;margin-bottom:24px;border-bottom:1px solid var(--ol)}
+.pg-back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:.9rem;color:var(--tx)}.pg-back:hover{color:var(--pr);text-decoration:none}
+.pg-badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;border:1px solid rgba(52,211,153,.35);background:var(--oks);font:600 .73rem/1.35 var(--m);letter-spacing:.05em;color:var(--ok);text-transform:uppercase}
+h1{margin:0 0 12px;font-size:clamp(1.65rem,3.8vw,2.35rem);line-height:1.12;letter-spacing:-.03em;font-weight:750}
+.lead{color:var(--mu);margin:0 0 24px;max-width:68ch;font-size:1.01rem;line-height:1.6}.lead strong{color:var(--tx);font-weight:600}
+.card{background:var(--s1);border:1px solid var(--ol);border-radius:14px;padding:24px;margin-bottom:24px;box-shadow:var(--sh)}
+.lbl{display:block;font-size:.86rem;color:var(--mu);font-weight:600;margin-bottom:6px}.lbl strong{color:var(--tx)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 16px}
+button,.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;border-radius:10px;border:1px solid var(--os);background:var(--s2);color:var(--tx);font:600 .88rem/1.2 inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
+button:hover,.pill:hover{border-color:var(--pr);background:var(--s3);text-decoration:none}:focus-visible{outline:2px solid var(--ok);outline-offset:3px}
+.primary{background:var(--pf);border-color:var(--pr);color:#fff}.primary:hover{background:var(--pr);color:#07101d}
+.accent{background:var(--of);border-color:var(--ok);color:#fff}.accent:hover{background:var(--ok);color:#071510}
+#out{margin-top:4px}#out>p:first-child{margin:0 0 12px;padding:11px 14px;border-radius:10px;background:var(--s2);border:1px solid var(--ol);font-size:.91rem}
+pre{background:var(--sc);border:1px solid var(--ol);border-radius:10px;padding:14px 16px;overflow-x:auto;font:.81rem/1.5 var(--m);white-space:pre-wrap;margin:0}
+pre.sample{max-height:210px;overflow:auto;border-color:var(--os);margin-bottom:12px}
+.table-wrap{width:100%;overflow-x:auto;border:1px solid var(--ol);border-radius:10px;background:var(--s1);margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:.86rem;line-height:1.48;font-variant-numeric:tabular-nums}
+th,td{padding:10px 14px;border-bottom:1px solid var(--ol);text-align:left;vertical-align:top}tbody tr:last-child td{border-bottom:none}
+thead th{background:var(--s2);color:var(--mu);font:600 .73rem/1.35 var(--m);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+code{font:.84em var(--m);padding:2px 6px;border-radius:5px;background:var(--s2);overflow-wrap:break-word}
+.ok{color:var(--ok);font-weight:650}.bad{color:var(--bd);font-weight:650}.warn{color:var(--wn);font-weight:650}
+details{margin-top:12px;border:1px solid var(--ol);border-radius:10px;background:var(--sc);padding:0 14px}details[open]{padding-bottom:12px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:600 .85rem/1.4 inherit;color:var(--mu)}summary:hover{color:var(--tx)}
+details[open] summary{border-bottom:1px solid var(--ol);margin-bottom:10px;color:var(--tx)}
+.cta{margin-top:20px;padding:18px 20px;border-radius:12px;background:var(--s2);border:1px solid var(--ol)}
+.cta-sub{margin:6px 0 14px;font-size:.88rem;color:var(--mu)}.cta-links{display:flex;flex-wrap:wrap;gap:8px}.cta .pill:not(.primary):not(.accent){background:var(--s1);border-color:var(--ol)}
+.tiers{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:.85rem;color:var(--mu);margin-top:16px}
+@media(max-width:679px){.table-wrap{border:none;background:transparent;overflow-x:visible}table.resp-table,table.resp-table tbody{display:block;width:100%}table.resp-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}table.resp-table tbody tr{display:block;padding:14px;margin-bottom:10px;background:var(--s2);border:1px solid var(--ol);border-radius:10px}table.resp-table tbody tr:last-child{margin-bottom:0}table.resp-table td{display:block;padding:7px 0;border-bottom:1px solid var(--ol);white-space:normal;overflow-wrap:break-word}table.resp-table td:last-child{border-bottom:none}table.resp-table td::before{content:attr(data-label);display:block;margin-bottom:3px;font:600 .71rem/1.3 var(--m);letter-spacing:.05em;text-transform:uppercase;color:var(--mu)}}
+@media(max-width:599px){.card{padding:16px}button,.pill{white-space:normal;text-align:center}.row button{flex:1 1 100%}.cta-links .pill{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 </style>
 </head>
 <body>
 <main class="playground" data-cat="tax">
   <div class="pg-bar">
     <a class="pg-back" href="https://godparticle.dev/">&larr; Back to godparticle.dev</a>
-    <span class="pg-badge">Zero Cloud Upload · connect-src 'none'</span>
+    <span class="pg-badge">Locked Sample Demo · connect-src 'none'</span>
   </div>
   <h1>IRS IRIS 100-Payee CSV Splitter &amp; 2027 State Gate</h1>
-  <p class="lead">Client-side <strong>IRS IRIS 100-payee CSV splitter</strong> with header-repeating chunks, <strong>card / 1099-K exclusion</strong>, <strong>attorney &amp; medical corp flags</strong>, <strong>$2,000 OBBBA federal threshold</strong>, and state direct-portal format checks (e.g. <strong>MT <code>IRIS_XML</code></strong> vs. <strong>IN <code>PUB_1220</code></strong>). Use synthetic IDs only.</p>
+  <p class="lead">Client-side <strong>IRS IRIS 100-payee CSV splitter</strong> with header-repeating chunks, <strong>card / 1099-K exclusion</strong>, <strong>attorney &amp; medical corp flags</strong>, <strong>$2,000 OBBBA federal threshold</strong>, and state direct-portal format checks (<strong>MT <code>IRIS_XML</code></strong> vs. <strong>IN <code>PUB_1220</code></strong>).</p>
   <div class="card">
-    <label for="csvIn">Paste payee CSV (<code>payee_id,state,form_type,amount,payment_method,is_corp,state_withholding</code>):</label>
-    <textarea id="csvIn" spellcheck="false">payee_id,state,form_type,amount,payment_method,is_corp,state_withholding
-P-001,MT,NEC,650.00,ach,no,0
-P-002,IN,NEC,2100.00,ach,no,0
-P-003,IN,NEC,2100.00,ach,no,105.00
-P-004,TX,NEC,2500.00,card,no,0
-P-005,TX,ATTORNEY,650.00,check,yes,0
-P-006,CA,MEDICAL,2200.00,ach,yes,0
-P-007,MO,NEC,1250.00,ach,no,0</textarea>
+    <span class="lbl"><strong>Locked Sample Payee Batch</strong> (click a sample fixture to validate and split into 100-row chunks):</span>
     <div class="row">
-      <button id="sample105" class="accent" type="button">Load 105-Row Split Sample</button>
-      <button id="runBtn" class="primary" type="button">Validate &amp; Split 100-Row Chunks</button>
-      <button id="clearBtn" type="button">Clear</button>
+      <button id="s1Btn" class="accent" type="button">Sample 1: Multi-State Gap &amp; Exclusions</button>
+      <button id="s2Btn" class="primary" type="button">Sample 2: Passing CA/TX Baseline</button>
+      <button id="s3Btn" type="button">Sample 3: 105-Row Split Edge Case</button>
     </div>
-    <div id="out"><pre>Click "Validate &amp; Split 100-Row Chunks" or "Load 105-Row Split Sample" to run offline.</pre></div>
-    <section class="cta" aria-label="Full 2027 1099 &amp; IRIS offline pack">
-      <strong>Unlock full 51-State 1099-NEC / IRIS / 1099-DA Suite</strong>
-      <p class="cta-sub">Get full 51-jurisdiction TY 2026 matrices, Missouri RSMo 143.591, Notice 2025-33 1099-DA withholding gates, Python CLI, and SARIF 2.1.0 outputs offline.</p>
+    <pre id="sampleView" class="sample" aria-label="Selected sample CSV"></pre>
+    <div id="out" aria-live="polite"></div>
+    <section class="cta" aria-label="Download offline pack">
+      <strong>Need to audit your own files? Download Basic ($6.99–$8.99) or Pro Workpaper Edition ($12.99–$17.99).</strong>
+      <p class="cta-sub">Get full 51-jurisdiction TY 2026 matrices, Missouri RSMo 143.591, Notice 2025-33 1099-DA withholding gates, and SARIF 2.1.0 + Audit Certificates offline.</p>
       <div class="cta-links">
-        <a class="pill accent" href="https://buy.polar.sh/polar_cl_gsz9TMlxqXOV3wIUFpUNJKu8BcwPqm9dpYkft0GjCxO" target="_blank" rel="noopener">51-State 1099 Pro ($49 Polar MoR)</a>
-        <a class="pill primary" href="https://www.agensi.io/skills/irs-2027-1099-iris-1099-da-migration-pack" target="_blank" rel="noopener">Jan-1 Deal ($15 Agensi MoR)</a>
-        <a class="pill primary" href="https://www.agensi.io/bundles/godparticle-2027-us-eu-compliance-5-pack-bundle" target="_blank" rel="noopener">5-Pack Bundle ($69 Agensi MoR)</a>
-        <a class="pill primary" href="https://skillhq.dev/skills/godparticle72774/irs-2027-1099-iris-da-migration-pack" target="_blank" rel="noopener">Offline Pack ($19 SkillHQ MoR)</a>
-        <a class="pill" href="https://payhip.com/b/YjcMb" target="_blank" rel="noopener">Offline Pack ($19 Payhip)</a>
+        <a class="pill" href="https://payhip.com/b/zt9Jv" target="_blank" rel="noopener">Buy Basic ($7.99)</a>
+        <a class="pill accent" href="https://payhip.com/b/YjcMb" target="_blank" rel="noopener">Buy Pro ($14.99)</a>
+        <a class="pill primary" href="https://www.agensi.io/skills/irs-2027-1099-iris-1099-da-migration-pack" target="_blank" rel="noopener">Agensi ($14)</a>
+        <a class="pill" href="https://skillhq.dev/skills/godparticle72774/irs-2027-1099-iris-da-migration-pack" target="_blank" rel="noopener">SkillHQ</a>
+        <a class="pill" href="https://buy.polar.sh/polar_cl_gsz9TMlxqXOV3wIUFpUNJKu8BcwPqm9dpYkft0GjCxO" target="_blank" rel="noopener">51-State Pro ($49 Polar)</a>
       </div>
     </section>
   </div>
@@ -230,97 +83,49 @@ P-007,MO,NEC,1250.00,ach,no,0</textarea>
 </main>
 <script>
 (function(){
-const ST={MT:{n:600,fmt:'IRIS_XML',cfsf:false,note:'MT TAP requires direct IRIS_XML (PUB_1220 deprecated; sub-$2k dead-zone)'},IN:{n:null,fmt:'PUB_1220',cfsf:false,note:'IN Tier 5: $0 WH = no general NEC filing; WH > $0 = INTIME PUB_1220'},OK:{n:750,fmt:'PUB_1220',cfsf:false,note:'OkTAP direct PUB_1220'},MO:{n:1200,fmt:'PUB_1220',cfsf:false,fed:true,note:'RSMo 143.591 needs Fed duty + >=$1,200; due 2027-03-01'},DC:{n:600,fmt:'PUB_1220',cfsf:false,note:'Direct MyTax.DC PUB_1220'},VT:{n:2000,fmt:'IRIS_XML',cfsf:false,note:'myVTax IRIS_XML'},RI:{n:2000,fmt:'IRIS_XML',cfsf:false,note:'RI IRIS_XML'},AR:{n:2500,fmt:'PUB_1220',cfsf:false,note:'ATAP > $2,500 PUB_1220'},CA:{n:2000,fmt:'PUB_1220',cfsf:true,note:'CF/SF OK'},TX:{n:null,fmt:'NONE',cfsf:false,note:'No state income tax'}};
+const HDR='payee_id,state,form_type,amount,payment_method,is_corp,state_withholding';
+const ST={MT:{n:600,fmt:'IRIS_XML',note:'MT TAP requires direct IRIS_XML (sub-$2k dead-zone)'},IN:{n:null,fmt:'PUB_1220',note:'IN Tier 5: $0 WH = no NEC; WH > $0 = INTIME PUB_1220'},OK:{n:750,fmt:'PUB_1220',note:'OkTAP direct PUB_1220'},MO:{n:1200,fmt:'PUB_1220',fed:true,note:'RSMo 143.591 needs Fed duty + >=$1,200; due 2027-03-01'},DC:{n:600,fmt:'PUB_1220',note:'Direct MyTax.DC PUB_1220'},AR:{n:2500,fmt:'PUB_1220',note:'ATAP > $2,500 PUB_1220'},CA:{n:2000,fmt:'PUB_1220',note:'CF/SF OK'},TX:{n:null,fmt:'NONE',note:'No state income tax'}};
 const CARD_M=new Set(['card','credit_card','debit_card','paypal','stripe','1099k','pse']);
+function build105(){const o=[HDR,'P-001,MT,NEC,650.00,ach,no,0','P-002,IN,NEC,2100.00,ach,no,0','P-003,IN,NEC,2100.00,ach,no,105.00','P-004,TX,NEC,2500.00,card,no,0','P-005,TX,ATTORNEY,650.00,check,yes,0','P-006,CA,MEDICAL,2200.00,ach,yes,0'];for(let i=7;i<=107;i++)o.push('P-'+String(i).padStart(3,'0')+',CA,NEC,2400.00,ach,no,0');return o.join('\n');}
+const FIXTURES={
+s1:`${HDR}\nP-001,MT,NEC,650.00,ach,no,0\nP-002,IN,NEC,2100.00,ach,no,0\nP-003,IN,NEC,2100.00,ach,no,105.00\nP-004,TX,NEC,2500.00,card,no,0\nP-005,TX,ATTORNEY,650.00,check,yes,0\nP-006,CA,MEDICAL,2200.00,ach,yes,0\nP-007,MO,NEC,1250.00,ach,no,0`,
+s2:`${HDR}\nP-101,CA,NEC,2400.00,ach,no,0\nP-102,TX,NEC,3100.00,ach,no,0\nP-103,CA,NEC,2800.00,ach,no,0`,
+s3:build105()
+};
 const el=id=>document.getElementById(id),esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-function evalRow(cols,lineNo){
+function evalRow(cols){
   const [id,stRaw,frmRaw,amtRaw,methRaw,corpRaw,whRaw]=cols.map(x=>(x||'').trim());
   const st=stRaw.toUpperCase(),frm=frmRaw.toUpperCase(),amt=+amtRaw||0,meth=methRaw.toLowerCase();
   const isCorp=/^(1|true|yes|y)$/i.test(corpRaw),wh=+whRaw||0;
-  if(CARD_M.has(meth))return{id,st,frm,amt,cls:'warn',status:'Excluded (1099-K Card/PSE)',iris:false,detail:'Payment card/PSE ('+meth+') excluded from 1099-NEC/MISC; processor reports on Form 1099-K.'};
-  const isAtty=frm.includes('ATTORNEY')||frm.includes('BOX10'),isMed=frm.includes('MEDICAL')||frm.includes('BOX6');
-  if(isCorp&&!isAtty&&!isMed)return{id,st,frm,amt,cls:'ok',status:'Exempt Corporation (IRC § 6041)',iris:false,detail:'General corporate payee exempt from Form 1099-NEC.'};
-  const fedMin=isAtty?600:(isMed?600:2000),fedReq=amt>=fedMin;
-  const sr=ST[st]||{n:2000,fmt:'PUB_1220',cfsf:true,note:'Standard $2,000 threshold'},stReq=(wh>0)||(sr.n!==null&&amt>=sr.n&&(!sr.fed||fedReq));
+  if(CARD_M.has(meth))return{id,st,frm,amt,cls:'warn',status:'Excluded (1099-K Card/PSE)',iris:false,detail:'Payment card/PSE ('+meth+') excluded from 1099-NEC; processor reports on 1099-K.'};
+  const isAtty=frm.includes('ATTORNEY'),isMed=frm.includes('MEDICAL');
+  if(isCorp&&!isAtty&&!isMed)return{id,st,frm,amt,cls:'ok',status:'Exempt Corporation (IRC § 6041)',iris:false,detail:'General corporate payee exempt.'};
+  const fedMin=(isAtty||isMed)?600:2000,fedReq=amt>=fedMin;
+  const sr=ST[st]||{n:2000,fmt:'PUB_1220',note:'Standard $2,000 threshold'},stReq=(wh>0)||(sr.n!==null&&amt>=sr.n&&(!sr.fed||fedReq));
   const tags=[];
   if(isCorp&&(isAtty||isMed))tags.push((isAtty?'Attorney':'Medical')+' Corp Reportable');
-  if(fedReq)tags.push('Fed IRIS Required (>= $'+fedMin.toLocaleString('en-US')+')');else tags.push('No Fed Filing (< $'+fedMin.toLocaleString('en-US')+')');
-  if(stReq)tags.push(st+' Direct Filing ('+sr.fmt+(wh>0?', WH > $0':'')+')');else tags.push(st+' No State Filing');
-  const cls=(isCorp&&(isAtty||isMed))?'warn':(!fedReq&&stReq?'bad':(fedReq||stReq?'ok':'muted'));
+  tags.push(fedReq?'Fed IRIS Required (>= $'+fedMin.toLocaleString('en-US')+')':'No Fed Filing (< $'+fedMin.toLocaleString('en-US')+')');
+  tags.push(stReq?st+' Direct Filing ('+sr.fmt+(wh>0?', WH > $0':'')+')':st+' No State Filing');
+  const cls=(isCorp&&(isAtty||isMed))?'warn':(!fedReq&&stReq?'bad':(fedReq||stReq?'ok':''));
   return{id,st,frm,amt,cls,status:tags.join(' · '),iris:fedReq,detail:sr.note};
 }
-function run(){
-  const lines=el('csvIn').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(lines.length<2){el('out').innerHTML='<pre class="warn">Include a CSV header row plus at least 1 payee row.</pre>';return;}
-  const hdr=lines[0],rows=lines.slice(1).map((l,i)=>({raw:l,res:evalRow(l.split(','),i+2)}));
-  const irisRows=rows.filter(r=>r.res.iris);
-  const chunks=[];
+function run(key){
+  const csv=FIXTURES[key],lines=csv.split('\n');
+  el('sampleView').textContent=lines.slice(0,12).join('\n')+(lines.length>12?'\n... ('+(lines.length-12)+' more rows)':'');
+  const hdr=lines[0],rows=lines.slice(1).map(l=>({raw:l,res:evalRow(l.split(','))}));
+  const irisRows=rows.filter(r=>r.res.iris),chunks=[];
   for(let i=0;i<irisRows.length;i+=100)chunks.push([hdr,...irisRows.slice(i,i+100).map(r=>r.raw)].join('\n'));
   const excl=rows.filter(r=>r.res.status.includes('1099-K')).length,corpFlag=rows.filter(r=>r.res.status.includes('Corp Reportable')).length;
-  let h='<p><strong>Parsed:</strong> '+rows.length+' row(s) · <strong>Fed IRIS Reportable:</strong> <span class="ok">'+irisRows.length+'</span> ('+chunks.length+' 100-row chunk(s)) · <strong>1099-K Card Exclusions:</strong> <span class="warn">'+excl+'</span> · <strong>Attorney/Medical Corp Flags:</strong> <span class="warn">'+corpFlag+'</span></p>';
+  let h='<p><strong>Parsed:</strong> '+rows.length+' row(s) · <strong>Fed IRIS Reportable:</strong> <span class="ok">'+irisRows.length+'</span> ('+chunks.length+' 100-row chunk(s)) · <strong>1099-K Exclusions:</strong> <span class="warn">'+excl+'</span> · <strong>Corp Flags:</strong> <span class="warn">'+corpFlag+'</span></p>';
   if(irisRows.length>=10)h+='<p class="ok">Aggregate >= 10 returns: mandatory IRS IRIS electronic filing (FIRE retired).</p>';
-  h+='<table><tr><th>Payee ID</th><th>State / Form</th><th>Payment</th><th>Filing Determination</th><th>Statutory Rule</th></tr>';
-  rows.slice(0,12).forEach(({res:r})=>{h+='<tr><td><code>'+esc(r.id)+'</code></td><td><strong>'+esc(r.st)+'</strong> · '+esc(r.frm)+'</td><td>$'+r.amt.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'</td><td class="'+r.cls+'">'+esc(r.status)+'</td><td>'+esc(r.detail)+'</td></tr>';});
-  h+='</table>';if(rows.length>12)h+='<p class="warn">Showing first 12 rows in table; all '+rows.length+' rows processed into chunks below.</p>';
-  chunks.forEach((txt,idx)=>{
-    const cnt=txt.split('\n').length-1;
-    h+='<details'+(idx===0?' open':'')+'><summary>IRS IRIS CSV Chunk '+(idx+1)+' ('+cnt+' payee rows + repeated header)</summary><pre>'+esc(txt.split('\n').slice(0,6).join('\n')+(cnt>5?'\n... ('+(cnt-5)+' more rows in chunk)':''))+'</pre></details>';
-  });
+  h+='<div class="table-wrap"><table class="resp-table"><thead><tr><th scope="col">Payee ID</th><th scope="col">State / Form</th><th scope="col">Payment</th><th scope="col">Filing Determination</th><th scope="col">Statutory Rule</th></tr></thead><tbody>';
+  rows.slice(0,10).forEach(({res:r})=>{h+='<tr><td data-label="Payee ID"><code>'+esc(r.id)+'</code></td><td data-label="State / Form"><strong>'+esc(r.st)+'</strong> · '+esc(r.frm)+'</td><td data-label="Payment">$'+r.amt.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'</td><td data-label="Filing Determination" class="'+r.cls+'">'+esc(r.status)+'</td><td data-label="Statutory Rule">'+esc(r.detail)+'</td></tr>';});
+  h+='</tbody></table></div>';
+  chunks.forEach((txt,idx)=>{const cnt=txt.split('\n').length-1;h+='<details'+(idx===0?' open':'')+'><summary>IRS IRIS CSV Chunk '+(idx+1)+' ('+cnt+' payee rows + repeated header)</summary><pre>'+esc(txt.split('\n').slice(0,6).join('\n')+(cnt>5?'\n... ('+(cnt-5)+' more rows in chunk)':''))+'</pre></details>';});
   el('out').innerHTML=h;
 }
-el('sample105').onclick=()=>{
-  const hdr='payee_id,state,form_type,amount,payment_method,is_corp,state_withholding';
-  const out=[hdr,'P-001,MT,NEC,650.00,ach,no,0','P-002,IN,NEC,2100.00,ach,no,0','P-003,IN,NEC,2100.00,ach,no,105.00','P-004,TX,NEC,2500.00,card,no,0','P-005,TX,ATTORNEY,650.00,check,yes,0','P-006,CA,MEDICAL,2200.00,ach,yes,0'];
-  for(let i=7;i<=107;i++)out.push('P-'+String(i).padStart(3,'0')+',CA,NEC,2400.00,ach,no,0');
-  el('csvIn').value=out.join('\n');run();
-};
-el('runBtn').onclick=run;
-el('clearBtn').onclick=()=>{el('csvIn').value='';el('out').innerHTML='<pre>Cleared.</pre>';};
-})();
-
-(function(){
-  const outEl = document.getElementById('out');
-  if (!outEl) return;
-  function upgradeTables() {
-    outEl.querySelectorAll('table').forEach(tbl => {
-      if (tbl.dataset.upgraded === '1') return;
-      tbl.dataset.upgraded = '1';
-      tbl.classList.add('resp-table');
-      let headers = [];
-      const firstRow = tbl.querySelector('tr');
-      if (firstRow && firstRow.querySelectorAll('th').length) {
-        headers = Array.from(firstRow.querySelectorAll('th')).map(th => {
-          th.setAttribute('scope', 'col');
-          return th.textContent.trim();
-        });
-        if (!tbl.querySelector('thead')) {
-          const thead = document.createElement('thead');
-          const tbody = tbl.querySelector('tbody') || document.createElement('tbody');
-          const allRows = Array.from(tbl.querySelectorAll('tr'));
-          thead.appendChild(allRows[0]);
-          allRows.slice(1).forEach(r => tbody.appendChild(r));
-          tbl.innerHTML = '';
-          tbl.appendChild(thead);
-          tbl.appendChild(tbody);
-        }
-      }
-      tbl.querySelectorAll('tbody tr').forEach(tr => {
-        Array.from(tr.children).forEach((td, idx) => {
-          if (td.tagName === 'TD' && headers[idx] && !td.hasAttribute('data-label')) {
-            td.setAttribute('data-label', headers[idx]);
-          }
-        });
-      });
-      if (!tbl.parentElement || !tbl.parentElement.classList.contains('table-wrap')) {
-        const wrap = document.createElement('div');
-        wrap.className = 'table-wrap';
-        tbl.parentNode.insertBefore(wrap, tbl);
-        wrap.appendChild(tbl);
-      }
-    });
-  }
-  new MutationObserver(upgradeTables).observe(outEl, { childList: true, subtree: true });
-  upgradeTables();
+el('s1Btn').onclick=()=>run('s1');el('s2Btn').onclick=()=>run('s2');el('s3Btn').onclick=()=>run('s3');
+run('s1');
 })();
 </script>
 </body>

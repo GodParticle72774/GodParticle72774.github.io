@@ -256,6 +256,8 @@
       ],
       "url": "/playgrounds/gha-npm-oidc-2027.html",
       "checkout": "https://www.agensi.io/skills/gha-fleetguard-2027-ci-sunset-pack",
+      "payhip_basic": "https://payhip.com/b/wvj8E",
+      "payhip_pro": "https://payhip.com/b/6WOwU",
       "meter_checkout": "https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv",
       "registry_id": "io.github.GodParticle72774/gha-fleetguard-2027",
       "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fgha-fleetguard-2027/versions/1.0.0",
@@ -283,6 +285,8 @@
       ],
       "url": "/playgrounds/eu-data-act-jan12-2027.html",
       "checkout": "https://payhip.com/b/nIH1d",
+      "payhip_basic": "https://payhip.com/b/8UWlJ",
+      "payhip_pro": "https://payhip.com/b/nIH1d",
       "meter_checkout": "https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv",
       "registry_id": "io.github.GodParticle72774/eu-data-act-jan12-switching-airlock",
       "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Feu-data-act-jan12-switching-airlock/versions/1.0.1",
@@ -379,17 +383,17 @@
   "github_actions": [
     {
       "name": "shopguard-ci-action",
-      "url": "https://github.com/GodParticle72774/shopguard-ci-action",
+      "url": "https://payhip.com/b/ewL8t",
       "status": "live_recorded"
     },
     {
       "name": "policy-shield-action",
-      "url": "https://github.com/GodParticle72774/policy-shield-action",
+      "url": "https://apify.com/godparticle/policy-gate",
       "status": "live_recorded"
     },
     {
       "name": "irs-iris-1099-ci-action",
-      "url": "https://github.com/GodParticle72774/irs-iris-1099-ci-action",
+      "url": "https://payhip.com/b/YjcMb",
       "status": "live_recorded"
     }
   ],
@@ -609,7 +613,10 @@
       "https://www.agensi.io/skills/play-billing-8-xcode-27-and-gradle-9-validator",
       "https://www.agensi.io/skills/bank-statement-ofx-qfx-and-mt940-validator",
       "https://www.agensi.io/skills/zebra-zpl-label-and-barcode-airlock",
-      "https://www.agensi.io/skills/windows-autopilot-and-update-compliance-auditor"
+      "https://www.agensi.io/skills/windows-autopilot-and-update-compliance-auditor",
+      "https://www.agensi.io/skills/manuscript-statistical-integrity-auditor",
+      "https://www.agensi.io/skills/california-ab-853-and-c2pa-content-credentials-validator",
+      "https://www.agensi.io/skills/flsa-2027-independent-contractor-classification-auditor"
     ],
     "bundles": [
       "https://www.agensi.io/bundles/godparticle-2027-us-eu-compliance-5-pack-bundle",
@@ -654,6 +661,102 @@
     "https://payhip.com/b/zBV9H",
     "https://payhip.com/b/fFVyD"
   ],
+  "payhip_basic": [
+    "https://payhip.com/b/8UWlJ",
+    "https://payhip.com/b/HmP78",
+    "https://payhip.com/b/zt9Jv",
+    "https://payhip.com/b/ETt6F",
+    "https://payhip.com/b/diQCA",
+    "https://payhip.com/b/5Vd0g",
+    "https://payhip.com/b/wvj8E",
+    "https://payhip.com/b/Vn5qW",
+    "https://payhip.com/b/tUTGR",
+    "https://payhip.com/b/2rody"
+  ],
+  "pricing_tiers": {
+    "basic_impulse_usd": "6.99-7.99",
+    "pro_workpaper_usd": "11.99-14.99",
+    "shopguard_payhip_usd": 14.99,
+    "pro_pass_payhip_usd": 59.0,
+    "team_5seat_payhip_usd": 119.0,
+    "agensi_skills_usd": "8-15",
+    "agensi_5pack_bundle_usd": 39,
+    "agensi_3pack_bundle_usd": 24,
+    "active_payhip_skus": 46,
+    "live_agensi_listings": 28,
+    "itch_tools_dual_tier": 5,
+    "itch_winter_sale_bundle_usd": 14.99
+  },
+  "itch": {
+    "winter_sale_bundle": {
+      "sale_id": 245217,
+      "title": "GodParticle Winter Sale 2026 (3-Item Bundle)",
+      "bundle_price_usd": 14.99,
+      "url": "https://itch.io/s/245217/godparticle-winter-sale-2026",
+      "go_url": "https://checkout.godparticle.dev/go/itch/godparticle-winter-sale-2026",
+      "items": [
+        "tactile-branching-ui-sfx-260-procedural-48khz-sounds",
+        "godparticle-godot-touch-gesture-recorder-pro",
+        "godparticle-camera-qa-occlusion-pro-godot-43-48"
+      ]
+    },
+    "tools": [
+      {
+        "title": "Game Release Preflight Airlock",
+        "slug": "game-release-preflight-airlock",
+        "url": "https://godparticle72774.itch.io/game-release-preflight-airlock",
+        "go_url": "https://checkout.godparticle.dev/go/itch/game-release-preflight-airlock",
+        "devlog_url": "https://godparticle72774.itch.io/game-release-preflight-airlock/devlog/1949253/v100-release-dual-tier-basic-pro-workpaper-editions",
+        "basic_usd": 5.99,
+        "pro_usd": 11.99
+      },
+      {
+        "title": "Play Billing 8, Xcode 27 & Gradle 9 Store Validator",
+        "slug": "play-billing-8-xcode-27-gradle-9-store-validator",
+        "url": "https://godparticle72774.itch.io/play-billing-8-xcode-27-gradle-9-store-validator",
+        "go_url": "https://checkout.godparticle.dev/go/itch/play-billing-8-xcode-27-gradle-9-store-validator",
+        "devlog_url": "https://godparticle72774.itch.io/play-billing-8-xcode-27-gradle-9-store-validator/devlog/1949299/v100-release-dual-tier-basic-pro-workpaper-editions",
+        "basic_usd": 6.99,
+        "pro_usd": 12.99
+      },
+      {
+        "title": "C2PA Content Credentials & AB 853 Media Validator",
+        "slug": "c2pa-content-credentials-ab-853-media-validator",
+        "url": "https://godparticle72774.itch.io/c2pa-content-credentials-ab-853-media-validator",
+        "go_url": "https://checkout.godparticle.dev/go/itch/c2pa-content-credentials-ab-853-media-validator",
+        "devlog_url": "https://godparticle72774.itch.io/c2pa-content-credentials-ab-853-media-validator/devlog/1949325/v100-release-dual-tier-basic-pro-workpaper-editions",
+        "basic_usd": 6.99,
+        "pro_usd": 12.99
+      },
+      {
+        "title": "Webhook Replay & Payload Diff Checker",
+        "slug": "webhook-replay-payload-diff-checker",
+        "url": "https://godparticle72774.itch.io/webhook-replay-payload-diff-checker",
+        "go_url": "https://checkout.godparticle.dev/go/itch/webhook-replay-payload-diff-checker",
+        "devlog_url": "https://godparticle72774.itch.io/webhook-replay-payload-diff-checker/devlog/1949346/v100-release-dual-tier-basic-pro-workpaper-editions",
+        "basic_usd": 5.99,
+        "pro_usd": 11.99
+      },
+      {
+        "title": "Zebra ZPL Label & Barcode Airlock",
+        "slug": "zebra-zpl-label-barcode-airlock",
+        "url": "https://godparticle72774.itch.io/zebra-zpl-label-barcode-airlock",
+        "go_url": "https://checkout.godparticle.dev/go/itch/zebra-zpl-label-barcode-airlock",
+        "devlog_url": "https://godparticle72774.itch.io/zebra-zpl-label-barcode-airlock/devlog/1949368/v100-release-dual-tier-basic-pro-workpaper-editions",
+        "basic_usd": 6.99,
+        "pro_usd": 12.99
+      }
+    ],
+    "godot_and_audio": [
+      "https://godparticle72774.itch.io/tactile-branching-ui-sfx-260-procedural-48khz-sounds",
+      "https://godparticle72774.itch.io/godparticle-godot-touch-gesture-recorder-pro",
+      "https://godparticle72774.itch.io/godparticle-camera-qa-occlusion-pro-godot-43-48"
+    ]
+  },
+  "click_attribution": {
+    "gateway": "https://checkout.godparticle.dev/go/{channel}/{sku}",
+    "zero_pii": true
+  },
   "privacy": "https://godparticle.dev/privacy.html",
   "feed": "https://godparticle.dev/feed.xml",
   "x402": [
@@ -696,8 +799,9 @@
     "mcp_shelf_queued": "8/8 Free queue (>= 2027-01-25/26)"
   },
   "skills": {
-    "repository": "https://github.com/GodParticle72774/compliance-agent-skills",
+    "storefront": "https://www.agensi.io/creators/godparticle",
+    "payhip": "https://payhip.com/GodParticle",
     "manifest": "gemini-extension.json",
-    "license": "MIT"
+    "license": "Commercial + Storefront Packs"
   }
 }

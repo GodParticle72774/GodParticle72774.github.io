@@ -8,223 +8,65 @@
 <title>TY 2026 Form W-2 OBBBA Overtime &amp; TTOC Validator · GodParticle</title>
 <link rel="canonical" href="https://godparticle.dev/playgrounds/w2-obbba-2027.html">
 <style>
-  /* GodParticle Design System: Material Design 3 Layout + Apple HIG */
-  :root {
-    color-scheme: dark light;
-    --sp-2: 6px; --sp-3: 8px; --sp-4: 12px; --sp-5: 16px; --sp-6: 24px; --sp-7: 32px; --sp-9: 48px;
-    --surface: #0b0f15; --surface-1: #111822; --surface-2: #17212e; --surface-3: #1f2c3d; --surface-code: #080c11;
-    --outline: #233041; --outline-strong: #34465d;
-    --text: #f1f5f9; --muted: #97a9bc;
-    --ok: #34d399; --ok-fill: #0c6e53; --ok-sub: rgba(52,211,153,.13);
-    --warn: #fbbf24; --bad: #f87171;
-    --primary: #5ba4ff; --primary-fill: #1b5dd3;
-    --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
-    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 20px rgba(0,0,0,.18);
-    /* aliases used in compact inline rules */
-    --bg: var(--surface); --s1: var(--surface-1); --s2: var(--surface-2); --sc: var(--surface-code);
-    --ol: var(--outline); --os: var(--outline-strong); --tx: var(--text); --mu: var(--muted);
-    --of: var(--ok-fill); --wn: var(--warn); --bd: var(--bad); --pr: var(--primary); --pf: var(--primary-fill);
-    --m: var(--mono); --sh: var(--shadow);
-  }
-  @media (prefers-color-scheme: light) {
-    :root {
-      --surface: #f7f9fc; --surface-1: #ffffff; --surface-2: #eef3f9; --surface-3: #e3ebf5; --surface-code: #f1f5f9;
-      --outline: #d5dfeb; --outline-strong: #aebecd;
-      --text: #0f172a; --muted: #475569;
-      --ok: #047857; --ok-fill: #047857; --ok-sub: rgba(4,120,87,.1);
-      --warn: #b45309; --bad: #b91c1c;
-      --primary: #1453c2; --primary-fill: #1453c2;
-      --shadow: 0 1px 2px rgba(15,23,42,.05), 0 6px 18px rgba(15,23,42,.05);
-    }
-  }
-  *, *::before, *::after { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    padding: var(--sp-6) max(16px, 4vw, env(safe-area-inset-left)) max(48px, env(safe-area-inset-bottom)) max(16px, 4vw, env(safe-area-inset-right));
-    background: var(--surface); color: var(--text);
-    font: 16px/1.58 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable", "Segoe UI", system-ui, Roboto, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  main { max-width: 960px; margin: 0 auto; }
-  a { color: var(--primary); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .pg-bar {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px;
-    padding-bottom: 14px; margin-bottom: 24px; border-bottom: 1px solid var(--outline);
-  }
-  .pg-back {
-    display: inline-flex; align-items: center; min-height: 44px;
-    font-weight: 600; font-size: 0.9rem; color: var(--text);
-  }
-  .pg-back:hover { color: var(--primary); text-decoration: none; }
-  .pg-badge {
-    display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
-    border: 1px solid rgba(52,211,153,.35); background: var(--ok-sub);
-    font: 600 0.73rem/1.35 var(--mono); letter-spacing: .05em; color: var(--ok); text-transform: uppercase;
-  }
-  small { font: 600 0.74rem/1.4 var(--mono); letter-spacing: .06em; color: var(--ok); text-transform: uppercase; }
-  h1 { margin: 0 0 12px; font-size: clamp(1.65rem, 3.8vw, 2.35rem); line-height: 1.12; letter-spacing: -.03em; font-weight: 750; }
-  .lead { color: var(--muted); margin: 0 0 24px; max-width: 68ch; font-size: 1.01rem; line-height: 1.6; }
-  .lead strong { color: var(--text); font-weight: 600; }
-  .card {
-    background: var(--surface-1); border: 1px solid var(--outline); border-radius: 14px;
-    padding: 24px; margin-bottom: 24px; box-shadow: var(--shadow);
-  }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 14px; }
-  label { display: block; font-size: 0.86rem; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
-  label strong { color: var(--text); }
-  input, select, textarea {
-    width: 100%; padding: 11px 13px; border-radius: 10px;
-    border: 1px solid var(--outline-strong); background: var(--surface-code); color: var(--text);
-    font: 0.84rem/1.5 var(--mono);
-  }
-  select { min-height: 44px; margin-bottom: 14px; max-width: 360px; }
-  textarea { min-height: 150px; resize: vertical; }
-  .row { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
-  button, .pill {
-    display: inline-flex; align-items: center; justify-content: center;
-    min-height: 44px; padding: 9px 16px; border-radius: 10px;
-    border: 1px solid var(--outline-strong); background: var(--surface-2); color: var(--text);
-    font: 600 0.88rem/1.2 inherit; cursor: pointer; text-decoration: none; white-space: nowrap;
-    transition: background-color 140ms ease, border-color 140ms ease;
-  }
-  button:hover, .pill:hover { border-color: var(--primary); background: var(--surface-3); text-decoration: none; }
-  :focus-visible { outline: 2px solid var(--ok); outline-offset: 3px; }
-  .primary { background: var(--primary-fill); border-color: var(--primary); color: #ffffff; }
-  .primary:hover { background: var(--primary); color: #07101d; }
-  .accent { background: var(--ok-fill); border-color: var(--ok); color: #ffffff; }
-  .accent:hover { background: var(--ok); color: #071510; }
-  #out { margin-top: 4px; }
-  #out > p:first-child {
-    margin: 0 0 12px; padding: 11px 14px; border-radius: 10px;
-    background: var(--surface-2); border: 1px solid var(--outline); font-size: 0.91rem;
-  }
-  pre {
-    background: var(--surface-code); border: 1px solid var(--outline); border-radius: 10px;
-    padding: 14px 16px; overflow-x: auto; font: 0.81rem/1.5 var(--mono); white-space: pre-wrap; margin: 0;
-  }
-  .table-wrap {
-    width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
-    border: 1px solid var(--outline); border-radius: 10px; background: var(--surface-1);
-    margin-top: 12px;
-  }
-  table {
-    width: 100%; border-collapse: collapse; font-size: 0.86rem; line-height: 1.48;
-    font-variant-numeric: tabular-nums; overflow-wrap: normal; word-break: normal;
-  }
-  th, td {
-    padding: 10px 14px; border-bottom: 1px solid var(--outline);
-    text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal;
-  }
-  tbody tr:last-child td { border-bottom: none; }
-  thead th, tr:first-child th {
-    background: var(--surface-2); color: var(--muted);
-    font: 600 0.73rem/1.35 var(--mono); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap;
-  }
-  code { font: 0.84em var(--mono); padding: 2px 6px; border-radius: 5px; background: var(--surface-2); overflow-wrap: break-word; }
-  .ok { color: var(--ok); font-weight: 650; }
-  .bad { color: var(--bad); font-weight: 650; }
-  .warn { color: var(--warn); font-weight: 650; }
-  details {
-    margin-top: 12px; border: 1px solid var(--outline); border-radius: 10px;
-    background: var(--surface-code); padding: 0 14px;
-  }
-  details[open] { padding-bottom: 12px; }
-  summary {
-    cursor: pointer; min-height: 44px; display: flex; align-items: center;
-    font: 600 0.85rem/1.4 inherit; color: var(--muted);
-  }
-  summary:hover { color: var(--text); }
-  details[open] summary { border-bottom: 1px solid var(--outline); margin-bottom: 10px; color: var(--text); }
-  .cta {
-    margin-top: 20px; padding: 18px 20px; border-radius: 12px;
-    background: var(--surface-2); border: 1px solid var(--outline);
-  }
-  .cta-sub { margin: 6px 0 14px; font-size: 0.88rem; color: var(--muted); }
-  .cta-links { display: flex; flex-wrap: wrap; gap: 8px; }
-  .cta .pill:not(.primary):not(.accent) { background: var(--surface-1); border-color: var(--outline); }
-  .tiers {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
-    font-size: 0.85rem; color: var(--muted); margin-top: 16px;
-  }
-  .note { font-size: 0.82rem; color: var(--muted); margin-top: 12px; }
-  @media (max-width: 679px) {
-    .table-wrap { border: none; background: transparent; overflow-x: visible; }
-    table.resp-table, table.resp-table tbody { display: block; width: 100%; }
-    table.resp-table thead {
-      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
-    }
-    table.resp-table tbody tr {
-      display: block; padding: 14px; margin-bottom: 10px;
-      background: var(--surface-2); border: 1px solid var(--outline); border-radius: 10px;
-    }
-    table.resp-table tbody tr:last-child { margin-bottom: 0; }
-    table.resp-table td {
-      display: block; padding: 7px 0; border-bottom: 1px solid var(--outline);
-      white-space: normal; overflow-wrap: break-word;
-    }
-    table.resp-table td:first-child { padding-top: 0; }
-    table.resp-table td:last-child { padding-bottom: 0; border-bottom: none; }
-    table.resp-table td::before {
-      content: attr(data-label); display: block; margin-bottom: 3px;
-      font: 600 0.71rem/1.3 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted);
-    }
-  }
-  @media (max-width: 599px) {
-    .card { padding: 16px; }
-    .grid { grid-template-columns: 1fr; }
-    button, .pill { white-space: normal; text-align: center; }
-    .row button { flex: 1 1 100%; }
-    select { width: 100%; max-width: none; }
-    .cta-links .pill { flex: 1 1 auto; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition: none !important; }
-  }
+:root{color-scheme:dark light;--bg:#0b0f15;--s1:#111822;--s2:#17212e;--s3:#1f2c3d;--sc:#080c11;--ol:#233041;--os:#34465d;--tx:#f1f5f9;--mu:#97a9bc;--ok:#34d399;--of:#0c6e53;--oks:rgba(52,211,153,.13);--wn:#fbbf24;--bd:#f87171;--pr:#5ba4ff;--pf:#1b5dd3;--m:ui-monospace,"SF Mono",Consolas,monospace;--sh:0 1px 2px rgba(0,0,0,.3),0 8px 20px rgba(0,0,0,.18)}
+@media(prefers-color-scheme:light){:root{--bg:#f7f9fc;--s1:#fff;--s2:#eef3f9;--s3:#e3ebf5;--sc:#f1f5f9;--ol:#d5dfeb;--os:#aebecd;--tx:#0f172a;--mu:#475569;--ok:#047857;--of:#047857;--oks:rgba(4,120,87,.1);--wn:#b45309;--bd:#b91c1c;--pr:#1453c2;--pf:#1453c2;--sh:0 1px 2px rgba(15,23,42,.05),0 6px 18px rgba(15,23,42,.05)}}
+*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;padding:24px max(16px,4vw,env(safe-area-inset-left)) max(48px,env(safe-area-inset-bottom)) max(16px,4vw,env(safe-area-inset-right));background:var(--bg);color:var(--tx);font:16px/1.58 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:960px;margin:0 auto}a{color:var(--pr);text-decoration:none}a:hover{text-decoration:underline}
+.pg-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;padding-bottom:14px;margin-bottom:24px;border-bottom:1px solid var(--ol)}
+.pg-back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:.9rem;color:var(--tx)}.pg-back:hover{color:var(--pr);text-decoration:none}
+.pg-badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;border:1px solid rgba(52,211,153,.35);background:var(--oks);font:600 .73rem/1.35 var(--m);letter-spacing:.05em;color:var(--ok);text-transform:uppercase}
+h1{margin:0 0 12px;font-size:clamp(1.65rem,3.8vw,2.35rem);line-height:1.12;letter-spacing:-.03em;font-weight:750}
+.lead{color:var(--mu);margin:0 0 24px;max-width:68ch;font-size:1.01rem;line-height:1.6}.lead strong{color:var(--tx);font-weight:600}
+.card{background:var(--s1);border:1px solid var(--ol);border-radius:14px;padding:24px;margin-bottom:24px;box-shadow:var(--sh)}
+.lbl{display:block;font-size:.86rem;color:var(--mu);font-weight:600;margin-bottom:6px}.lbl strong{color:var(--tx)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 16px}
+button,.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;border-radius:10px;border:1px solid var(--os);background:var(--s2);color:var(--tx);font:600 .88rem/1.2 inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
+button:hover,.pill:hover{border-color:var(--pr);background:var(--s3);text-decoration:none}:focus-visible{outline:2px solid var(--ok);outline-offset:3px}
+.primary{background:var(--pf);border-color:var(--pr);color:#fff}.primary:hover{background:var(--pr);color:#07101d}
+.accent{background:var(--of);border-color:var(--ok);color:#fff}.accent:hover{background:var(--ok);color:#071510}
+#out{margin-top:4px}#out>p:first-child{margin:0 0 12px;padding:11px 14px;border-radius:10px;background:var(--s2);border:1px solid var(--ol);font-size:.91rem}
+pre{background:var(--sc);border:1px solid var(--ol);border-radius:10px;padding:14px 16px;overflow-x:auto;font:.81rem/1.5 var(--m);white-space:pre-wrap;margin:0}
+pre.sample{max-height:210px;overflow:auto;border-color:var(--os);margin-bottom:12px}
+.table-wrap{width:100%;overflow-x:auto;border:1px solid var(--ol);border-radius:10px;background:var(--s1);margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:.86rem;line-height:1.48;font-variant-numeric:tabular-nums}
+th,td{padding:10px 14px;border-bottom:1px solid var(--ol);text-align:left;vertical-align:top}tbody tr:last-child td{border-bottom:none}
+thead th{background:var(--s2);color:var(--mu);font:600 .73rem/1.35 var(--m);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+code{font:.84em var(--m);padding:2px 6px;border-radius:5px;background:var(--s2);overflow-wrap:break-word}
+.ok{color:var(--ok);font-weight:650}.bad{color:var(--bd);font-weight:650}.warn{color:var(--wn);font-weight:650}
+.cta{margin-top:20px;padding:18px 20px;border-radius:12px;background:var(--s2);border:1px solid var(--ol)}
+.cta-sub{margin:6px 0 14px;font-size:.88rem;color:var(--mu)}.cta-links{display:flex;flex-wrap:wrap;gap:8px}.cta .pill:not(.primary):not(.accent){background:var(--s1);border-color:var(--ol)}
+.tiers{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:.85rem;color:var(--mu);margin-top:16px}
+@media(max-width:679px){.table-wrap{border:none;background:transparent;overflow-x:visible}table.resp-table,table.resp-table tbody{display:block;width:100%}table.resp-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}table.resp-table tbody tr{display:block;padding:14px;margin-bottom:10px;background:var(--s2);border:1px solid var(--ol);border-radius:10px}table.resp-table tbody tr:last-child{margin-bottom:0}table.resp-table td{display:block;padding:7px 0;border-bottom:1px solid var(--ol);white-space:normal;overflow-wrap:break-word}table.resp-table td:last-child{border-bottom:none}table.resp-table td::before{content:attr(data-label);display:block;margin-bottom:3px;font:600 .71rem/1.3 var(--m);letter-spacing:.05em;text-transform:uppercase;color:var(--mu)}}
+@media(max-width:599px){.card{padding:16px}button,.pill{white-space:normal;text-align:center}.row button{flex:1 1 100%}.cta-links .pill{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 </style>
 </head>
 <body>
 <main class="playground" data-cat="tax">
   <div class="pg-bar">
     <a class="pg-back" href="https://godparticle.dev/">&larr; Back to godparticle.dev</a>
-    <span class="pg-badge">Zero Cloud Upload · connect-src 'none'</span>
+    <span class="pg-badge">Locked Sample Demo · connect-src 'none'</span>
   </div>
   <h1>TY 2026 Form W-2 OBBBA Overtime &amp; TTOC Validator</h1>
-  <p class="lead">Ahead of <strong>Feb 1, 2027</strong>: extracts exact FLSA <code>0.5x</code> qualified overtime (<strong>Box 12 Code TT</strong>) vs. <code>1.5x</code> gross/non-FLSA overtime, validates <strong>Code TP</strong> voluntary tips and all 71 TD 10044 <strong>Box 14b TTOC</strong> codes (+ <code>000</code>), plus Code TA and 4-item Copy A limits.</p>
+  <p class="lead">Ahead of <strong>Feb 1, 2027</strong>: evaluates locked sample payroll fixtures for FLSA <code>0.5x</code> qualified overtime (<strong>Box 12 Code TT</strong>) vs. <code>1.5x</code> gross overtime, validates <strong>Code TP</strong> voluntary tips and TD 10044 <strong>Box 14b TTOC</strong> codes (+ <code>000</code>), plus Code TA and 4-item Copy A limits.</p>
   <div class="card">
-    <div class="grid">
-      <div><label for="hrs">Total Weekly Hours</label><input id="hrs" type="number" min="0" step="0.5" value="50"></div>
-      <div><label for="rate">Base Rate USD/hr</label><input id="rate" type="number" min="0" step="0.01" value="20"></div>
-      <div><label for="ndb">Non-Disc. Bonus USD</label><input id="ndb" type="number" min="0" step="0.01" value="100"></div>
-      <div><label for="grossOt">Gross 1.5x OT Paid USD</label><input id="grossOt" type="number" min="0" step="0.01" value="330"></div>
-      <div><label for="exempt">FLSA Status</label><select id="exempt"><option value="0">Non-Exempt</option><option value="1">FLSA-Exempt</option></select></div>
-      <div><label for="b14b">Box 14b TTOC Codes</label><input id="b14b" value="101, 102"></div>
-      <div><label for="tpAmt">Reported Code TP USD</label><input id="tpAmt" type="number" min="0" step="0.01" value="8500"></div>
-      <div><label for="svcAmt">Mandatory Svc Chg USD</label><input id="svcAmt" type="number" min="0" step="0.01" value="500"></div>
-      <div><label for="nonQual">Nonqualifying Tips?</label><select id="nonQual"><option value="0">No</option><option value="1">Yes (Needs 000)</option></select></div>
-    </div>
-    <label for="csvIn">Batch W-2 CSV (up to 3 preview rows: <code>EMP_ID,WAGES,BOX12_TT,BOX12_TP,BOX14B,BOX12_TA,TA_DATE,BOX12_COUNT</code>):</label>
-    <textarea id="csvIn" spellcheck="false">EMP-201,72000,14200,0,,2800,2026-06-15,5
-EMP-202,34000,0,8500,101;102;104,0,,1
-EMP-203,1450,0,0,,0,,0</textarea>
+    <span class="lbl"><strong>Locked Sample Payroll &amp; W-2 Batch</strong> (click a sample fixture to validate locally):</span>
     <div class="row">
-      <button id="brokenBtn" class="accent" type="button">Load Exception Sample</button>
-      <button id="okBtn" type="button">Load Clean Sample</button>
-      <button id="runBtn" class="primary" type="button">Validate Overtime &amp; TTOC</button>
-      <button id="clearBtn" type="button">Clear</button>
+      <button id="s1Btn" class="accent" type="button">Sample 1: Non-Compliant Payroll</button>
+      <button id="s2Btn" class="primary" type="button">Sample 2: Passing Baseline</button>
+      <button id="s3Btn" type="button">Sample 3: Exempt + 3-TTOC Edge Case</button>
     </div>
-    <div id="out"><pre>Click "Validate Overtime &amp; TTOC" to run deterministic TY 2026 OBBBA checks locally.</pre></div>
-    <section class="cta" aria-label="Full 2027 W-2 OBBBA offline pack">
-      <strong>Unlock full TY 2026 Form W-2 / W-3 OBBBA Filing Pack</strong>
-      <p class="cta-sub">Audit unlimited payroll CSVs, tie out Form W-3 totals to the penny, search all 71 TD 10044 TTOCs, and export SARIF 2.1.0 + exception CSVs offline.</p>
+    <pre id="sampleView" class="sample" aria-label="Selected sample W-2 payload"></pre>
+    <div id="out" aria-live="polite"></div>
+    <section class="cta" aria-label="Download offline pack">
+      <strong>Need to audit your own files? Download Basic ($6.99–$8.99) or Pro Workpaper Edition ($12.99–$17.99).</strong>
+      <p class="cta-sub">Audit unlimited payroll CSVs, tie out Form W-3 totals to the penny, search all 71 TD 10044 TTOCs, and export SARIF 2.1.0 + HTML Audit Certificates offline.</p>
       <div class="cta-links">
-        <a class="pill accent" href="https://buy.polar.sh/polar_cl_OKqtpKZTQT5T0zOWenEMhztfdBYkpKKdfVqDt41tbuN" target="_blank" rel="noopener">2026 W-2 OBBBA Pro ($49 Polar MoR)</a>
-        <a class="pill primary" href="https://payhip.com/b/vWJuR" target="_blank" rel="noopener">Offline Pack ($19 Payhip)</a>
-        <a class="pill primary" href="https://www.agensi.io/bundles/godparticle-2027-us-eu-compliance-5-pack-bundle" target="_blank" rel="noopener">5-Pack Bundle ($69 Agensi MoR)</a>
-        <a class="pill" href="https://buy.polar.sh/polar_cl_R9mWjGaIgxE4mZVwkOIZgGTtsJwEElGrzOvmp4DKuj0?utm_source=godparticle_dev&amp;utm_medium=playground" target="_blank" rel="noopener">5-Seat Team ($299 Polar MoR)</a>
-        <a class="pill" href="https://payhip.com/b/kwZar" target="_blank" rel="noopener">All Packs ($149 Pro Pass)</a>
+        <a class="pill accent" href="https://payhip.com/b/vWJuR" target="_blank" rel="noopener">Buy Pro ($14.99 Payhip)</a>
+        <a class="pill primary" href="https://www.agensi.io/bundles/godparticle-2027-us-eu-compliance-5-pack-bundle" target="_blank" rel="noopener">5-Pack Bundle ($39 Agensi)</a>
+        <a class="pill" href="https://buy.polar.sh/polar_cl_OKqtpKZTQT5T0zOWenEMhztfdBYkpKKdfVqDt41tbuN" target="_blank" rel="noopener">Pro ($49 Polar MoR)</a>
+        <a class="pill" href="https://payhip.com/b/kwZar" target="_blank" rel="noopener">Pro Pass ($59)</a>
       </div>
     </section>
   </div>
@@ -237,29 +79,27 @@ EMP-203,1450,0,0,,0,,0</textarea>
 </main>
 <script>
 (function(){
-const TTOC={0:'Nonqualifying Occupation',101:'Bartenders',102:'Wait Staff',103:'Food/Bev Servers Non-Rest.',104:'Dining Attendants',105:'Chefs and Cooks',106:'Food Prep Workers',107:'Fast Food/Counter',108:'Dishwashers',109:'Hosts/Hostesses',110:'Bakers',201:'Gambling Dealers',202:'Gambling Change Persons',203:'Gambling Cage Workers',204:'Gambling Runners',205:'Slot Key Persons',206:'Sports Book Writers',207:'Bingo Attendants',208:'Gambling Managers',209:'Keno Runners',210:'Gambling Supervisors',301:'Baggage Porters/Bellhops',302:'Concierges',303:'Hotel Desk Clerks',304:'Maids/Housekeepers',305:'Tour Guides',306:'Travel Guides',307:'Amusement Attendants',308:'Locker Room Attendants',309:'Coatroom Attendants',310:'Ushers/Ticket Takers',311:'Motion Picture Projectionists',312:'Ski Patrol',401:'Barbers',402:'Hairdressers/Cosmetologists',403:'Makeup Artists',404:'Manicurists/Pedicurists',405:'Shampooers',406:'Skincare Specialists',407:'Massage Therapists',408:'Tattoo Artists',409:'Piercers',501:'Fitness Trainers',502:'Golf Caddies',503:'Ski Instructors',504:'Sports Officials',505:'Personal Trainers',506:'Lifeguards',507:'Animal Caretakers',508:'Pet Groomers',601:'Taxi Drivers',602:'Chauffeurs',603:'Rideshare Drivers',604:'Parking Attendants',605:'Valets',606:'Shuttle Drivers',607:'Food Delivery Drivers',608:'Courier/Messengers',609:'Auto Detailers',610:'Car Washers',701:'Dancers',702:'Musicians/Singers',703:'Disc Jockeys',704:'Entertainers/Performers',705:'Actors',706:'Digital Content Creators',801:'Landscaping Workers',802:'Window Cleaners',803:'Carpet/Floor Cleaners',804:'Movers/Packers',805:'Residential Cleaners',806:'Handypersons',807:'Locksmiths',808:'Tow Truck Drivers',809:'Roadside Technicians'};
-const el=id=>document.getElementById(id),esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const usd=n=>'$'+Number(n).toFixed(2);
-function run(){
-  const hrs=+el('hrs').value||0,rate=+el('rate').value||0,ndb=+el('ndb').value||0,grossOt=+el('grossOt').value||0;
-  const exempt=el('exempt').value==='1',otHrs=Math.max(0,hrs-40);
-  const regRate=hrs>0?(hrs*rate+ndb)/hrs:0;
-  const tt=exempt?0:+(regRate*0.5*otHrs).toFixed(2),ref15=+(regRate*1.5*otHrs).toFixed(2);
-  const stripped=exempt?grossOt:Math.max(0,+(grossOt-tt).toFixed(2));
-  const codes=el('b14b').value.split(/[,;\s|]+/).map(s=>s.trim()).filter(Boolean);
-  const tp=+el('tpAmt').value||0,svc=+el('svcAmt').value||0,nq=el('nonQual').value==='1';
-  const findings=[];
-  if(exempt&&grossOt>0)findings.push(['bad','W2-TT-003','FLSA-exempt worker ineligible for Code TT ($0.00).']);
-  if(stripped>0)findings.push(['warn','W2-TT-004','Stripped '+usd(stripped)+' of 1.0x straight-time / non-FLSA OT from 1.5x gross ('+usd(grossOt)+').']);
-  if(svc>0)findings.push(['bad','W2-TP-001','Exclude '+usd(svc)+' mandatory service charges from Code TP (report in Boxes 1/3/5).']);
-  if(tp>0&&!codes.length)findings.push(['bad','W2-14B-001','Code TP > $0 requires Box 14b TTOC code(s).']);
+const TTOC={0:'Nonqualifying Occupation',101:'Bartenders',102:'Wait Staff',103:'Food/Bev Servers Non-Rest.',104:'Dining Attendants',105:'Chefs and Cooks',106:'Food Prep Workers',107:'Fast Food/Counter',108:'Dishwashers',109:'Hosts/Hostesses',110:'Bakers',201:'Gambling Dealers',301:'Baggage Porters/Bellhops',302:'Concierges',303:'Hotel Desk Clerks',304:'Maids/Housekeepers',401:'Barbers',402:'Hairdressers/Cosmetologists',501:'Fitness Trainers',601:'Taxi Drivers',603:'Rideshare Drivers',607:'Food Delivery Drivers',701:'Dancers',702:'Musicians/Singers',801:'Landscaping Workers',805:'Residential Cleaners',806:'Handypersons'};
+const FIXTURES={
+s1:{hrs:50,rate:20,ndb:100,grossOt:330,exempt:false,b14b:['101','102'],tpAmt:8500,svcAmt:500,nonQual:true,csv:['EMP-201,72000,14200,0,,2800,2026-06-15,5','EMP-202,34000,0,8500,101;102;104,0,,1','EMP-203,1450,0,0,,0,,0']},
+s2:{hrs:50,rate:20,ndb:100,grossOt:110,exempt:false,b14b:['101','102'],tpAmt:8000,svcAmt:0,nonQual:false,csv:['EMP-101,64200,4850,0,,2000,2026-08-15,3']},
+s3:{hrs:48,rate:35,ndb:0,grossOt:220,exempt:true,b14b:['101','102','104'],tpAmt:1200,svcAmt:0,nonQual:false,csv:['EMP-301,95000,0,1200,101;102;104,0,,2']}
+};
+const el=id=>document.getElementById(id),esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),usd=n=>'$'+Number(n).toFixed(2);
+function run(key){
+  const fx=FIXTURES[key];el('sampleView').textContent=JSON.stringify(fx,null,2);
+  const otHrs=Math.max(0,fx.hrs-40),regRate=(fx.hrs*fx.rate+fx.ndb)/fx.hrs;
+  const tt=fx.exempt?0:+(regRate*0.5*otHrs).toFixed(2),ref15=+(regRate*1.5*otHrs).toFixed(2),stripped=fx.exempt?fx.grossOt:Math.max(0,+(fx.grossOt-tt).toFixed(2));
+  const codes=fx.b14b,findings=[];
+  if(fx.exempt&&fx.grossOt>0)findings.push(['bad','W2-TT-003','FLSA-exempt worker ineligible for Code TT ($0.00).']);
+  if(stripped>0)findings.push(['warn','W2-TT-004','Stripped '+usd(stripped)+' of 1.0x straight-time / non-FLSA OT from 1.5x gross ('+usd(fx.grossOt)+').']);
+  if(fx.svcAmt>0)findings.push(['bad','W2-TP-001','Exclude '+usd(fx.svcAmt)+' mandatory service charges from Code TP (report in Boxes 1/3/5).']);
+  if(fx.tpAmt>0&&!codes.length)findings.push(['bad','W2-14B-001','Code TP > $0 requires Box 14b TTOC code(s).']);
   if(codes.length>2)findings.push(['bad','W2-14B-003','Box 14b has '+codes.length+' codes (max 2 allowed).']);
   codes.forEach(c=>{if(!(Number(c) in TTOC)&&c!=='000')findings.push(['bad','W2-14B-004','Unknown TTOC "'+c+'".']);});
-  if(nq&&!codes.includes('000'))findings.push(['bad','W2-14B-006','Nonqualifying tips require code 000 in Box 14b.']);
-  const rows=el('csvIn').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).slice(0,3);
-  rows.forEach((ln,i)=>{
-    const p=ln.split(',').map(s=>s.trim());if(p.length<8)return;
-    const [id,w,ttV,tpV,b14,taV,taDt,b12n]=[p[0],+p[1],+p[2],+p[3],p[4],+p[5],p[6],+p[7]];
+  if(fx.nonQual&&!codes.includes('000'))findings.push(['bad','W2-14B-006','Nonqualifying tips require code 000 in Box 14b.']);
+  fx.csv.forEach(ln=>{
+    const p=ln.split(','),[id,w,ttV,tpV,b14,taV,taDt,b12n]=[p[0],+p[1],+p[2],+p[3],p[4],+p[5],p[6],+p[7]];
     if(ttV>12500)findings.push(['warn','W2-TT-001',id+': Code TT '+usd(ttV)+' > $12,500 Single cap (MFJ $25,000).']);
     if(taV>0&&taDt&&taDt<'2026-07-04')findings.push(['bad','W2-TA-001',id+': Code TA date '+taDt+' < 2026-07-04.']);
     if(taV>2500)findings.push(['bad','W2-TA-002',id+': Code TA '+usd(taV)+' > $2,500 employer cap.']);
@@ -268,60 +108,13 @@ function run(){
     const bc=b14?b14.split(';').filter(Boolean):[];
     if(bc.length>2)findings.push(['bad','W2-14B-003',id+': '+bc.length+' Box 14b codes exceed max 2.']);
   });
-  let h='<p><strong>FLSA 0.5x Code TT:</strong> <span class="ok">'+usd(tt)+'</span> (Recalc rate '+usd(regRate)+'/hr · 1.5x ref '+usd(ref15)+') · <strong>Box 14b:</strong> '+codes.map(c=>esc(c)+' ('+esc(TTOC[Number(c)]||'Unknown')+')').join(', ')+'</p>';
+  let h='<p><strong>FLSA 0.5x Code TT:</strong> <span class="ok">'+usd(tt)+'</span> (Recalc rate '+usd(regRate)+'/hr · 1.5x ref '+usd(ref15)+') · <strong>Box 14b:</strong> '+codes.map(c=>esc(c)+' ('+esc(TTOC[Number(c)]||'TTOC')+')').join(', ')+'</p>';
   if(!findings.length)h+='<p class="ok">PASS: 0 OBBBA W-2 / TTOC discrepancies.</p>';
-  else{h+='<table><tr><th>Rule</th><th>Detail</th></tr>';findings.forEach(f=>h+='<tr><td><code>'+esc(f[1])+'</code></td><td class="'+f[0]+'">'+esc(f[2])+'</td></tr>');h+='</table>';}
+  else{h+='<div class="table-wrap"><table class="resp-table"><thead><tr><th scope="col">Rule</th><th scope="col">Detail</th></tr></thead><tbody>';findings.forEach(f=>h+='<tr><td data-label="Rule"><code>'+esc(f[1])+'</code></td><td data-label="Detail" class="'+f[0]+'">'+esc(f[2])+'</td></tr>');h+='</tbody></table></div>';}
   el('out').innerHTML=h;
 }
-el('brokenBtn').onclick=()=>{el('hrs').value=50;el('rate').value=20;el('ndb').value=100;el('grossOt').value=330;el('exempt').value='0';el('b14b').value='101, 102';el('tpAmt').value=8500;el('svcAmt').value=500;el('nonQual').value='1';run();};
-el('okBtn').onclick=()=>{el('hrs').value=50;el('rate').value=20;el('ndb').value=100;el('grossOt').value=110;el('exempt').value='0';el('b14b').value='101, 102';el('tpAmt').value=8000;el('svcAmt').value=0;el('nonQual').value='0';el('csvIn').value='EMP-101,64200,4850,0,,2000,2026-08-15,3';run();};
-el('runBtn').onclick=run;
-el('clearBtn').onclick=()=>{el('csvIn').value='';el('out').innerHTML='<pre>Cleared.</pre>';};
-})();
-
-(function(){
-  const outEl = document.getElementById('out');
-  if (!outEl) return;
-  function upgradeTables() {
-    outEl.querySelectorAll('table').forEach(tbl => {
-      if (tbl.dataset.upgraded === '1') return;
-      tbl.dataset.upgraded = '1';
-      tbl.classList.add('resp-table');
-      let headers = [];
-      const firstRow = tbl.querySelector('tr');
-      if (firstRow && firstRow.querySelectorAll('th').length) {
-        headers = Array.from(firstRow.querySelectorAll('th')).map(th => {
-          th.setAttribute('scope', 'col');
-          return th.textContent.trim();
-        });
-        if (!tbl.querySelector('thead')) {
-          const thead = document.createElement('thead');
-          const tbody = tbl.querySelector('tbody') || document.createElement('tbody');
-          const allRows = Array.from(tbl.querySelectorAll('tr'));
-          thead.appendChild(allRows[0]);
-          allRows.slice(1).forEach(r => tbody.appendChild(r));
-          tbl.innerHTML = '';
-          tbl.appendChild(thead);
-          tbl.appendChild(tbody);
-        }
-      }
-      tbl.querySelectorAll('tbody tr').forEach(tr => {
-        Array.from(tr.children).forEach((td, idx) => {
-          if (td.tagName === 'TD' && headers[idx] && !td.hasAttribute('data-label')) {
-            td.setAttribute('data-label', headers[idx]);
-          }
-        });
-      });
-      if (!tbl.parentElement || !tbl.parentElement.classList.contains('table-wrap')) {
-        const wrap = document.createElement('div');
-        wrap.className = 'table-wrap';
-        tbl.parentNode.insertBefore(wrap, tbl);
-        wrap.appendChild(tbl);
-      }
-    });
-  }
-  new MutationObserver(upgradeTables).observe(outEl, { childList: true, subtree: true });
-  upgradeTables();
+el('s1Btn').onclick=()=>run('s1');el('s2Btn').onclick=()=>run('s2');el('s3Btn').onclick=()=>run('s3');
+run('s1');
 })();
 </script>
 </body>

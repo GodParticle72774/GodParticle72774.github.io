@@ -18,15 +18,16 @@
       badgeClass: "is-error",
       scope: "Audits SaaS export manifests, Article 23 retention windows, Article 25 notice/transition/retrieval floors, and Article 29 zero-egress billing SKUs ahead of the January 12, 2027 switching cliff.",
       playground: { label: "Open Zero-Egress Playground", url: "/playgrounds/eu-data-act-jan12-2027.html" },
+      basicLink: { label: "Buy Basic ($7.99)", url: "https://checkout.godparticle.dev/go/payhip/8UWlJ" },
+      proLink: { label: "Buy Pro ($14.99)", url: "https://checkout.godparticle.dev/go/payhip/nIH1d" },
       links: [
-        { label: "Buy Offline Pack ($19 Payhip)", url: "https://payhip.com/b/nIH1d", primary: true },
-        { label: "Agensi ($19 MoR)", url: "https://www.agensi.io/skills/eu-data-act-cloud-switching-auditor-eu-2023-2854" },
+        { label: "Agensi ($15 MoR)", url: "https://checkout.godparticle.dev/go/agensi/eu-data-act-cloud-switching-auditor-eu-2023-2854" },
         { label: "PyPI MCP 1.0.1", url: "https://pypi.org/project/eu-data-act-jan12-switching-airlock/1.0.1/" },
         { label: "Glama Directory", url: "https://glama.ai/mcp/servers/GodParticle72774/eu-data-act-jan12-switching-airlock" },
         { label: "TensorBlock", url: "https://www.tensorblock.co/mcp/servers/github-godparticle72774-eu-data-act-jan12-switching-airlock-b0a1fc79" },
-        { label: "Pro Pass ($149 · 10 Packs)", url: "https://payhip.com/b/kwZar" }
+        { label: "Pro Pass ($59 · 10 Packs)", url: "https://checkout.godparticle.dev/go/payhip/kwZar" }
       ],
-      snippetLabel: "Offline Python stdlib CLI (after $19 download)",
+      snippetLabel: "Offline Python stdlib CLI (Basic $7.99 / Pro $14.99)",
       snippet: "python eu_data_act_auditor.py --manifest export_manifest.json --billing skus.csv --sarif out.sarif",
       guarantee: "100% Deterministic · Zero Runtime LLM · Offline Python 3.10+ Stdlib"
     },
@@ -37,14 +38,16 @@
       badgeClass: "is-tertiary",
       scope: "Inspects PEM X.509 certificate chains for Chrome 164's distrust of CA:TRUE root and intermediate CAs using ECDSA P-256 while confirming CA:FALSE leaf exemptions and 100-day/47-day TLS validity limits.",
       playground: { label: "Open Zero-Egress Playground", url: "/playgrounds/chrome-p256-chain.html" },
+      basicLink: { label: "TLS Basic ($6.99)", url: "https://checkout.godparticle.dev/go/payhip/5Vd0g" },
+      proLink: { label: "P-256 Pro ($12.99)", url: "https://checkout.godparticle.dev/go/payhip/AL5PS" },
       links: [
-        { label: "Agensi ($19 MoR)", url: "https://www.agensi.io/skills/chrome-164-p-256-ca-gate", primary: true },
-        { label: "Payhip ($19)", url: "https://payhip.com/b/AL5PS" },
+        { label: "Agensi ($9 MoR)", url: "https://checkout.godparticle.dev/go/agensi/chrome-164-p-256-ca-gate" },
+        { label: "TLS 100d Pro ($12.99)", url: "https://checkout.godparticle.dev/go/payhip/tSJU2" },
         { label: "cert-airlock-100 PyPI", url: "https://pypi.org/project/cert-airlock-100/1.2.0/" }
       ],
-      snippetLabel: "Run via uvx (PEP 740 attested MCP server)",
-      snippet: "uvx cert-airlock-100==1.2.0 --check-chrome-p256 fullchain.pem",
-      guarantee: "100% Deterministic · Zero Runtime LLM · PEP 740 + Offline Pack"
+      snippetLabel: "Offline Python stdlib CLI (after offline pack download)",
+      snippet: "python chrome_p256_ca_gate.py --chain fullchain.pem --sarif out.sarif",
+      guarantee: "100% Deterministic · Zero Runtime LLM · Offline Pack"
     },
     "roth-catchup": {
       id: "roth-catchup",
@@ -53,12 +56,14 @@
       badgeClass: "is-primary",
       scope: "Evaluates payroll rows against IRS Notice 2026-66 & T.D. 10033: prior-year 2026 Box 3 FICA wages over $155,000, $25,500 deferral cap, $8,500 age 50+ catch-up, $11,750 ages 60–63 super catch-up, and $250 de minimis.",
       playground: { label: "Open Zero-Egress Playground", url: "/playgrounds/roth-catchup-2027.html" },
+      basicLink: { label: "Buy Basic ($7.99)", url: "https://checkout.godparticle.dev/go/payhip/zt9Jv" },
+      proLink: { label: "Buy Pro ($14.99)", url: "https://checkout.godparticle.dev/go/payhip/YjcMb" },
       links: [
-        { label: "Polar Pro ($49 MoR)", url: "https://buy.polar.sh/polar_cl_gsz9TMlxqXOV3wIUFpUNJKu8BcwPqm9dpYkft0GjCxO", primary: true },
-        { label: "ec01-1099-mcp PyPI", url: "https://pypi.org/project/ec01-1099-mcp/1.3.0/" }
+        { label: "Agensi ($14 MoR)", url: "https://checkout.godparticle.dev/go/agensi/irs-2027-1099-iris-1099-da-migration-pack" },
+        { label: "Polar Pro ($49 MoR)", url: "https://buy.polar.sh/polar_cl_gsz9TMlxqXOV3wIUFpUNJKu8BcwPqm9dpYkft0GjCxO" }
       ],
-      snippetLabel: "Run via uvx (ec01-1099-mcp 1.3.0)",
-      snippet: "uvx ec01-1099-mcp==1.3.0",
+      snippetLabel: "Offline Python stdlib CLI (Basic $7.99 / Pro $14.99)",
+      snippet: "python irs_1099_roth_audit.py --payroll payroll.csv --sarif out.sarif",
       guarantee: "100% Deterministic · Zero Runtime LLM · IRS Notice 2026-66"
     },
     "gha-npm-oidc": {
@@ -68,13 +73,15 @@
       badgeClass: "is-tertiary",
       scope: "Scans workflow YAML for Jan 5 non-expiring token rules, Feb 1 OAuth # redirect bans, Feb 28 npm OIDC Trusted Publishing cutover, 40-char commit SHA pins, and Apr 1 ubuntu-22.04 retirement.",
       playground: { label: "Open Zero-Egress Playground", url: "/playgrounds/gha-npm-oidc-2027.html" },
+      basicLink: { label: "Buy Basic ($6.99)", url: "https://checkout.godparticle.dev/go/payhip/wvj8E" },
+      proLink: { label: "Buy Pro ($12.99)", url: "https://checkout.godparticle.dev/go/payhip/6WOwU" },
       links: [
-        { label: "FleetGuard Agensi ($19)", url: "https://www.agensi.io/skills/gha-fleetguard-2027-ci-sunset-pack", primary: true },
-        { label: "FleetGuard Payhip ($19)", url: "https://payhip.com/b/6WOwU" },
-        { label: "Q1 Auth Payhip ($19)", url: "https://payhip.com/b/dGDzJ" }
+        { label: "FleetGuard Agensi ($9)", url: "https://checkout.godparticle.dev/go/agensi/gha-fleetguard-2027-ci-sunset-pack" },
+        { label: "Q1 Auth Pro ($11.99)", url: "https://checkout.godparticle.dev/go/payhip/dGDzJ" },
+        { label: "Q1 Auth Agensi ($9)", url: "https://checkout.godparticle.dev/go/agensi/gha-q1-auth-cutover-2027-pack" }
       ],
-      snippetLabel: "Run via uvx (gha-fleetguard-2027 1.0.0)",
-      snippet: "uvx gha-fleetguard-2027==1.0.0",
+      snippetLabel: "Offline Python stdlib CLI (Basic $6.99 / Pro $12.99)",
+      snippet: "python gha_fleetguard_audit.py --workflows .github/workflows --sarif out.sarif",
       guarantee: "100% Deterministic · Zero Runtime LLM · SARIF 2.1.0 Ready"
     },
     "ifrs18-esef": {
@@ -84,13 +91,14 @@
       badgeClass: "is-primary",
       scope: "Audits Operating, Investing, and Financing P&L categories, exact integer-cent mandatory subtotals, Management-defined Performance Measures (MPMs), and ESEF iXBRL tagging effective Jan 1, 2027.",
       playground: { label: "Open Zero-Egress Playground", url: "/playgrounds/ifrs18-esef-2027.html" },
+      basicLink: { label: "Buy Basic ($7.99)", url: "https://checkout.godparticle.dev/go/payhip/ETt6F" },
+      proLink: { label: "Buy Pro ($14.99)", url: "https://checkout.godparticle.dev/go/payhip/5i6Lx" },
       links: [
-        { label: "Agensi ($19 MoR)", url: "https://www.agensi.io/skills/ifrs-18-and-esef-2027-validator-pack", primary: true },
-        { label: "SkillHQ ($19 MoR)", url: "https://skillhq.dev/skills/godparticle72774/ifrs18-esef-2027-validator-pack" },
-        { label: "Payhip ($19)", url: "https://payhip.com/b/5i6Lx" }
+        { label: "Agensi ($14 MoR)", url: "https://checkout.godparticle.dev/go/agensi/ifrs-18-and-esef-2027-validator-pack" },
+        { label: "SkillHQ MoR", url: "https://skillhq.dev/skills/godparticle72774/ifrs18-esef-2027-validator-pack" }
       ],
-      snippetLabel: "Run via uvx (ifrs18-esef-validator 1.0.0)",
-      snippet: "uvx ifrs18-esef-validator==1.0.0",
+      snippetLabel: "Offline Python stdlib CLI (Basic $7.99 / Pro $14.99)",
+      snippet: "python ifrs18_esef_validator.py --pnl statement.json --sarif out.sarif",
       guarantee: "100% Deterministic · Zero Runtime LLM · Integer-Cent Math"
     },
     "eu-einvoice": {
@@ -100,13 +108,14 @@
       badgeClass: "is-primary",
       scope: "Verifies EN 16931 UBL/CII XML arithmetic and national mandates across Germany Wave 2 (> EUR 800k turnover), Poland KSeF FA(3) Mod-11 NIP tax IDs, and Slovakia Peppol 2027 profiles.",
       playground: { label: "Open Zero-Egress Playground", url: "/playgrounds/eu-einvoice-2027.html" },
+      basicLink: { label: "Buy Basic ($7.99)", url: "https://checkout.godparticle.dev/go/payhip/diQCA" },
+      proLink: { label: "Buy Pro ($14.99)", url: "https://checkout.godparticle.dev/go/payhip/zkQU7" },
       links: [
-        { label: "Polar Pro ($49 MoR)", url: "https://buy.polar.sh/polar_cl_40m79tpISG59gkVHzXe90THQ1tIhiUhAtGfvm476Kk8", primary: true },
-        { label: "Agensi ($19)", url: "https://www.agensi.io/skills/germany-2027-xrechnung-zugferd-en-16931-pack" },
-        { label: "Payhip ($19)", url: "https://payhip.com/b/zkQU7" }
+        { label: "Agensi ($14 MoR)", url: "https://checkout.godparticle.dev/go/agensi/germany-2027-xrechnung-zugferd-en-16931-pack" },
+        { label: "Polar Pro ($49 MoR)", url: "https://buy.polar.sh/polar_cl_40m79tpISG59gkVHzXe90THQ1tIhiUhAtGfvm476Kk8" }
       ],
-      snippetLabel: "Run via uvx (gp-einvoice-mcp 1.1.0)",
-      snippet: "uvx gp-einvoice-mcp==1.1.0",
+      snippetLabel: "Offline Python stdlib CLI (Basic $7.99 / Pro $14.99)",
+      snippet: "python einvoice_2027_audit.py --input invoice.xml --sarif out.sarif",
       guarantee: "100% Deterministic · Zero Runtime LLM · Hardened defusedxml"
     },
     "eu-battery": {
@@ -117,12 +126,12 @@
       scope: "Validates Regulation (EU) 2023/1542 JSON-LD battery passports, 3-tier access-group field isolation, Article 7 lifecycle carbon-footprint tie-outs, and GS1 GTIN-14 Mod-10 check digits.",
       playground: { label: "Open Zero-Egress Playground", url: "/playgrounds/eu-battery-passport-2027.html" },
       links: [
-        { label: "Agensi ($19 MoR)", url: "https://www.agensi.io/skills/eu-battery-passport-2027-auditor", primary: true },
-        { label: "SkillHQ ($19 MoR)", url: "https://skillhq.dev/skills/godparticle72774/eu-battery-passport-2027-pack" },
-        { label: "Payhip ($19)", url: "https://payhip.com/b/Gcho7" }
+        { label: "Buy Pro ($14.99 Payhip)", url: "https://checkout.godparticle.dev/go/payhip/Gcho7", primary: true },
+        { label: "Agensi ($14 MoR)", url: "https://checkout.godparticle.dev/go/agensi/eu-battery-passport-2027-auditor" },
+        { label: "SkillHQ MoR", url: "https://skillhq.dev/skills/godparticle72774/eu-battery-passport-2027-pack" }
       ],
-      snippetLabel: "Run via uvx (eu-battery-passport-2027 1.0.0)",
-      snippet: "uvx eu-battery-passport-2027==1.0.0",
+      snippetLabel: "Offline Python stdlib CLI (Pro Workpaper $14.99)",
+      snippet: "python battery_passport_audit.py --passport passport.jsonld --tier public",
       guarantee: "100% Deterministic · Zero Runtime LLM · Reg. (EU) 2023/1542"
     },
     "shopify-token": {
@@ -132,13 +141,14 @@
       badgeClass: "is-tertiary",
       scope: "Checks shopify.app.toml, Prisma/SQL session tables, and API calls for Jan 1 / Apr 1, 2027 public-app offline OAuth token refresh rotation and legacy REST/ScriptTag removals.",
       playground: { label: "Open Zero-Egress Playground", url: "/playgrounds/shopify-expiring-token-audit.html" },
+      basicLink: { label: "Buy Basic ($6.99)", url: "https://checkout.godparticle.dev/go/payhip/2rody" },
+      proLink: { label: "Buy Pro ($11.99)", url: "https://checkout.godparticle.dev/go/payhip/zHTy0" },
       links: [
-        { label: "Agensi ($19 MoR)", url: "https://www.agensi.io/skills/shopify-expiring-token-audit", primary: true },
-        { label: "Payhip ($19)", url: "https://payhip.com/b/zHTy0" },
-        { label: "ShopGuard Offline ($29)", url: "https://payhip.com/b/ewL8t" }
+        { label: "Agensi ($9 MoR)", url: "https://checkout.godparticle.dev/go/agensi/shopify-expiring-token-audit" },
+        { label: "ShopGuard Pro ($14.99)", url: "https://checkout.godparticle.dev/go/payhip/ewL8t" }
       ],
-      snippetLabel: "Run ShopGuard CLI offline",
-      snippet: "npx shopguard-cli@1.2.0 --scan . --sarif shopguard.sarif",
+      snippetLabel: "Offline ShopGuard CLI (Basic $6.99 / Pro $11.99)",
+      snippet: "python shopguard_audit.py --root . --sarif shopguard.sarif",
       guarantee: "100% Deterministic · Zero Runtime LLM · Offline AST Scan"
     },
     "google-cse": {
@@ -149,10 +159,10 @@
       scope: "Detects retiring Google Custom Search JSON API calls (build('customsearch'), .cse().list()), LangChain/LlamaIndex wrappers, full-web cse.js embeds, and retired Bing Search v7.0 URLs.",
       playground: { label: "Open Zero-Egress Playground", url: "/playgrounds/google-cse-shutdown-2027.html" },
       links: [
-        { label: "Agensi ($19 MoR)", url: "https://www.agensi.io/skills/google-cse-shutdown-2027-pack", primary: true },
-        { label: "Payhip ($19)", url: "https://payhip.com/b/JV94h" }
+        { label: "Buy Pro ($11.99 Payhip)", url: "https://checkout.godparticle.dev/go/payhip/JV94h", primary: true },
+        { label: "Agensi ($8 MoR)", url: "https://checkout.godparticle.dev/go/agensi/google-cse-shutdown-2027-pack" }
       ],
-      snippetLabel: "Offline Python stdlib repository audit",
+      snippetLabel: "Offline Python stdlib repository audit (Pro $11.99)",
       snippet: "python google_cse_shutdown_audit.py --root . --sarif cse-audit.sarif",
       guarantee: "100% Deterministic · Zero Runtime LLM · SARIF 2.1.0 Output"
     },
@@ -164,10 +174,10 @@
       scope: "Quantifies non-migratable PayPal subscription revenue, post-cutoff annual license keys, and exact 24-month cent-level fees comparing Stripe Managed Payments against Polar & Paddle.",
       playground: { label: "Open Zero-Egress Calculator", url: "/playgrounds/ls-shutdown-tco-2027.html" },
       links: [
-        { label: "Payhip ($19)", url: "https://payhip.com/b/hB923", primary: true },
+        { label: "Buy Pro ($11.99 Payhip)", url: "https://checkout.godparticle.dev/go/payhip/hB923", primary: true },
         { label: "Polar Docs", url: "https://docs.polar.sh" }
       ],
-      snippetLabel: "Offline Python TCO batch modeler",
+      snippetLabel: "Offline Python TCO batch modeler (Pro $11.99)",
       snippet: "python ls_shutdown_tco.py --subscriptions export.csv --horizon-months 24",
       guarantee: "100% Deterministic · Zero Runtime LLM · Exact Cent Ledger"
     },
@@ -179,12 +189,11 @@
       scope: "Separates qualified FLSA 0.5x overtime premiums (Box 12 Code TT) from 1.5x gross pay, and checks Code TP voluntary tips against all 71 Treasury Tipped Occupation Codes (Box 14b), Code TA, and Copy A limits.",
       playground: { label: "Open Zero-Egress Playground", url: "/playgrounds/w2-obbba-2027.html" },
       links: [
-        { label: "Polar Pro ($49 MoR)", url: "https://buy.polar.sh/polar_cl_OKqtpKZTQT5T0zOWenEMhztfdBYkpKKdfVqDt41tbuN", primary: true },
-        { label: "Payhip ($19)", url: "https://payhip.com/b/vWJuR" },
-        { label: "w2-obbba-mcp PyPI", url: "https://pypi.org/project/w2-obbba-mcp/1.0.1/" }
+        { label: "Buy Pro ($14.99 Payhip)", url: "https://checkout.godparticle.dev/go/payhip/vWJuR", primary: true },
+        { label: "Polar Pro ($49 MoR)", url: "https://buy.polar.sh/polar_cl_OKqtpKZTQT5T0zOWenEMhztfdBYkpKKdfVqDt41tbuN" }
       ],
-      snippetLabel: "Run via uvx (w2-obbba-mcp 1.0.1)",
-      snippet: "uvx w2-obbba-mcp==1.0.1",
+      snippetLabel: "Offline Python stdlib CLI (Pro Workpaper $14.99)",
+      snippet: "python w2_obbba_audit.py --payroll w2_batch.csv --sarif out.sarif",
       guarantee: "100% Deterministic · Zero Runtime LLM · TD 10044 Compliant"
     },
     "irs-iris": {
@@ -194,13 +203,14 @@
       badgeClass: "is-primary",
       scope: "Splits 1099 payee CSVs into header-repeating 100-row IRS IRIS upload files, excludes 1099-K payment card rows, flags reportable corporate medical/attorney payments, and routes state XML vs. Pub 1220 portals.",
       playground: { label: "Open Zero-Egress Splitter", url: "/playgrounds/irs-iris-100row-splitter-2027.html" },
+      basicLink: { label: "Buy Basic ($7.99)", url: "https://checkout.godparticle.dev/go/payhip/zt9Jv" },
+      proLink: { label: "Buy Pro ($14.99)", url: "https://checkout.godparticle.dev/go/payhip/YjcMb" },
       links: [
-        { label: "Agensi ($19 MoR)", url: "https://www.agensi.io/skills/irs-2027-1099-iris-1099-da-migration-pack", primary: true },
-        { label: "SkillHQ ($19 MoR)", url: "https://skillhq.dev/skills/godparticle72774/irs-2027-1099-iris-da-migration-pack" },
-        { label: "Payhip ($19)", url: "https://payhip.com/b/YjcMb" }
+        { label: "Agensi ($14 MoR)", url: "https://checkout.godparticle.dev/go/agensi/irs-2027-1099-iris-1099-da-migration-pack" },
+        { label: "SkillHQ MoR", url: "https://skillhq.dev/skills/godparticle72774/irs-2027-1099-iris-da-migration-pack" }
       ],
-      snippetLabel: "Run via uvx (ec01-1099-mcp 1.3.0)",
-      snippet: "uvx ec01-1099-mcp==1.3.0",
+      snippetLabel: "Offline Python stdlib CLI (Basic $7.99 / Pro $14.99)",
+      snippet: "python irs_iris_splitter.py --csv payees.csv --chunk-size 100 --sarif out.sarif",
       guarantee: "100% Deterministic · Zero Runtime LLM · 51-Jurisdiction Matrix"
     },
     "m365-smtp": {
@@ -211,10 +221,10 @@
       scope: "Classifies Exchange Online 90-day SMTP AUTH telemetry into XOAUTH2, Direct Send, certificate connectors, or the 50-mailbox temporary cap—plus Feb 1 SMS/Voice MFA and Apr 1 EWS retirement checks.",
       playground: { label: "Open Zero-Egress Auditor", url: "/playgrounds/m365-smtp-basic-auth-2027.html" },
       links: [
-        { label: "Payhip ($19)", url: "https://payhip.com/b/zX5iC", primary: true },
+        { label: "Buy Pro ($11.99 Payhip)", url: "https://checkout.godparticle.dev/go/payhip/zX5iC", primary: true },
         { label: "Microsoft Learn Exchange", url: "https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/deprecation-of-basic-authentication-exchange-online" }
       ],
-      snippetLabel: "Offline Exchange telemetry classifier",
+      snippetLabel: "Offline Exchange telemetry classifier (Pro $11.99)",
       snippet: "python m365_smtp_basic_auth_audit.py --csv smtp_auth_90d.csv --out report.json",
       guarantee: "100% Deterministic · Zero Runtime LLM · Zero Tenant Credentials"
     },
@@ -226,10 +236,10 @@
       scope: "Audits source code, .env files, and exported n8n workflows for Jan/Feb 2027 removals: NYT API, OpenAI tts-1 / gpt-4o / gpt-4.1 / gpt-realtime / whisper-1, Meta Graph v21.0, claude-opus-4-5, and Atlassian Connect.",
       playground: { label: "Open Zero-Egress Auditor", url: "/playgrounds/ai-model-sunset-2027.html" },
       links: [
-        { label: "Payhip ($19)", url: "https://payhip.com/b/luB5o", primary: true },
+        { label: "Buy Pro ($11.99 Payhip)", url: "https://checkout.godparticle.dev/go/payhip/luB5o", primary: true },
         { label: "OpenAI Deprecations", url: "https://platform.openai.com/docs/deprecations" }
       ],
-      snippetLabel: "Offline AST & workflow scanner",
+      snippetLabel: "Offline AST & workflow scanner (Pro $11.99)",
       snippet: "python ai_model_sunset_audit.py --root . --n8n workflows/ --sarif sunsets.sarif",
       guarantee: "100% Deterministic · Zero Runtime LLM · Zero Code Upload"
     },
@@ -245,8 +255,8 @@
         { label: "EC-01 1099 Preview", url: "/playgrounds/ec01/" },
         { label: "1099-NEC Guide", url: "/1099-nec/" }
       ],
-      snippetLabel: "Install shared statutory core engines",
-      snippet: "pip install gp-agent-chassis==1.0.1 w2-obbba-2026==1.0.1 irs-1099-2026==1.0.0",
+      snippetLabel: "Offline Pack Storefront",
+      snippet: "https://payhip.com/GodParticle",
       guarantee: "100% Deterministic · connect-src 'none' · Zero Analytics"
     },
     "m2m-x402": {
@@ -272,13 +282,14 @@
       badgeClass: "is-success",
       scope: "CA/B SC-081v3 100-day/47-day TLS certificate lifecycles, ACME ARI windows, CycloneDX 1.6 CBOM generation, BIMI SVG checks, Kubernetes/Terraform manifests, and Chrome 164 P-256 CA chain audits.",
       playground: { label: "Open TLS Chain Playground", url: "/playgrounds/chrome-p256-chain.html" },
+      basicLink: { label: "Buy Basic ($6.99)", url: "https://checkout.godparticle.dev/go/payhip/5Vd0g" },
+      proLink: { label: "Buy Pro ($12.99)", url: "https://checkout.godparticle.dev/go/payhip/tSJU2" },
       links: [
-        { label: "PyPI 1.2.0 (PEP 740)", url: "https://pypi.org/project/cert-airlock-100/1.2.0/", primary: true },
-        { label: "Signed .mcpb Release", url: "https://github.com/GodParticle72774/cert-airlock-100/releases/tag/v1.2.0" },
-        { label: "SC-081 Agensi ($19)", url: "https://www.agensi.io/skills/ca-b-sc-081-100-day-tls-acme-ari-pack" }
+        { label: "Agensi ($9 MoR)", url: "https://checkout.godparticle.dev/go/agensi/ca-b-sc-081-100-day-tls-acme-ari-pack" },
+        { label: "PyPI 1.2.0 (PEP 740)", url: "https://pypi.org/project/cert-airlock-100/1.2.0/" }
       ],
-      snippetLabel: "Run or install via uvx / pip",
-      snippet: "uvx cert-airlock-100==1.2.0",
+      snippetLabel: "Offline Python stdlib CLI (Basic $6.99 / Pro $12.99)",
+      snippet: "python cert_airlock_audit.py --pem fullchain.pem --sarif out.sarif",
       guarantee: "100% Deterministic · PEP 740 Attested · 13 Stdio/HTTP Tools"
     },
     "gp-einvoice-mcp": {
@@ -288,13 +299,14 @@
       badgeClass: "is-success",
       scope: "EN 16931 invoice arithmetic, Germany XRechnung 3.0.2 & ZUGFeRD Wave 2, Poland KSeF FA(3) hardened defusedxml parsing, and Slovakia Peppol 2027 preflight validation.",
       playground: { label: "Open E-Invoice Playground", url: "/playgrounds/eu-einvoice-2027.html" },
+      basicLink: { label: "Buy Basic ($7.99)", url: "https://checkout.godparticle.dev/go/payhip/diQCA" },
+      proLink: { label: "Buy Pro ($14.99)", url: "https://checkout.godparticle.dev/go/payhip/zkQU7" },
       links: [
-        { label: "PyPI 1.1.0 (PEP 740)", url: "https://pypi.org/project/gp-einvoice-mcp/1.1.0/", primary: true },
-        { label: "Signed .mcpb Release", url: "https://github.com/GodParticle72774/gp-einvoice-mcp/releases/tag/v1.1.0" },
+        { label: "Agensi ($14 MoR)", url: "https://checkout.godparticle.dev/go/agensi/germany-2027-xrechnung-zugferd-en-16931-pack" },
         { label: "Polar Pro ($49 MoR)", url: "https://buy.polar.sh/polar_cl_40m79tpISG59gkVHzXe90THQ1tIhiUhAtGfvm476Kk8" }
       ],
-      snippetLabel: "Run or install via uvx / pip",
-      snippet: "uvx gp-einvoice-mcp==1.1.0",
+      snippetLabel: "Offline Python stdlib CLI (Basic $7.99 / Pro $14.99)",
+      snippet: "python einvoice_2027_audit.py --input invoice.xml --sarif out.sarif",
       guarantee: "100% Deterministic · PEP 740 Attested · defusedxml Hardened"
     },
     "ec01-1099-mcp": {
@@ -304,13 +316,14 @@
       badgeClass: "is-success",
       scope: "TY 2026 1099-NEC/K state threshold gaps, Missouri RSMo 143.591 direct-filing checks, IRS IRIS CSV preflight, 2027 state PFML rates, and IRS Notice 2026-66 Roth catch-up audits.",
       playground: { label: "Open Roth 2027 Playground", url: "/playgrounds/roth-catchup-2027.html" },
+      basicLink: { label: "Buy Basic ($7.99)", url: "https://checkout.godparticle.dev/go/payhip/zt9Jv" },
+      proLink: { label: "Buy Pro ($14.99)", url: "https://checkout.godparticle.dev/go/payhip/YjcMb" },
       links: [
-        { label: "PyPI 1.3.0 (PEP 740)", url: "https://pypi.org/project/ec01-1099-mcp/1.3.0/", primary: true },
-        { label: "Signed .mcpb Release", url: "https://github.com/GodParticle72774/ec01-1099-mcp/releases/tag/v1.3.0" },
+        { label: "Agensi ($14 MoR)", url: "https://checkout.godparticle.dev/go/agensi/irs-2027-1099-iris-1099-da-migration-pack" },
         { label: "Polar 51-State ($49)", url: "https://buy.polar.sh/polar_cl_gsz9TMlxqXOV3wIUFpUNJKu8BcwPqm9dpYkft0GjCxO" }
       ],
-      snippetLabel: "Run or install via uvx / pip",
-      snippet: "uvx ec01-1099-mcp==1.3.0",
+      snippetLabel: "Offline Python stdlib CLI (Basic $7.99 / Pro $14.99)",
+      snippet: "python ec01_1099_audit.py --csv contractors.csv --sarif out.sarif",
       guarantee: "100% Deterministic · PEP 740 Attested · 15 Statutory Tools"
     },
     "w2-obbba-mcp": {
@@ -321,12 +334,12 @@
       scope: "TY 2026 Form W-2 / W-3 OBBBA Code TT qualified FLSA overtime, Box 14b Treasury Tipped Occupation Codes, Code TP tips, and Code TA employer contribution preflight.",
       playground: { label: "Open W-2 OBBBA Playground", url: "/playgrounds/w2-obbba-2027.html" },
       links: [
-        { label: "PyPI 1.0.1 (PEP 740)", url: "https://pypi.org/project/w2-obbba-mcp/1.0.1/", primary: true },
-        { label: "Signed .mcpb Release", url: "https://github.com/GodParticle72774/w2-obbba-mcp/releases/tag/v1.0.1" },
+        { label: "Buy Pro ($14.99 Payhip)", url: "https://checkout.godparticle.dev/go/payhip/vWJuR", primary: true },
+        { label: "Agensi 5-Pack ($39)", url: "https://checkout.godparticle.dev/go/agensi/godparticle-2027-us-eu-compliance-5-pack-bundle" },
         { label: "Polar Pro ($49 MoR)", url: "https://buy.polar.sh/polar_cl_OKqtpKZTQT5T0zOWenEMhztfdBYkpKKdfVqDt41tbuN" }
       ],
-      snippetLabel: "Run or install via uvx / pip",
-      snippet: "uvx w2-obbba-mcp==1.0.1",
+      snippetLabel: "Offline Python stdlib CLI (Pro Workpaper $14.99)",
+      snippet: "python w2_obbba_audit.py --payroll w2_batch.csv --sarif out.sarif",
       guarantee: "100% Deterministic · PEP 740 Attested · Zero Runtime LLM"
     },
     "ifrs18-mcp": {
@@ -336,13 +349,14 @@
       badgeClass: "is-success",
       scope: "Jan 1, 2027 IFRS 18 Operating, Investing, and Financing P&L subtotals, Management-defined Performance Measure reconciliations, and ESEF iXBRL validation.",
       playground: { label: "Open IFRS 18 Playground", url: "/playgrounds/ifrs18-esef-2027.html" },
+      basicLink: { label: "Buy Basic ($7.99)", url: "https://checkout.godparticle.dev/go/payhip/ETt6F" },
+      proLink: { label: "Buy Pro ($14.99)", url: "https://checkout.godparticle.dev/go/payhip/5i6Lx" },
       links: [
-        { label: "PyPI 1.0.0 (PEP 740)", url: "https://pypi.org/project/ifrs18-esef-validator/1.0.0/", primary: true },
-        { label: "SkillHQ ($19 MoR)", url: "https://skillhq.dev/skills/godparticle72774/ifrs18-esef-2027-validator-pack" },
-        { label: "Agensi ($19 MoR)", url: "https://www.agensi.io/skills/ifrs-18-and-esef-2027-validator-pack" }
+        { label: "SkillHQ MoR", url: "https://skillhq.dev/skills/godparticle72774/ifrs18-esef-2027-validator-pack" },
+        { label: "Agensi ($14 MoR)", url: "https://checkout.godparticle.dev/go/agensi/ifrs-18-and-esef-2027-validator-pack" }
       ],
-      snippetLabel: "Run or install via uvx / pip",
-      snippet: "uvx ifrs18-esef-validator==1.0.0",
+      snippetLabel: "Offline Python stdlib CLI (Basic $7.99 / Pro $14.99)",
+      snippet: "python ifrs18_esef_validator.py --pnl statement.json --sarif out.sarif",
       guarantee: "100% Deterministic · PEP 740 Attested · Zero Runtime LLM"
     },
     "eu-battery-mcp": {
@@ -353,12 +367,12 @@
       scope: "Feb 18, 2027 Regulation (EU) 2023/1542 digital battery passport JSON-LD schema, GS1 Digital Link GTIN-14 check digits, carbon-footprint tie-outs, and recycled-content checks.",
       playground: { label: "Open Battery Playground", url: "/playgrounds/eu-battery-passport-2027.html" },
       links: [
-        { label: "PyPI 1.0.0 (PEP 740)", url: "https://pypi.org/project/eu-battery-passport-2027/1.0.0/", primary: true },
-        { label: "SkillHQ ($19 MoR)", url: "https://skillhq.dev/skills/godparticle72774/eu-battery-passport-2027-pack" },
-        { label: "Agensi ($19 MoR)", url: "https://www.agensi.io/skills/eu-battery-passport-2027-auditor" }
+        { label: "Buy Pro ($14.99 Payhip)", url: "https://checkout.godparticle.dev/go/payhip/Gcho7", primary: true },
+        { label: "SkillHQ MoR", url: "https://skillhq.dev/skills/godparticle72774/eu-battery-passport-2027-pack" },
+        { label: "Agensi ($14 MoR)", url: "https://checkout.godparticle.dev/go/agensi/eu-battery-passport-2027-auditor" }
       ],
-      snippetLabel: "Run or install via uvx / pip",
-      snippet: "uvx eu-battery-passport-2027==1.0.0",
+      snippetLabel: "Offline Python stdlib CLI (Pro Workpaper $14.99)",
+      snippet: "python battery_passport_audit.py --passport passport.jsonld --tier public",
       guarantee: "100% Deterministic · PEP 740 Attested · Zero Runtime LLM"
     },
     "gha-fleetguard-mcp": {
@@ -368,14 +382,15 @@
       badgeClass: "is-success",
       scope: "Apr 1, 2027 ubuntu-22.04 runner retirement, 40-char commit SHA pinning, OIDC least-privilege permissions, and Node 20-to-24 migration checks for GitHub Actions.",
       playground: { label: "Open GHA 2027 Playground", url: "/playgrounds/gha-npm-oidc-2027.html" },
+      basicLink: { label: "Buy Basic ($6.99)", url: "https://checkout.godparticle.dev/go/payhip/wvj8E" },
+      proLink: { label: "Buy Pro ($12.99)", url: "https://checkout.godparticle.dev/go/payhip/6WOwU" },
       links: [
-        { label: "PyPI 1.0.0 (PEP 740)", url: "https://pypi.org/project/gha-fleetguard-2027/1.0.0/", primary: true },
-        { label: "Agensi ($19 MoR)", url: "https://www.agensi.io/skills/gha-fleetguard-2027-ci-sunset-pack" },
-        { label: "Payhip ($19)", url: "https://payhip.com/b/6WOwU" }
+        { label: "Agensi ($9 MoR)", url: "https://checkout.godparticle.dev/go/agensi/gha-fleetguard-2027-ci-sunset-pack" },
+        { label: "PyPI 1.0.0 (PEP 740)", url: "https://pypi.org/project/gha-fleetguard-2027/1.0.0/" }
       ],
-      snippetLabel: "Run or install via uvx / pip",
-      snippet: "uvx gha-fleetguard-2027==1.0.0",
-      guarantee: "100% Deterministic · PEP 740 Attested · .mcpb SHA-256 Verified"
+      snippetLabel: "Offline Python stdlib CLI (Basic $6.99 / Pro $12.99)",
+      snippet: "python gha_fleetguard_audit.py --workflows .github/workflows --sarif out.sarif",
+      guarantee: "100% Deterministic · PEP 740 Attested · SHA-256 Verified"
     },
     "eu-data-act-mcp": {
       id: "eu-data-act-mcp",
@@ -384,16 +399,17 @@
       badgeClass: "is-success",
       scope: "Jan 12, 2027 Regulation (EU) 2023/2854 Chapter VI cloud switching notice, transition, and retrieval floors, Article 23 export manifests, and Article 29 zero-egress billing SKUs.",
       playground: { label: "Open EU Data Act Playground", url: "/playgrounds/eu-data-act-jan12-2027.html" },
+      basicLink: { label: "Buy Basic ($7.99)", url: "https://checkout.godparticle.dev/go/payhip/8UWlJ" },
+      proLink: { label: "Buy Pro ($14.99)", url: "https://checkout.godparticle.dev/go/payhip/nIH1d" },
       links: [
-        { label: "PyPI 1.0.1 (PEP 740)", url: "https://pypi.org/project/eu-data-act-jan12-switching-airlock/1.0.1/", primary: true },
+        { label: "Agensi ($15 MoR)", url: "https://checkout.godparticle.dev/go/agensi/eu-data-act-cloud-switching-auditor-eu-2023-2854" },
         { label: "Glama Directory", url: "https://glama.ai/mcp/servers/GodParticle72774/eu-data-act-jan12-switching-airlock" },
         { label: "TensorBlock", url: "https://www.tensorblock.co/mcp/servers/github-godparticle72774-eu-data-act-jan12-switching-airlock-b0a1fc79" },
-        { label: "Agensi ($19 MoR)", url: "https://www.agensi.io/skills/eu-data-act-cloud-switching-auditor-eu-2023-2854" },
-        { label: "Payhip ($19)", url: "https://payhip.com/b/nIH1d" }
+        { label: "PyPI 1.0.1 (PEP 740)", url: "https://pypi.org/project/eu-data-act-jan12-switching-airlock/1.0.1/" }
       ],
-      snippetLabel: "Run or install via uvx / pip",
-      snippet: "uvx eu-data-act-jan12-switching-airlock==1.0.1",
-      guarantee: "100% Deterministic · PEP 740 Attested · .mcpb SHA-256 Verified"
+      snippetLabel: "Offline Python stdlib CLI (Basic $7.99 / Pro $14.99)",
+      snippet: "python eu_data_act_auditor.py --manifest export_manifest.json --billing skus.csv --sarif out.sarif",
+      guarantee: "100% Deterministic · PEP 740 Attested · SHA-256 Verified"
     },
     "security-packs": {
       id: "security-packs",
@@ -402,12 +418,14 @@
       badgeClass: "is-primary",
       scope: "Standalone pure-stdlib offline Python 3.10+ packs for FedRAMP 20x OSCAL validation, Terraform state secret scanning, Ed25519 receipt binding, and US HTS Chapter 99 tariff checks.",
       links: [
-        { label: "FedRAMP 20x Payhip ($19)", url: "https://payhip.com/b/9mAn3", primary: true },
-        { label: "FedRAMP 20x Agensi ($19)", url: "https://www.agensi.io/skills/fedramp-20x-oscal-validator" },
-        { label: "US HTS Agensi ($19)", url: "https://www.agensi.io/skills/us-hts-chapter-99-tariff-checker" },
-        { label: "Terraform State Payhip ($19)", url: "https://payhip.com/b/qNLJr" },
-        { label: "Terraform State Agensi ($19)", url: "https://www.agensi.io/skills/terraform-state-secret-validator" },
-        { label: "Receipt Binder Agensi ($19)", url: "https://www.agensi.io/skills/gp-receipt-as-product-ed25519-pack" }
+        { label: "FedRAMP Basic ($7.99)", url: "https://checkout.godparticle.dev/go/payhip/HmP78", primary: true },
+        { label: "FedRAMP Pro ($14.99)", url: "https://checkout.godparticle.dev/go/payhip/9mAn3" },
+        { label: "FedRAMP Agensi ($15)", url: "https://checkout.godparticle.dev/go/agensi/fedramp-20x-oscal-validator" },
+        { label: "Terraform Basic ($6.99)", url: "https://checkout.godparticle.dev/go/payhip/Vn5qW" },
+        { label: "Terraform Pro ($12.99)", url: "https://checkout.godparticle.dev/go/payhip/qNLJr" },
+        { label: "US HTS Basic ($7.99)", url: "https://checkout.godparticle.dev/go/payhip/tUTGR" },
+        { label: "US HTS Pro ($14.99)", url: "https://checkout.godparticle.dev/go/payhip/4lIGY" },
+        { label: "Receipt Binder Pro ($11.99)", url: "https://checkout.godparticle.dev/go/payhip/O3ale" }
       ],
       snippetLabel: "Run any offline pack locally",
       snippet: "python -m unittest discover -s tests && python cli.py --help",
@@ -420,12 +438,15 @@
       badgeClass: "is-primary",
       scope: "Pure-stdlib offline Python 3.10+ validators for Google Consent Mode v2 & Chrome MV3, Passkey DBSC & WebAuthn, HMAC webhook replay/payload diffs, Game Release preflight, and Play Billing 8 / Xcode 27 / Gradle 9.",
       links: [
-        { label: "Consent Mode Payhip ($19)", url: "https://payhip.com/b/1MPqj", primary: true },
-        { label: "Passkey DBSC Payhip ($19)", url: "https://payhip.com/b/lD9tr" },
-        { label: "Webhook Diff Payhip ($19)", url: "https://payhip.com/b/7kFR9" },
-        { label: "Game Release Payhip ($19)", url: "https://payhip.com/b/Q3nI4" },
-        { label: "Play Billing 8 Payhip ($19)", url: "https://payhip.com/b/QNWcn" },
-        { label: "Play Billing 8 Agensi ($19)", url: "https://www.agensi.io/skills/play-billing-8-xcode-27-and-gradle-9-validator" }
+        { label: "Consent Mode Pro ($11.99)", url: "https://checkout.godparticle.dev/go/payhip/1MPqj", primary: true },
+        { label: "Passkey DBSC Pro ($11.99)", url: "https://checkout.godparticle.dev/go/payhip/lD9tr" },
+        { label: "Webhook Diff Pro ($11.99)", url: "https://checkout.godparticle.dev/go/payhip/7kFR9" },
+        { label: "Webhook Diff itch.io ($5.99/$11.99)", url: "https://checkout.godparticle.dev/go/itch/webhook-replay-payload-diff-checker" },
+        { label: "Game Release Pro ($11.99)", url: "https://checkout.godparticle.dev/go/payhip/Q3nI4" },
+        { label: "Game Release itch.io ($5.99/$11.99)", url: "https://checkout.godparticle.dev/go/itch/game-release-preflight-airlock" },
+        { label: "Play Billing 8 Pro ($12.99)", url: "https://checkout.godparticle.dev/go/payhip/QNWcn" },
+        { label: "Play Billing 8 itch.io ($6.99/$12.99)", url: "https://checkout.godparticle.dev/go/itch/play-billing-8-xcode-27-gradle-9-store-validator" },
+        { label: "Play Billing 8 Agensi ($9)", url: "https://checkout.godparticle.dev/go/agensi/play-billing-8-xcode-27-and-gradle-9-validator" }
       ],
       snippetLabel: "Run any offline pack locally",
       snippet: "python -m unittest discover -s tests && python cli.py --help",
@@ -438,13 +459,15 @@
       badgeClass: "is-primary",
       scope: "Standalone pure-stdlib offline Python 3.10+ validators for OFX/QFX/MT940 bank statements, manuscript statistical integrity, Zebra ZPL thermal labels, and Windows Autopilot compliance.",
       links: [
-        { label: "BankBridge Payhip ($19)", url: "https://payhip.com/b/AqHmk", primary: true },
-        { label: "BankBridge Agensi ($19)", url: "https://www.agensi.io/skills/bank-statement-ofx-qfx-and-mt940-validator" },
-        { label: "Manuscript Stats Payhip ($19)", url: "https://payhip.com/b/bL5rj" },
-        { label: "Zebra ZPL Payhip ($19)", url: "https://payhip.com/b/VswC8" },
-        { label: "Zebra ZPL Agensi ($19)", url: "https://www.agensi.io/skills/zebra-zpl-label-and-barcode-airlock" },
-        { label: "Windows Autopilot Payhip ($19)", url: "https://payhip.com/b/yMNeo" },
-        { label: "Windows Autopilot Agensi ($19)", url: "https://www.agensi.io/skills/windows-autopilot-and-update-compliance-auditor" }
+        { label: "BankBridge Pro ($14.99)", url: "https://checkout.godparticle.dev/go/payhip/AqHmk", primary: true },
+        { label: "BankBridge Agensi ($14)", url: "https://checkout.godparticle.dev/go/agensi/bank-statement-ofx-qfx-and-mt940-validator" },
+        { label: "Manuscript Stats Pro ($14.99)", url: "https://checkout.godparticle.dev/go/payhip/bL5rj" },
+        { label: "Manuscript Agensi ($14)", url: "https://checkout.godparticle.dev/go/agensi/manuscript-statistical-integrity-auditor" },
+        { label: "Zebra ZPL Pro ($11.99)", url: "https://checkout.godparticle.dev/go/payhip/VswC8" },
+        { label: "Zebra ZPL itch.io ($6.99/$12.99)", url: "https://checkout.godparticle.dev/go/itch/zebra-zpl-label-barcode-airlock" },
+        { label: "Zebra ZPL Agensi ($8)", url: "https://checkout.godparticle.dev/go/agensi/zebra-zpl-label-and-barcode-airlock" },
+        { label: "Windows Autopilot Pro ($12.99)", url: "https://checkout.godparticle.dev/go/payhip/yMNeo" },
+        { label: "Autopilot Agensi ($9)", url: "https://checkout.godparticle.dev/go/agensi/windows-autopilot-and-update-compliance-auditor" }
       ],
       snippetLabel: "Run any offline pack locally",
       snippet: "python -m unittest discover -s tests && python cli.py --help",
@@ -457,11 +480,14 @@
       badgeClass: "is-primary",
       scope: "Standalone pure-stdlib offline Python 3.10+ validators for California AB 853 / C2PA Content Credentials, FLSA 2027 independent contractor audits, CBP Foreign Importer of Record manifests, Grafana 12 AngularJS removal, and MySQL-to-Cloudflare D1 schema migrations.",
       links: [
-        { label: "CA AB 853 & C2PA Payhip ($19)", url: "https://payhip.com/b/YfNSC", primary: true },
-        { label: "FLSA 2027 Auditor Payhip ($19)", url: "https://payhip.com/b/rW6BZ" },
-        { label: "CBP Importer Payhip ($19)", url: "https://payhip.com/b/9Me8n" },
-        { label: "Grafana 12 Linter Payhip ($19)", url: "https://payhip.com/b/zBV9H" },
-        { label: "MySQL to D1 Payhip ($19)", url: "https://payhip.com/b/fFVyD" }
+        { label: "CA AB 853 & C2PA Pro ($12.99)", url: "https://checkout.godparticle.dev/go/payhip/YfNSC", primary: true },
+        { label: "C2PA / AB 853 itch.io ($6.99/$12.99)", url: "https://checkout.godparticle.dev/go/itch/c2pa-content-credentials-ab-853-media-validator" },
+        { label: "C2PA Agensi ($12)", url: "https://checkout.godparticle.dev/go/agensi/california-ab-853-and-c2pa-content-credentials-validator" },
+        { label: "FLSA 2027 Pro ($12.99)", url: "https://checkout.godparticle.dev/go/payhip/rW6BZ" },
+        { label: "FLSA 2027 Agensi ($12)", url: "https://checkout.godparticle.dev/go/agensi/flsa-2027-independent-contractor-classification-auditor" },
+        { label: "CBP Importer Pro ($12.99)", url: "https://checkout.godparticle.dev/go/payhip/9Me8n" },
+        { label: "Grafana 12 Pro ($11.99)", url: "https://checkout.godparticle.dev/go/payhip/zBV9H" },
+        { label: "MySQL to D1 Pro ($11.99)", url: "https://checkout.godparticle.dev/go/payhip/fFVyD" }
       ],
       snippetLabel: "Run any offline pack locally",
       snippet: "python -m unittest discover -s tests && python *_offline.py --help",
@@ -469,18 +495,18 @@
     },
     "sarif-actions": {
       id: "sarif-actions",
-      title: "9 MIT SARIF 2.1.0 GitHub Actions & Agent Skills",
-      badge: "MIT · SARIF 2.1.0",
+      title: "CI SARIF 2.1.0 Suites & Core Engines",
+      badge: "Commercial · SARIF 2.1.0",
       badgeClass: "is-success",
-      scope: "Drop-in CI compliance gates emitting standard SARIF 2.1.0 code-scanning annotations on GitHub Pull Requests, plus MIT-licensed compliance-agent-skills (gemini-extension.json).",
+      scope: "Drop-in offline CI compliance gates emitting standard SARIF 2.1.0 code-scanning annotations across Payhip and Agensi storefronts, plus shared PyPI core engines.",
       links: [
-        { label: "compliance-agent-skills", url: "https://github.com/GodParticle72774/compliance-agent-skills", primary: true },
-        { label: "shopguard-ci-action", url: "https://github.com/GodParticle72774/shopguard-ci-action" },
-        { label: "policy-shield-action", url: "https://github.com/GodParticle72774/policy-shield-action" }
+        { label: "Payhip Storefront", url: "https://payhip.com/GodParticle", primary: true },
+        { label: "Agensi Storefront", url: "https://www.agensi.io/creators/godparticle" },
+        { label: "ShopGuard Pro ($14.99)", url: "https://checkout.godparticle.dev/go/payhip/ewL8t" }
       ],
-      snippetLabel: "Pin action by immutable tag or SHA in .github/workflows",
-      snippet: "uses: GodParticle72774/shopguard-ci-action@v1",
-      guarantee: "MIT Open Source · Deterministic SARIF 2.1.0 · Zero Telemetry"
+      snippetLabel: "Run offline SARIF gate after pack download",
+      snippet: "python cli.py --input ./repo --sarif compliance.sarif",
+      guarantee: "Commercial Offline Packs · Deterministic SARIF 2.1.0 · Zero Telemetry"
     },
     "apify-actors": {
       id: "apify-actors",
@@ -507,23 +533,45 @@
         { label: "Frostline Chrome Store", url: "https://chromewebstore.google.com/detail/frostline-%E2%80%93-hfc-leak-rate/gkajalngoalkpmfcjimpbdnbedcdifjk" },
         { label: "LocalVault Microsoft Store", url: "https://apps.microsoft.com/detail/9NQ0N96R7HM1" }
       ],
-      snippetLabel: "Install ShopGuard extension & CLI",
-      snippet: "code --install-extension GodParticle.shopguard-vscode && npx shopguard-cli@1.2.0 --help",
+      snippetLabel: "Install ShopGuard VS Code extension",
+      snippet: "code --install-extension GodParticle.shopguard-vscode",
       guarantee: "100% Local Execution · Zero Source Code Upload"
+    },
+    "itch-tools": {
+      id: "itch-tools",
+      title: "itch.io Tools (5 Dual-Tier Packs) & $14.99 Winter Sale",
+      badge: "Winter Sale · Ends Jan 5",
+      badgeClass: "is-tertiary",
+      scope: "Five newly launched dual-tier Basic ($5.99–$6.99) & Pro Workpaper ($11.99–$12.99) offline tools on itch.io Tools plus the $14.99 3-Item GodParticle Winter Sale 2026 Bundle (260 UI SFX, Touch Gesture Recorder Pro, Camera QA & Occlusion Pro).",
+      links: [
+        { label: "Winter Sale 3-Pack ($14.99)", url: "https://checkout.godparticle.dev/go/itch/godparticle-winter-sale-2026", primary: true },
+        { label: "Game Release Preflight ($5.99/$11.99)", url: "https://checkout.godparticle.dev/go/itch/game-release-preflight-airlock" },
+        { label: "Play Billing 8 / Xcode 27 ($6.99/$12.99)", url: "https://checkout.godparticle.dev/go/itch/play-billing-8-xcode-27-gradle-9-store-validator" },
+        { label: "C2PA & AB 853 ($6.99/$12.99)", url: "https://checkout.godparticle.dev/go/itch/c2pa-content-credentials-ab-853-media-validator" },
+        { label: "Webhook Replay & Diff ($5.99/$11.99)", url: "https://checkout.godparticle.dev/go/itch/webhook-replay-payload-diff-checker" },
+        { label: "Zebra ZPL Airlock ($6.99/$12.99)", url: "https://checkout.godparticle.dev/go/itch/zebra-zpl-label-barcode-airlock" }
+      ],
+      snippetLabel: "Run any itch.io offline CLI tool locally",
+      snippet: "python -m unittest discover -s tests && python *_offline.py --help",
+      guarantee: "100% Deterministic · Pure Python Stdlib · Dual-Tier ZIPs on itch.io"
     },
     "game-creative": {
       id: "game-creative",
       title: "Game Audio, Godot QA & TokenForge Design Tools",
-      badge: "Fab Live",
+      badge: "Fab Live · Winter Sale",
       badgeClass: "is-tertiary",
-      scope: "260 procedural 48 kHz branching UI sound effects live on Epic Games Fab & itch.io, Godot Touch Gesture Recorder Lite & Pro, Camera QA & Occlusion Pro, and TokenForge Tailwind v4 Figma.",
+      scope: "260 procedural 48 kHz branching UI sound effects live on Epic Games Fab & itch.io, Godot Touch Gesture Recorder Lite & Pro, Camera QA & Occlusion Pro, $14.99 3-Item Winter Sale Bundle (ends Jan 5), and TokenForge Tailwind v4 Figma.",
       links: [
-        { label: "Epic Games Fab (Live)", url: "https://www.fab.com/listings/13aa2d65-eb6a-4ae8-affd-4f243baca012", primary: true },
-        { label: "itch.io UI SFX", url: "https://godparticle72774.itch.io/tactile-branching-ui-sfx-260-procedural-48khz-sounds" },
-        { label: "Godot Asset Store", url: "https://store.godotengine.org/asset/godparticle/godparticle-touch-gesture-recorder-lite/" }
+        { label: "Winter Sale Bundle ($14.99)", url: "https://checkout.godparticle.dev/go/itch/godparticle-winter-sale-2026", primary: true },
+        { label: "Epic Games Fab (Live)", url: "https://checkout.godparticle.dev/go/fab/13aa2d65-eb6a-4ae8-affd-4f243baca012" },
+        { label: "itch.io UI SFX", url: "https://checkout.godparticle.dev/go/itch/tactile-branching-ui-sfx-260-procedural-48khz-sounds" },
+        { label: "Godot Touch Pro (itch.io)", url: "https://checkout.godparticle.dev/go/itch/godparticle-godot-touch-gesture-recorder-pro" },
+        { label: "Camera QA Pro (itch.io)", url: "https://checkout.godparticle.dev/go/itch/godparticle-camera-qa-occlusion-pro-godot-43-48" },
+        { label: "Game Release Preflight ($5.99)", url: "https://checkout.godparticle.dev/go/itch/game-release-preflight-airlock" },
+        { label: "Godot Asset Store (Lite)", url: "https://store.godotengine.org/asset/godparticle/godparticle-touch-gesture-recorder-lite/" }
       ],
-      snippetLabel: "Clone TokenForge Tailwind v4 Figma source",
-      snippet: "git clone https://github.com/GodParticle72774/tokenforge-tailwind-v4-figma.git",
+      snippetLabel: "Browse all storefronts & audio demos",
+      snippet: "https://godparticle.dev/family/#storefronts",
       guarantee: "Royalty-Free Production Assets · Offline Godot Addons"
     }
   };
@@ -731,7 +779,22 @@
         pgLink.href = item.playground.url;
         actionsEl.appendChild(pgLink);
       }
-      if (item.links && item.links.length > 0) {
+      if (item.basicLink && item.proLink) {
+        var tierRow = createEl("div", "gp-tier-row");
+        [
+          { spec: item.basicLink, cls: "m3-btn m3-btn-outlined" },
+          { spec: item.proLink, cls: "m3-btn m3-btn-tonal" }
+        ].forEach(function (entry) {
+          var btn = createEl("a", entry.cls, entry.spec.label);
+          btn.href = entry.spec.url;
+          if (entry.spec.url.indexOf("http") === 0) {
+            btn.target = "_blank";
+            btn.rel = "noopener";
+          }
+          tierRow.appendChild(btn);
+        });
+        actionsEl.appendChild(tierRow);
+      } else if (item.links && item.links.length > 0) {
         var first = item.links[0];
         var primaryBtn = createEl("a", "m3-btn m3-btn-tonal", first.label);
         primaryBtn.href = first.url;
@@ -745,7 +808,8 @@
 
     if (linksEl) {
       linksEl.innerHTML = "";
-      (item.links || []).slice(1).forEach(function (lnk) {
+      var extraLinks = (item.basicLink && item.proLink) ? (item.links || []) : (item.links || []).slice(1);
+      extraLinks.forEach(function (lnk) {
         var a = createEl("a", "m3-btn m3-btn-outlined", lnk.label);
         a.href = lnk.url;
         if (lnk.url.indexOf("http") === 0) {
@@ -857,19 +921,25 @@
   }
 
   function fallbackCopy(text) {
-    var ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.position = "fixed";
-    ta.style.left = "-9999px";
-    document.body.appendChild(ta);
-    ta.select();
+    var span = document.createElement("pre");
+    span.textContent = text;
+    span.style.position = "fixed";
+    span.style.left = "-9999px";
+    document.body.appendChild(span);
     try {
-      document.execCommand("copy");
+      var range = document.createRange();
+      range.selectNodeContents(span);
+      var sel = window.getSelection();
+      if (sel) {
+        sel.removeAllRanges();
+        sel.addRange(range);
+        document.execCommand("copy");
+        sel.removeAllRanges();
+      }
     } catch (_err) {
       // Ignore copy fallback failure
     }
-    document.body.removeChild(ta);
+    document.body.removeChild(span);
   }
 
   // -------------------------------------------------------------------------
@@ -1009,11 +1079,29 @@
     );
   }
 
-  function runNec() {
-    var inputEl = document.getElementById("necInput");
+  var NEC_FIXTURES = {
+    s1: "MO,NEC,1450\nOK,NEC,850\nMA,K,750",
+    s2: "CA,NEC,2200\nTX,NEC,3500\nMD,NEC,2100",
+    s3: "MT,NEC,650\nAR,NEC,2100\nMO,NEC,1250"
+  };
+  var DA_FIXTURES = {
+    s1: "CRYPTO,BTC,2025-11-10,2026-06-15,18500,50,12000,4H95J0R2X\nSTABLECOIN,USDC,2026-02-01,2026-08-20,10150,200,10150,999999999\nPDAP,ETH,2026-03-01,2026-09-01,605,0,550,XJ95K1M2P",
+    s2: "STABLECOIN,USDC,2026-01-10,2026-09-10,9800,20,9800,4H95J0R2X\nPDAP,SOL,2026-02-01,2026-05-01,600,0,520,XJ95K1M2P\nNFT,ETH,2026-04-01,2026-07-01,550,10,400,999999999",
+    s3: "CRYPTO,ETH,2026-01-10,2026-09-05,4200,25,3100,XJ95K1M2P\nSTABLECOIN,USDC,2026-01-05,2026-05-01,10500,50,10500,4H95J0R2X\nPDAP,SOL,2026-04-01,2026-04-02,600.01,0,590,999999999"
+  };
+  var SHOP_FIXTURES = {
+    s1: "<script src=\"/assets/klaviyo.js\"></script>\nShopify.Checkout.OrderStatus.addContentBox('thank you');\nimport \"@lemonsqueezy/lemonsqueezy.js\";",
+    s2: "analytics.subscribe('checkout_completed', event => {});\n// Checkout UI Extension + Polar.sh webhook verified",
+    s3: "asyncLoad('/assets/yotpo.js');\n{% include 'checkout.liquid' %}\nverifyWebhook('X-Signature')"
+  };
+
+  function runNec(key) {
+    var previewEl = document.getElementById("necPreview");
     var outEl = document.getElementById("necOut");
-    if (!inputEl || !outEl) return;
-    var lines = inputEl.value.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+    if (!previewEl || !outEl) return;
+    var raw = NEC_FIXTURES[key || "s1"];
+    previewEl.textContent = raw;
+    var lines = raw.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
     var capped = lines.length > 3;
     var rows = lines.slice(0, 3);
     var jsonOut = [];
@@ -1113,11 +1201,13 @@
     outEl.innerHTML = html;
   }
 
-  function runDa() {
-    var inputEl = document.getElementById("daInput");
+  function runDa(key) {
+    var previewEl = document.getElementById("daPreview");
     var outEl = document.getElementById("daOut");
-    if (!inputEl || !outEl) return;
-    var lines = inputEl.value.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+    if (!previewEl || !outEl) return;
+    var raw = DA_FIXTURES[key || "s1"];
+    previewEl.textContent = raw;
+    var lines = raw.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
     var capped = lines.length > 3;
     var rows = lines.slice(0, 3);
     var jsonOut = [];
@@ -1216,11 +1306,13 @@
     outEl.innerHTML = html;
   }
 
-  function runShop() {
-    var inputEl = document.getElementById("shopInput");
+  function runShop(key) {
+    var previewEl = document.getElementById("shopPreview");
     var outEl = document.getElementById("shopOut");
-    if (!inputEl || !outEl) return;
-    var lines = inputEl.value.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+    if (!previewEl || !outEl) return;
+    var raw = SHOP_FIXTURES[key || "s1"];
+    previewEl.textContent = raw;
+    var lines = raw.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
     var capped = lines.length > 3;
     var rows = lines.slice(0, 3);
     var jsonOut = [];
@@ -1283,45 +1375,29 @@
       });
     });
 
-    var btnRunNec = document.getElementById("btnRunNec");
-    var btnSampleNec = document.getElementById("btnSampleNec");
-    var btnRunDa = document.getElementById("btnRunDa");
-    var btnSampleDa = document.getElementById("btnSampleDa");
-    var btnRunShop = document.getElementById("btnRunShop");
-    var btnSampleShop = document.getElementById("btnSampleShop");
+    var necButtons = { btnNecS1: "s1", btnNecS2: "s2", btnNecS3: "s3" };
+    Object.keys(necButtons).forEach(function (id) {
+      var b = document.getElementById(id);
+      if (b) b.addEventListener("click", function () { runNec(necButtons[id]); });
+    });
+    var daButtons = { btnDaS1: "s1", btnDaS2: "s2", btnDaS3: "s3" };
+    Object.keys(daButtons).forEach(function (id) {
+      var b = document.getElementById(id);
+      if (b) b.addEventListener("click", function () { runDa(daButtons[id]); });
+    });
+    var shopButtons = { btnShopS1: "s1", btnShopS2: "s2", btnShopS3: "s3" };
+    Object.keys(shopButtons).forEach(function (id) {
+      var b = document.getElementById(id);
+      if (b) b.addEventListener("click", function () { runShop(shopButtons[id]); });
+    });
 
-    if (btnRunNec) btnRunNec.addEventListener("click", runNec);
-    if (btnSampleNec) {
-      btnSampleNec.addEventListener("click", function () {
-        var el = document.getElementById("necInput");
-        if (el) el.value = "MT,NEC,650\nAR,NEC,2100\nMO,NEC,1250";
-        runNec();
-      });
-    }
-    if (btnRunDa) btnRunDa.addEventListener("click", runDa);
-    if (btnSampleDa) {
-      btnSampleDa.addEventListener("click", function () {
-        var el = document.getElementById("daInput");
-        if (el) el.value = "CRYPTO,ETH,2026-01-10,2026-09-05,4200,25,3100,XJ95K1M2P\nSTABLECOIN,USDC,2026-01-05,2026-05-01,10500,50,10500,4H95J0R2X\nPDAP,SOL,2026-04-01,2026-04-02,600.01,0,590,999999999";
-        runDa();
-      });
-    }
-    if (btnRunShop) btnRunShop.addEventListener("click", runShop);
-    if (btnSampleShop) {
-      btnSampleShop.addEventListener("click", function () {
-        var el = document.getElementById("shopInput");
-        if (el) el.value = "asyncLoad('/assets/yotpo.js');\n{% include 'checkout.liquid' %}\nverifyWebhook('X-Signature')";
-        runShop();
-      });
-    }
-
-    runNec();
+    runNec("s1");
+    runDa("s1");
+    runShop("s1");
     if (window.location.hash === "#tshopify") {
       switchTab("tshopify");
-      runShop();
     } else if (window.location.hash === "#t1099da") {
       switchTab("t1099da");
-      runDa();
     }
   }
 

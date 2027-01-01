@@ -7,11 +7,11 @@
   <title>Form 1099-NEC · TY 2026 State Filing Thresholds &amp; CF/SF Gaps | GodParticle</title>
   <meta name="description" content="Compare TY 2026 contractor payments against the $2,000 federal Form 1099-NEC threshold and sub-$2,000 direct-filing states including Missouri, Montana, and Oklahoma.">
   <meta property="og:title" content="Form 1099-NEC · TY 2026 State Filing Thresholds &amp; CF/SF Gaps">
-  <meta property="og:description" content="Compare contractor payments against TY 2026 federal and state 1099-NEC rules locally in your browser.">
+  <meta property="og:description" content="Test locked TY 2026 Form 1099-NEC federal and state threshold samples locally in your browser.">
   <meta property="og:image" content="https://godparticle.dev/validators.png">
   <link rel="canonical" href="https://godparticle.dev/1099-nec/">
   <link rel="stylesheet" href="/styles.css?v=20261230b">
-  <script defer src="../analytics.js"></script>
+  <script defer src="demo.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -35,13 +35,39 @@
       <h1 id="nec-title">TY 2026 Form 1099-NEC State Filing Gaps</h1>
       <p class="lead">With the federal Form 1099-NEC threshold at <strong>$2,000</strong> for Tax Year 2026 (filed in early 2027), payments between <strong>$600 and $1,999.99</strong> can trigger direct state portal mandates without IRS Combined Federal/State Filing (CF/SF) forwarding.</p>
       <div class="controls">
-        <a class="btn btn-primary" href="/#t1099nec">Open 1099-NEC State Validator &rarr;</a>
-        <a class="btn" href="/playgrounds/irs-iris-100row-splitter-2027.html">Open IRIS 100-Row CSV Splitter</a>
-        <a class="btn btn-green" href="https://buy.polar.sh/polar_cl_gsz9TMlxqXOV3wIUFpUNJKu8BcwPqm9dpYkft0GjCxO" target="_blank" rel="noopener">Full 51-State Suite — $49</a>
+        <a class="btn btn-primary" href="/playgrounds/irs-iris-100row-splitter-2027.html">Open IRIS 100-Row Demo</a>
+        <a class="btn" href="https://payhip.com/b/zt9Jv" target="_blank" rel="noopener">Buy Basic ($7.99 Payhip)</a>
+        <a class="btn btn-green" href="https://payhip.com/b/YjcMb" target="_blank" rel="noopener">Buy Pro ($14.99 Payhip)</a>
+        <a class="btn" href="https://www.agensi.io/skills/irs-2027-1099-iris-1099-da-migration-pack" target="_blank" rel="noopener">Agensi ($14)</a>
+        <a class="btn" href="https://buy.polar.sh/polar_cl_gsz9TMlxqXOV3wIUFpUNJKu8BcwPqm9dpYkft0GjCxO" target="_blank" rel="noopener">51-State Suite — $49 Polar</a>
       </div>
     </section>
 
     <main id="main">
+      <div class="card card-full">
+        <h2>Locked Sample Demo · TY 2026 1099-NEC State Filing Validator</h2>
+        <p class="muted">Select a locked sample fixture below to run the deterministic TY 2026 state gap check locally in your browser (<code>connect-src 'none'</code>).</p>
+        <div class="controls">
+          <button class="btn btn-primary" type="button" id="necS1">Sample 1: Non-Compliant Sub-$2k Gaps</button>
+          <button class="btn btn-green" type="button" id="necS2">Sample 2: Passing Federal Baseline</button>
+          <button class="btn" type="button" id="necS3">Sample 3: Missouri &amp; Arkansas Edge Case</button>
+        </div>
+        <pre id="necSample" aria-label="Selected 1099-NEC sample fixture"></pre>
+        <div id="necOut" class="out" aria-live="polite"></div>
+        <div class="cta-bar">
+          <div>
+            <strong>Need to audit your own files? Download Basic ($6.99–$8.99) or Pro Workpaper Edition ($12.99–$17.99).</strong><br>
+            <span class="muted">Full 51-jurisdiction batch matrices, IRIS 100-row splits, SARIF 2.1.0, and HTML Audit Certificates offline.</span>
+          </div>
+          <div class="controls">
+            <a class="btn" href="https://payhip.com/b/zt9Jv" target="_blank" rel="noopener">Buy Basic ($7.99)</a>
+            <a class="btn btn-green" href="https://payhip.com/b/YjcMb" target="_blank" rel="noopener">Buy Pro ($14.99)</a>
+            <a class="btn btn-primary" href="https://www.agensi.io/skills/irs-2027-1099-iris-1099-da-migration-pack" target="_blank" rel="noopener">Agensi ($14)</a>
+            <a class="btn" href="https://buy.polar.sh/polar_cl_gsz9TMlxqXOV3wIUFpUNJKu8BcwPqm9dpYkft0GjCxO" target="_blank" rel="noopener">Polar Pro ($49)</a>
+          </div>
+        </div>
+      </div>
+
       <div class="card card-full">
         <h2>Key TY 2026 State Threshold Patterns</h2>
         <div class="table-wrap">
@@ -86,7 +112,7 @@
     </main>
 
     <footer>
-      Free browser preview executes locally. Use synthetic test data only; deterministic engineering tool, not tax or legal advice. · <a href="https://godparticle.dev/">godparticle.dev</a> · <a href="/privacy.html">Privacy Policy</a>
+      Locked sample preview executes locally with zero uploads. Deterministic engineering tool, not tax or legal advice. · <a href="https://godparticle.dev/">godparticle.dev</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="mailto:support@godparticle.dev">support@godparticle.dev</a>
     </footer>
   </div>
 </body>

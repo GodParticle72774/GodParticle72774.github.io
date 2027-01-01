@@ -17,11 +17,11 @@
     h1{margin:0 0 10px;font-size:clamp(1.65rem,4vw,2.3rem);line-height:1.12;letter-spacing:-.03em}
     .lead{color:var(--mu);margin:0 0 24px;max-width:66ch}
     .card{background:var(--s1);border:1px solid var(--ol);border-radius:14px;padding:24px;box-shadow:var(--sh)}
-    label{display:block;font-weight:600;font-size:14px;margin-bottom:8px}
+    .lbl{display:block;font-weight:600;font-size:14px;margin-bottom:8px}
     .hint{color:var(--mu);font-size:13.5px;margin:0 0 12px}
-    textarea,pre{width:100%;padding:14px;border-radius:10px;border:1px solid var(--os);background:var(--sc);color:var(--tx);font:13px/1.5 var(--m)}
-    textarea{min-height:140px;resize:vertical}pre{border-color:var(--ol);overflow-x:auto;white-space:pre-wrap;margin:12px 0 0}
-    .row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+    pre{width:100%;padding:14px;border-radius:10px;border:1px solid var(--ol);background:var(--sc);color:var(--tx);font:13px/1.5 var(--m);overflow-x:auto;white-space:pre-wrap;margin:12px 0 0}
+    pre.sample{border-color:var(--os);max-height:190px;overflow:auto;margin-top:0}
+    .row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 16px}
     button,.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--os);background:var(--s2);color:var(--tx);font:600 14px/1.2 inherit;cursor:pointer;text-decoration:none}
     button:hover,.pill:hover{border-color:var(--pr);text-decoration:none}
     .primary{background:var(--pf);border-color:var(--pr);color:#fff}
@@ -35,7 +35,9 @@
     details{margin-top:12px;border:1px solid var(--ol);border-radius:10px;background:var(--sc);padding:0 14px}
     summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;font-size:13.5px;color:var(--mu)}
     details[open]{padding-bottom:12px}
-    .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid var(--ol)}
+    .cta{margin-top:20px;padding:18px 20px;border-radius:12px;background:var(--s2);border:1px solid var(--ol)}
+    .cta-sub{margin:6px 0 12px;font-size:13.5px;color:var(--mu)}
+    .links{display:flex;flex-wrap:wrap;gap:8px}
     @media(max-width:679px){.table-wrap{border:none;background:transparent}table.resp-table,table.resp-table tbody{display:block}table.resp-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}table.resp-table tbody tr{display:block;padding:14px;margin-bottom:10px;background:var(--s2);border:1px solid var(--ol);border-radius:10px}table.resp-table td{display:block;padding:7px 0;border-bottom:1px solid var(--ol)}table.resp-table td:first-child{padding-top:0}table.resp-table td:last-child{padding-bottom:0;border:none}table.resp-table td::before{content:attr(data-label);display:block;margin-bottom:3px;font:600 11px/1.3 var(--m);text-transform:uppercase;color:var(--mu)}}
     @media(max-width:599px){.card{padding:18px}.row button{flex:1 1 100%}}
   </style>
@@ -44,30 +46,36 @@
   <main>
     <div class="pg-bar">
       <a class="back" href="https://godparticle.dev/">&larr; Back to godparticle.dev</a>
-      <span class="badge">Zero Cloud Upload · connect-src 'none'</span>
+      <span class="badge">Locked Sample Demo · connect-src 'none'</span>
     </div>
     <h1>TY 2026 1099-NEC 51-State Threshold Quick-Check</h1>
-    <p class="lead">Checks noncorporate contractor payments without state withholding across all 51 US jurisdictions against the $2,000 federal Form 1099-NEC threshold and state direct-filing rules.</p>
+    <p class="lead">Checks locked sample noncorporate contractor payments across all 51 US jurisdictions against the $2,000 federal Form 1099-NEC threshold and state direct-filing rules.</p>
     <div class="card">
-      <label for="input">Enter <code>STATE,AMOUNT</code> per line (up to 3 rows)</label>
-      <p class="hint">No uploads. Use synthetic amounts only; never paste SSNs, TINs, or recipient names.</p>
-      <textarea id="input" rows="6" autocomplete="off" spellcheck="false" maxlength="300000">MO,1250
-OK,850
-AR,2100</textarea>
+      <span class="lbl">Locked Sample Fixture (<code>STATE,AMOUNT</code>)</span>
+      <p class="hint">Click a sample fixture below to evaluate 51-state direct portal vs. IRS CF/SF rules locally.</p>
       <div class="row">
-        <button id="run" class="primary" type="button">Check Thresholds</button>
-        <button id="sample" class="accent" type="button">Load Sample Rows</button>
-        <button id="clear" type="button">Clear</button>
+        <button id="s1" class="accent" type="button">Sample 1: Sub-$2k State Gap</button>
+        <button id="s2" class="primary" type="button">Sample 2: Passing Federal Baseline</button>
+        <button id="s3" type="button">Sample 3: AR &amp; MO Edge Case</button>
       </div>
+      <pre id="sampleView" class="sample" aria-label="Selected sample rows"></pre>
       <div id="humanOut" aria-live="polite"></div>
       <details open>
         <summary>Machine-readable JSON output</summary>
         <pre id="result">Ready</pre>
       </details>
-      <div class="links">
-        <a class="pill accent" href="https://buy.polar.sh/polar_cl_gsz9TMlxqXOV3wIUFpUNJKu8BcwPqm9dpYkft0GjCxO" rel="noreferrer">51-State Batch Suite ($49 Polar MoR)</a>
-        <a class="pill" href="/playgrounds/irs-iris-100row-splitter-2027.html">Open IRIS 100-Row Splitter</a>
-      </div>
+      <section class="cta" aria-label="Download offline pack">
+        <strong>Need to audit your own files? Download Basic ($6.99–$8.99) or Pro Workpaper Edition ($12.99–$17.99).</strong>
+        <p class="cta-sub">Batch-audit all 51 jurisdictions, IRIS 100-row splits, and SARIF 2.1.0 + Audit Certificates offline.</p>
+        <div class="links">
+          <a class="pill" href="https://payhip.com/b/zt9Jv" target="_blank" rel="noopener">Buy Basic ($7.99)</a>
+          <a class="pill accent" href="https://payhip.com/b/YjcMb" target="_blank" rel="noopener">Buy Pro ($14.99)</a>
+          <a class="pill primary" href="https://www.agensi.io/skills/irs-2027-1099-iris-1099-da-migration-pack" target="_blank" rel="noopener">Agensi ($14)</a>
+          <a class="pill" href="https://buy.polar.sh/polar_cl_gsz9TMlxqXOV3wIUFpUNJKu8BcwPqm9dpYkft0GjCxO" rel="noreferrer">51-State Batch Suite ($49 Polar MoR)</a>
+          <a class="pill" href="/playgrounds/irs-iris-100row-splitter-2027.html">Open IRIS 100-Row Demo</a>
+        </div>
+      </section>
+      <p class="footer-note">Deterministic technical validation software only · <a href="/privacy.html">Privacy Policy</a> · <a href="mailto:support@godparticle.dev">support@godparticle.dev</a></p>
     </div>
   </main>
   <script src="check.js"></script>

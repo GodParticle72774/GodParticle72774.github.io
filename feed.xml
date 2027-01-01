@@ -2,10 +2,10 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://godparticle.dev/feed.xml</id>
   <title>GodParticle · Deterministic 2027 Compliance Releases</title>
-  <subtitle>Offline compliance validators, pure-stdlib packs, browser playgrounds, and MCP 2026-07-28 servers.</subtitle>
+  <subtitle>Offline compliance validators, pure-stdlib packs, locked sample browser demos, and hosted MCP 2026-07-28 services.</subtitle>
   <link href="https://godparticle.dev/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://godparticle.dev/" rel="alternate" type="text/html"/>
-  <updated>2027-01-01T00:08:00Z</updated>
+  <updated>2027-01-01T07:20:00Z</updated>
   <author>
     <name>GodParticle</name>
     <email>support@godparticle.dev</email>
@@ -13,11 +13,27 @@
   </author>
 
   <entry>
+    <id>https://itch.io/s/245217/godparticle-winter-sale-2026</id>
+    <title>5 Dual-Tier itch.io Tools ($5.99–$12.99) &amp; $14.99 3-Item Winter Sale Bundle Live</title>
+    <link href="https://itch.io/s/245217/godparticle-winter-sale-2026"/>
+    <updated>2027-01-01T07:20:00Z</updated>
+    <summary>Launched 5 dual-tier Basic + Pro Workpaper tools on itch.io Tools (Game Release Preflight Airlock $5.99/$11.99, Play Billing 8/Xcode 27/Gradle 9 $6.99/$12.99, C2PA/AB 853 $6.99/$12.99, Webhook Replay &amp; Payload Diff $5.99/$11.99, Zebra ZPL Airlock $6.99/$12.99) plus the $14.99 3-Item GodParticle Winter Sale 2026 Bundle (260 UI SFX, Touch Gesture Recorder Pro, Camera QA &amp; Occlusion Pro) and zero-PII checkout.godparticle.dev/go/ click telemetry.</summary>
+  </entry>
+
+  <entry>
+    <id>https://godparticle.dev/#v3-impulse-tiers-2027</id>
+    <title>46 Payhip SKUs (Basic $6.99–$7.99 + Pro Workpaper $11.99–$14.99) &amp; 28 Live Agensi Listings</title>
+    <link href="https://godparticle.dev/"/>
+    <updated>2027-01-01T06:25:00Z</updated>
+    <summary>Launched two-tier impulse pricing across 46 active Payhip SKUs: 10 Basic single-file CLI editions ($6.99–$7.99), 33 Pro Workpaper Editions ($11.99–$14.99 with batch scans, SARIF 2.1.0, HTML Audit Certificates, and CSV Remediation Matrices), ShopGuard VS Code Pro ($14.99), All-Access 10-Pack Pro Pass ($59), and 5-Seat Team Pack ($119). Agensi Batch 7 is live (26 skills $8–$15 + 5-Pack Bundle $39 + 3-Pack Bundle $24).</summary>
+  </entry>
+
+  <entry>
     <id>https://pypi.org/project/eu-data-act-jan12-switching-airlock/1.0.1/</id>
     <title>eu-data-act-jan12-switching-airlock 1.0.1 Live + 36 Payhip SKUs &amp; 23 Agensi Skills</title>
     <link href="https://pypi.org/project/eu-data-act-jan12-switching-airlock/1.0.1/"/>
     <updated>2027-01-01T00:08:00Z</updated>
-    <summary>EU Data Act Jan 12 Switching Airlock 1.0.1 live across PyPI (PEP 740), Official MCP Registry, GitHub Releases (.mcpb + SHA256SUMS.txt), Glama (9/9), and TensorBlock (9/9 merged). Expanded Payhip catalog to 36 active SKUs with 14 new $19 offline validators (Consent Mode v2/MV3, Passkey DBSC/WebAuthn, Webhook Replay/Diff, Game Release Preflight, BankBridge OFX/QFX/MT940, Manuscript Stats, Zebra ZPL, Windows Autopilot, Play Billing 8/Xcode 27/Gradle 9, CA AB 853/C2PA, FLSA 2027 Contractor, CBP Foreign Importer, Grafana 12 AngularJS, and MySQL-to-D1) plus 23 live individual Agensi skills and 2 bundles.</summary>
+    <summary>EU Data Act Jan 12 Switching Airlock 1.0.1 live across Official MCP Registry, Glama (9/9), and TensorBlock (9/9 merged). Expanded Payhip catalog to 36 active SKUs with 14 new offline validators (Consent Mode v2/MV3, Passkey DBSC/WebAuthn, Webhook Replay/Diff, Game Release Preflight, BankBridge OFX/QFX/MT940, Manuscript Stats, Zebra ZPL, Windows Autopilot, Play Billing 8/Xcode 27/Gradle 9, CA AB 853/C2PA, FLSA 2027 Contractor, CBP Foreign Importer, Grafana 12 AngularJS, and MySQL-to-D1) plus 23 live individual Agensi skills and 2 bundles.</summary>
   </entry>
 
   <entry>
@@ -30,10 +46,10 @@
 
   <entry>
     <id>https://pypi.org/project/gha-fleetguard-2027/1.0.0/</id>
-    <title>gha-fleetguard-2027 1.0.0 Live (PyPI, MCP Registry, .mcpb &amp; Glama) + 11/11 Agensi &amp; 6/6 mcpservers.org</title>
+    <title>gha-fleetguard-2027 1.0.0 Live (PyPI, MCP Registry &amp; Glama) + 11/11 Agensi &amp; 6/6 mcpservers.org</title>
     <link href="https://pypi.org/project/gha-fleetguard-2027/1.0.0/"/>
     <updated>2026-12-29T03:45:00Z</updated>
-    <summary>Shipped gha-fleetguard-2027 1.0.0 across PyPI (PEP 740), Official MCP Registry, GitHub Releases (.mcpb + SHA256SUMS.txt), and Glama (8/8 live MCP servers). Reached 11/11 live Agensi skills (+ $69 and $42 bundles), 6/6 approved mcpservers.org listings (+ 2 queued), and 16 zero-egress browser playgrounds.</summary>
+    <summary>Shipped gha-fleetguard-2027 1.0.0 across Official MCP Registry and Glama (8/8 live MCP servers). Reached 11/11 live Agensi skills (+ $69 and $42 bundles), 6/6 approved mcpservers.org listings (+ 2 queued), and 16 zero-egress browser playgrounds.</summary>
   </entry>
 
   <entry>
@@ -70,7 +86,7 @@
 
   <entry>
     <id>https://pypi.org/project/eu-battery-passport-2027/1.0.0/</id>
-    <title>eu-battery-passport-2027 1.0.0 on PyPI, Official MCP Registry &amp; GitHub .mcpb</title>
+    <title>eu-battery-passport-2027 1.0.0 on Official MCP Registry &amp; Offline Storefronts</title>
     <link href="https://pypi.org/project/eu-battery-passport-2027/1.0.0/"/>
     <updated>2026-12-27T13:35:00Z</updated>
     <summary>Six deterministic MCP tools for February 18, 2027 EU Regulation (EU) 2023/1542 battery passport JSON-LD and GS1 Digital Link GTIN-14 validation.</summary>
@@ -78,7 +94,7 @@
 
   <entry>
     <id>https://pypi.org/project/ifrs18-esef-validator/1.0.0/</id>
-    <title>ifrs18-esef-validator 1.0.0 on PyPI, Official MCP Registry &amp; GitHub .mcpb</title>
+    <title>ifrs18-esef-validator 1.0.0 on Official MCP Registry &amp; Offline Storefronts</title>
     <link href="https://pypi.org/project/ifrs18-esef-validator/1.0.0/"/>
     <updated>2026-12-27T13:05:00Z</updated>
     <summary>Five deterministic MCP tools for January 1, 2027 IFRS 18 Operating/Investing/Financing subtotals, MPM reconciliation, and ESEF iXBRL checks.</summary>

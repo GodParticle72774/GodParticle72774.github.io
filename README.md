@@ -2,7 +2,7 @@
 
 Live site: **[https://godparticle.dev/](https://godparticle.dev/)** · Contact: `support@godparticle.dev`
 
-Check a sample locally in your browser or connect a local validator to an MCP client. Every browser playground enforces `Content-Security-Policy: connect-src 'none'` and keeps inputs strictly in browser memory:
+Run locked sample fixtures locally in your browser or purchase an offline Python validator pack. Every browser playground enforces `Content-Security-Policy: connect-src 'none'` and keeps inputs strictly in browser memory:
 
 - [Chrome 164 ECDSA P-256 CA Chain Gate](https://godparticle.dev/playgrounds/chrome-p256-chain.html)
 - [2027 Roth Catch-Up Payroll Checker](https://godparticle.dev/playgrounds/roth-catchup-2027.html)
@@ -24,8 +24,8 @@ Check a sample locally in your browser or connect a local validator to an MCP cl
 ## Hosted Services, Discovery & Commercial Suites
 
 - **[api.godparticle.dev](https://api.godparticle.dev/.well-known/mcp.json)** (`m2m-x402-oracles 2.0.0`): Streamable HTTP MCP 2026-07-28 gateway with Ed25519 clearance receipts.
-- **Discovery:** [mcp-catalog.json](https://godparticle.dev/.well-known/mcp-catalog.json) · [llms.txt](https://godparticle.dev/llms.txt) · [Nine Apify Actors](https://apify.com/godparticle) · [compliance-agent-skills](https://github.com/GodParticle72774/compliance-agent-skills).
-- **Standalone Offline Packs:** [SkillHQ IFRS 18 ($19)](https://skillhq.dev/skills/godparticle72774/ifrs18-esef-2027-validator-pack) · [SkillHQ EU Battery Passport ($19)](https://skillhq.dev/skills/godparticle72774/eu-battery-passport-2027-pack) · [Payhip All-10 Pro Pass ($149)](https://payhip.com/b/kwZar) · [Polar 5-Seat Team Pack ($299)](https://buy.polar.sh/polar_cl_R9mWjGaIgxE4mZVwkOIZgGTtsJwEElGrzOvmp4DKuj0) · [Payhip 5-Seat Team Pack ($299)](https://payhip.com/b/zBwAQ).
+- **Discovery & Commercial Storefronts:** [mcp-catalog.json](https://godparticle.dev/.well-known/mcp-catalog.json) · [llms.txt](https://godparticle.dev/llms.txt) · [Nine Apify Actors](https://apify.com/godparticle) · [Payhip Storefront](https://payhip.com/GodParticle) · [Agensi Storefront](https://www.agensi.io/creators/godparticle).
+- **Standalone Offline Packs:** [SkillHQ IFRS 18](https://skillhq.dev/skills/godparticle72774/ifrs18-esef-2027-validator-pack) · [SkillHQ EU Battery Passport](https://skillhq.dev/skills/godparticle72774/eu-battery-passport-2027-pack) · [Payhip Basic ($6.99–$7.99) &amp; Pro Workpaper ($11.99–$14.99)](https://payhip.com/GodParticle) · [Payhip All-10 Pro Pass ($59)](https://payhip.com/b/kwZar) · [Payhip 5-Seat Team Pack ($119)](https://payhip.com/b/zBwAQ) · [Polar 5-Seat Team Pack ($299)](https://buy.polar.sh/polar_cl_R9mWjGaIgxE4mZVwkOIZgGTtsJwEElGrzOvmp4DKuj0).
 
 ## Design System & Maintenance
 

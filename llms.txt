@@ -6,8 +6,9 @@ https://github.com/GodParticle72774
 Contact: support@godparticle.dev
 Machine-readable catalog: https://godparticle.dev/.well-known/mcp-catalog.json
 100% Deterministic · Zero LLM · Zero Cloud Upload · Pay Once for 2027 Ruleset
-Tiers: Free Preview / $19 Offline Pack / $49–$59 Pro / $149 Pro Pass (All 10 Offline Packs) / $299 5-Seat Team Pack
-Browser previews run locally with CSP connect-src 'none'. Hosted MCP services process requests remotely. Use synthetic test data.
+Tiers: Locked Browser Sample Demos / Basic ($6.99–$7.99) / Pro Workpaper Edition ($11.99–$14.99) / itch.io Tools ($5.99–$12.99) & $14.99 Winter Sale Bundle / ShopGuard ($14.99 Payhip) / $59 Pro Pass (10 Pro Packs) / $119 5-Seat Team Pack (Payhip) / $24–$39 Agensi Bundles / $49–$59 Domain Pro & $299 5-Seat Team Pack (Polar MoR)
+Click Attribution Gateway: https://checkout.godparticle.dev/go/<channel>/<sku> (zero-PII HTTP 302 redirect)
+Browser demos run locked sample fixtures locally with CSP connect-src 'none'. Hosted MCP services process requests remotely. Use synthetic test data.
 
 ## Official MCP Registry
 - m2m-x402-oracles@2.0.0 · https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Fm2m-x402-oracles/versions/2.0.0
@@ -37,8 +38,9 @@ https://api.godparticle.dev/mcp
 - gha-fleetguard-2027==1.0.0 · https://pypi.org/project/gha-fleetguard-2027/1.0.0/
 - eu-data-act-jan12-switching-airlock==1.0.1 · https://pypi.org/project/eu-data-act-jan12-switching-airlock/1.0.1/
 
-## MIT skills.sh and Gemini CLI extension
-https://github.com/GodParticle72774/compliance-agent-skills
+## Commercial Agent Skill Packs & Storefronts
+- Payhip Storefront · https://payhip.com/GodParticle
+- Agensi Creator Storefront · https://www.agensi.io/creators/godparticle
 
 ## ShopGuard 1.3.0, Frostline 1.0.0, DockPack LocalVault & Godot
 - shopguard-cli==1.2.0 · https://registry.npmjs.org/shopguard-cli/1.2.0
@@ -53,6 +55,14 @@ https://github.com/GodParticle72774/compliance-agent-skills
 - Tactile Branching UI SFX · https://godparticle72774.itch.io/tactile-branching-ui-sfx-260-procedural-48khz-sounds
 - Tactile & Branching UI SFX Pack (Epic Games Fab) · https://www.fab.com/listings/13aa2d65-eb6a-4ae8-affd-4f243baca012
 
+## itch.io Tools (Dual-Tier Basic/Pro) & $14.99 Winter Sale Bundle
+- GodParticle Winter Sale 2026 (3-Item Bundle $14.99) · https://itch.io/s/245217/godparticle-winter-sale-2026
+- Game Release Preflight Airlock ($5.99 Basic / $11.99 Pro) · https://godparticle72774.itch.io/game-release-preflight-airlock · Devlog: https://godparticle72774.itch.io/game-release-preflight-airlock/devlog/1949253/v100-release-dual-tier-basic-pro-workpaper-editions
+- Play Billing 8, Xcode 27 & Gradle 9 Store Validator ($6.99 Basic / $12.99 Pro) · https://godparticle72774.itch.io/play-billing-8-xcode-27-gradle-9-store-validator · Devlog: https://godparticle72774.itch.io/play-billing-8-xcode-27-gradle-9-store-validator/devlog/1949299/v100-release-dual-tier-basic-pro-workpaper-editions
+- C2PA Content Credentials & AB 853 Media Validator ($6.99 Basic / $12.99 Pro) · https://godparticle72774.itch.io/c2pa-content-credentials-ab-853-media-validator · Devlog: https://godparticle72774.itch.io/c2pa-content-credentials-ab-853-media-validator/devlog/1949325/v100-release-dual-tier-basic-pro-workpaper-editions
+- Webhook Replay & Payload Diff Checker ($5.99 Basic / $11.99 Pro) · https://godparticle72774.itch.io/webhook-replay-payload-diff-checker · Devlog: https://godparticle72774.itch.io/webhook-replay-payload-diff-checker/devlog/1949346/v100-release-dual-tier-basic-pro-workpaper-editions
+- Zebra ZPL Label & Barcode Airlock ($6.99 Basic / $12.99 Pro) · https://godparticle72774.itch.io/zebra-zpl-label-barcode-airlock · Devlog: https://godparticle72774.itch.io/zebra-zpl-label-barcode-airlock/devlog/1949368/v100-release-dual-tier-basic-pro-workpaper-editions
+
 ## Apify Server Actors · OpenAPI 3.1
 Use the catalog standby_mcp field for authenticated /mcp calls.
 - agent-shield 0.1.6 · https://apify.com/godparticle/agent-shield
@@ -65,16 +75,16 @@ Use the catalog standby_mcp field for authenticated /mcp calls.
 - shopify-app-store-intel 0.1.3 · https://apify.com/godparticle/shopify-app-store-intel
 - shopify-sunset-lead-finder 0.1.3 · https://apify.com/godparticle/shopify-sunset-lead-finder
 
-## GitHub Marketplace & MIT SARIF 2.1.0 Actions (9 Repos)
-- https://github.com/GodParticle72774/shopguard-ci-action
-- https://github.com/GodParticle72774/policy-shield-action
-- https://github.com/GodParticle72774/irs-iris-1099-ci-action
-- https://github.com/GodParticle72774/cert-airlock-100
-- https://github.com/GodParticle72774/ec01-1099-mcp
-- https://github.com/GodParticle72774/gp-einvoice-mcp
-- https://github.com/GodParticle72774/ifrs18-esef-validator
-- https://github.com/GodParticle72774/eu-battery-passport-2027
-- https://github.com/GodParticle72774/gha-fleetguard-2027
+## Commercial CI SARIF 2.1.0 & Offline Suites
+- ShopGuard Offline & CI Pack · https://payhip.com/b/ewL8t
+- Policy Gate (Apify Store) · https://apify.com/godparticle/policy-gate
+- IRS 1099 IRIS & State Pack · https://payhip.com/b/YjcMb
+- TLS SC-081v3 & Chrome P-256 Pack · https://payhip.com/b/tSJU2
+- EU E-Invoice EN 16931 / KSeF Pack · https://payhip.com/b/zkQU7
+- IFRS 18 & ESEF 2027 Pack · https://payhip.com/b/5i6Lx
+- EU Battery Passport 2027 Pack · https://payhip.com/b/Gcho7
+- GHA FleetGuard 2027 CI Sunset Pack · https://payhip.com/b/6WOwU
+- EU Data Act Cloud Switching Pack · https://payhip.com/b/nIH1d
 
 ## Browser playgrounds · local processing
 https://godparticle.dev/playgrounds/chrome-p256-chain.html
@@ -111,37 +121,40 @@ https://godparticle.dev/playgrounds/cert-airlock-100/
 - cert-airlock-100-org ($249/yr) · https://buy.polar.sh/polar_cl_dt2ivAiXeC2ndbyvtEeDFA1QZSDxvAbT3Zy3m1nqAak
 - 2027-compliance-5seat-team-pack ($299) · https://buy.polar.sh/polar_cl_R9mWjGaIgxE4mZVwkOIZgGTtsJwEElGrzOvmp4DKuj0
 
-## SkillHQ & Agensi MoR Packs & Bundles
+## SkillHQ & Agensi MoR Packs & Bundles (26 Live Skills + 2 Bundles on Agensi)
 - SkillHQ IRS 1099 IRIS/DA · https://skillhq.dev/skills/godparticle72774/irs-2027-1099-iris-da-migration-pack
 - SkillHQ DE XRechnung / EN 16931 · https://skillhq.dev/skills/godparticle72774/de-2027-xrechnung-zugferd-en16931-pack
 - SkillHQ CA/B SC-081 TLS · https://skillhq.dev/skills/godparticle72774/cab-sc081-100day-tls-acme-ari-pack
 - SkillHQ IFRS 18 ESEF 2027 · https://skillhq.dev/skills/godparticle72774/ifrs18-esef-2027-validator-pack
 - SkillHQ EU Battery Passport 2027 · https://skillhq.dev/skills/godparticle72774/eu-battery-passport-2027-pack
-- Agensi IRS 1099 IRIS/DA · https://www.agensi.io/skills/irs-2027-1099-iris-1099-da-migration-pack
-- Agensi DE XRechnung / EN 16931 · https://www.agensi.io/skills/germany-2027-xrechnung-zugferd-en-16931-pack
-- Agensi CA/B SC-081 TLS · https://www.agensi.io/skills/ca-b-sc-081-100-day-tls-acme-ari-pack
-- Agensi IFRS 18 ESEF 2027 · https://www.agensi.io/skills/ifrs-18-and-esef-2027-validator-pack
-- Agensi EU Battery Passport 2027 · https://www.agensi.io/skills/eu-battery-passport-2027-auditor
-- Agensi GHA FleetGuard 2027 · https://www.agensi.io/skills/gha-fleetguard-2027-ci-sunset-pack
-- Agensi Chrome 164 P-256 CA Gate · https://www.agensi.io/skills/chrome-164-p-256-ca-gate
-- Agensi Shopify Expiring Token Audit · https://www.agensi.io/skills/shopify-expiring-token-audit
-- Agensi GHA Q1 Auth Cutover 2027 · https://www.agensi.io/skills/gha-q1-auth-cutover-2027-pack
-- Agensi Google CSE 2027 Shutdown Auditor · https://www.agensi.io/skills/google-cse-shutdown-2027-pack
-- Agensi Receipt Binder Ed25519 · https://www.agensi.io/skills/gp-receipt-as-product-ed25519-pack
-- Agensi US HTS Chapter 99 Tariff Checker · https://www.agensi.io/skills/us-hts-chapter-99-tariff-checker
-- Agensi Google Consent Mode v2 & MV3 Auditor · https://www.agensi.io/skills/google-consent-mode-v2-and-mv3-auditor
-- Agensi Passkey DBSC & WebAuthn Auth Auditor · https://www.agensi.io/skills/passkey-dbsc-and-webauthn-auth-auditor
-- Agensi Webhook Replay & Payload Diff Checker · https://www.agensi.io/skills/webhook-replay-and-payload-diff-checker
-- Agensi Game Release Preflight Airlock · https://www.agensi.io/skills/game-release-preflight-airlock
-- Agensi EU Data Act Cloud Switching Auditor (EU 2023/2854) · https://www.agensi.io/skills/eu-data-act-cloud-switching-auditor-eu-2023-2854
-- Agensi FedRAMP 20x OSCAL Validator · https://www.agensi.io/skills/fedramp-20x-oscal-validator
-- Agensi Terraform State Secret Validator · https://www.agensi.io/skills/terraform-state-secret-validator
-- Agensi Play Billing 8, Xcode 27 & Gradle 9 Validator · https://www.agensi.io/skills/play-billing-8-xcode-27-and-gradle-9-validator
-- Agensi Bank Statement OFX QFX and MT940 Validator · https://www.agensi.io/skills/bank-statement-ofx-qfx-and-mt940-validator
-- Agensi Zebra ZPL Label and Barcode Airlock · https://www.agensi.io/skills/zebra-zpl-label-and-barcode-airlock
-- Agensi Windows Autopilot and Update Compliance Auditor · https://www.agensi.io/skills/windows-autopilot-and-update-compliance-auditor
-- Agensi 2027 US & EU Compliance 5-Pack Bundle ($69) · https://www.agensi.io/bundles/godparticle-2027-us-eu-compliance-5-pack-bundle
-- Agensi 2027 Developer & CI Security 3-Pack Bundle ($42) · https://www.agensi.io/bundles/godparticle-2027-developer-ci-security-3-pack-bundle
+- Agensi IRS 1099 IRIS/DA ($14) · https://www.agensi.io/skills/irs-2027-1099-iris-1099-da-migration-pack
+- Agensi DE XRechnung / EN 16931 ($14) · https://www.agensi.io/skills/germany-2027-xrechnung-zugferd-en-16931-pack
+- Agensi CA/B SC-081 TLS ($9) · https://www.agensi.io/skills/ca-b-sc-081-100-day-tls-acme-ari-pack
+- Agensi IFRS 18 ESEF 2027 ($14) · https://www.agensi.io/skills/ifrs-18-and-esef-2027-validator-pack
+- Agensi EU Battery Passport 2027 ($14) · https://www.agensi.io/skills/eu-battery-passport-2027-auditor
+- Agensi GHA FleetGuard 2027 ($9) · https://www.agensi.io/skills/gha-fleetguard-2027-ci-sunset-pack
+- Agensi Chrome 164 P-256 CA Gate ($9) · https://www.agensi.io/skills/chrome-164-p-256-ca-gate
+- Agensi Shopify Expiring Token Audit ($9) · https://www.agensi.io/skills/shopify-expiring-token-audit
+- Agensi GHA Q1 Auth Cutover 2027 ($9) · https://www.agensi.io/skills/gha-q1-auth-cutover-2027-pack
+- Agensi Google CSE 2027 Shutdown Auditor ($8) · https://www.agensi.io/skills/google-cse-shutdown-2027-pack
+- Agensi Receipt Binder Ed25519 ($8) · https://www.agensi.io/skills/gp-receipt-as-product-ed25519-pack
+- Agensi US HTS Chapter 99 Tariff Checker ($14) · https://www.agensi.io/skills/us-hts-chapter-99-tariff-checker
+- Agensi Google Consent Mode v2 & MV3 Auditor ($8) · https://www.agensi.io/skills/google-consent-mode-v2-and-mv3-auditor
+- Agensi Passkey DBSC & WebAuthn Auth Auditor ($9) · https://www.agensi.io/skills/passkey-dbsc-and-webauthn-auth-auditor
+- Agensi Webhook Replay & Payload Diff Checker ($8) · https://www.agensi.io/skills/webhook-replay-and-payload-diff-checker
+- Agensi Game Release Preflight Airlock ($8) · https://www.agensi.io/skills/game-release-preflight-airlock
+- Agensi EU Data Act Cloud Switching Auditor (EU 2023/2854) ($15) · https://www.agensi.io/skills/eu-data-act-cloud-switching-auditor-eu-2023-2854
+- Agensi FedRAMP 20x OSCAL Validator ($15) · https://www.agensi.io/skills/fedramp-20x-oscal-validator
+- Agensi Terraform State Secret Validator ($9) · https://www.agensi.io/skills/terraform-state-secret-validator
+- Agensi Play Billing 8, Xcode 27 & Gradle 9 Validator ($9) · https://www.agensi.io/skills/play-billing-8-xcode-27-and-gradle-9-validator
+- Agensi Bank Statement OFX QFX and MT940 Validator ($14) · https://www.agensi.io/skills/bank-statement-ofx-qfx-and-mt940-validator
+- Agensi Zebra ZPL Label and Barcode Airlock ($8) · https://www.agensi.io/skills/zebra-zpl-label-and-barcode-airlock
+- Agensi Windows Autopilot and Update Compliance Auditor ($9) · https://www.agensi.io/skills/windows-autopilot-and-update-compliance-auditor
+- Agensi Manuscript Statistical Integrity Auditor ($14) · https://www.agensi.io/skills/manuscript-statistical-integrity-auditor
+- Agensi California AB 853 and C2PA Content Credentials Validator ($12) · https://www.agensi.io/skills/california-ab-853-and-c2pa-content-credentials-validator
+- Agensi FLSA 2027 Independent Contractor Classification Auditor ($12) · https://www.agensi.io/skills/flsa-2027-independent-contractor-classification-auditor
+- Agensi 2027 US & EU Compliance 5-Pack Bundle ($39) · https://www.agensi.io/bundles/godparticle-2027-us-eu-compliance-5-pack-bundle
+- Agensi 2027 Developer & CI Security 3-Pack Bundle ($24) · https://www.agensi.io/bundles/godparticle-2027-developer-ci-security-3-pack-bundle
 
 ## MCP Directories (Glama 9/9 incl. eu-data-act-jan12-switching-airlock 1.0.1, mcpservers.org 8/8 Live + 1 Free Queue, TensorBlock 9/9 Merged, MCP Shelf 8/8 Free Queue >= 2027-01-25/26)
 - Glama m2m-x402-oracles · https://glama.ai/mcp/connectors/io.github.GodParticle72774/m2m-x402-oracles
@@ -164,43 +177,55 @@ https://godparticle.dev/playgrounds/cert-airlock-100/
 - TensorBlock gha-fleetguard-2027 (8/8 merged) · https://tensorblock.co/mcp/servers/github-godparticle72774-gha-fleetguard-2027-0c126385
 - TensorBlock eu-data-act-jan12-switching-airlock (9/9 merged) · https://www.tensorblock.co/mcp/servers/github-godparticle72774-eu-data-act-jan12-switching-airlock-b0a1fc79
 
-## Payhip Offline Packs & Suites (36)
-- IRS 1099 IRIS/DA ($19) · https://payhip.com/b/YjcMb
-- DE XRechnung / EN 16931 ($19) · https://payhip.com/b/zkQU7
-- CA/B SC-081 TLS & ACME ARI ($19) · https://payhip.com/b/tSJU2
-- IFRS 18 & ESEF 2027 ($19) · https://payhip.com/b/5i6Lx
-- EU Battery Passport 2027 ($19) · https://payhip.com/b/Gcho7
-- GHA FleetGuard 2027 ($19) · https://payhip.com/b/6WOwU
-- Chrome 164 P-256 CA ($19) · https://payhip.com/b/AL5PS
-- GHA Q1 Auth Cutover 2027 ($19) · https://payhip.com/b/dGDzJ
-- Shopify Expiring Token Audit ($19) · https://payhip.com/b/zHTy0
-- Receipt Binder Ed25519 ($19) · https://payhip.com/b/O3ale
-- Google CSE 2027 Shutdown Auditor ($19) · https://payhip.com/b/JV94h
-- Lemon Squeezy 2027 Shutdown Churn Auditor ($19) · https://payhip.com/b/hB923
-- TY 2026 Form W-2 OBBBA Filing & Overtime Auditor ($19) · https://payhip.com/b/vWJuR
-- Microsoft 365 SMTP Basic Auth 2027 Auditor ($19) · https://payhip.com/b/zX5iC
-- AI Model & API Sunset 2027 Auditor ($19) · https://payhip.com/b/luB5o
-- EU Data Act Cloud Switching Auditor (EU 2023/2854) ($19) · https://payhip.com/b/nIH1d
-- FedRAMP 20x OSCAL Validator ($19) · https://payhip.com/b/9mAn3
-- US HTS Chapter 99 Tariff Checker ($19) · https://payhip.com/b/4lIGY
-- Terraform State Secret Validator ($19) · https://payhip.com/b/qNLJr
-- Google Consent Mode v2 and MV3 Auditor ($19) · https://payhip.com/b/1MPqj
-- Passkey DBSC and WebAuthn Auth Auditor ($19) · https://payhip.com/b/lD9tr
-- Webhook Replay and Payload Diff Checker ($19) · https://payhip.com/b/7kFR9
-- Game Release Preflight Airlock ($19) · https://payhip.com/b/Q3nI4
-- Bank Statement OFX QFX and MT940 Validator ($19) · https://payhip.com/b/AqHmk
-- Manuscript Statistical Integrity Auditor ($19) · https://payhip.com/b/bL5rj
-- Zebra ZPL Label and Barcode Airlock ($19) · https://payhip.com/b/VswC8
-- Windows Autopilot and Update Compliance Auditor ($19) · https://payhip.com/b/yMNeo
-- Play Billing 8 Xcode 27 and Gradle 9 Validator ($19) · https://payhip.com/b/QNWcn
-- California AB 853 and C2PA Content Credentials Validator ($19) · https://payhip.com/b/YfNSC
-- FLSA 2027 Independent Contractor Classification Auditor ($19) · https://payhip.com/b/rW6BZ
-- CBP Foreign Importer of Record Manifest Validator ($19) · https://payhip.com/b/9Me8n
-- Grafana 12 AngularJS Removal and Migration Linter ($19) · https://payhip.com/b/zBV9H
-- MySQL to Cloudflare D1 Schema Migration Validator ($19) · https://payhip.com/b/fFVyD
-- ShopGuard Offline Pack ($29) · https://payhip.com/b/ewL8t
-- 2027 Compliance Pro Pass ($149) · https://payhip.com/b/kwZar
-- 2027 Compliance 5-Seat Team Pack ($299) · https://payhip.com/b/zBwAQ
+## Payhip Offline Packs & Suites (46 Active: 33 Pro Workpaper + 10 Basic + ShopGuard + 2 Suites)
+- IRS 1099 IRIS/DA (Pro Workpaper $14.99) · https://payhip.com/b/YjcMb
+- DE XRechnung / EN 16931 (Pro Workpaper $14.99) · https://payhip.com/b/zkQU7
+- CA/B SC-081 TLS & ACME ARI (Pro Workpaper $12.99) · https://payhip.com/b/tSJU2
+- IFRS 18 & ESEF 2027 (Pro Workpaper $14.99) · https://payhip.com/b/5i6Lx
+- EU Battery Passport 2027 (Pro Workpaper $14.99) · https://payhip.com/b/Gcho7
+- GHA FleetGuard 2027 (Pro Workpaper $12.99) · https://payhip.com/b/6WOwU
+- Chrome 164 P-256 CA (Pro Workpaper $12.99) · https://payhip.com/b/AL5PS
+- GHA Q1 Auth Cutover 2027 (Pro Workpaper $11.99) · https://payhip.com/b/dGDzJ
+- Shopify Expiring Token Audit (Pro Workpaper $11.99) · https://payhip.com/b/zHTy0
+- Receipt Binder Ed25519 (Pro Workpaper $11.99) · https://payhip.com/b/O3ale
+- Google CSE 2027 Shutdown Auditor (Pro Workpaper $11.99) · https://payhip.com/b/JV94h
+- Lemon Squeezy 2027 Shutdown Churn Auditor (Pro Workpaper $11.99) · https://payhip.com/b/hB923
+- TY 2026 Form W-2 OBBBA Filing & Overtime Auditor (Pro Workpaper $14.99) · https://payhip.com/b/vWJuR
+- Microsoft 365 SMTP Basic Auth 2027 Auditor (Pro Workpaper $11.99) · https://payhip.com/b/zX5iC
+- AI Model & API Sunset 2027 Auditor (Pro Workpaper $11.99) · https://payhip.com/b/luB5o
+- EU Data Act Cloud Switching Auditor (EU 2023/2854) (Pro Workpaper $14.99) · https://payhip.com/b/nIH1d
+- FedRAMP 20x OSCAL Validator (Pro Workpaper $14.99) · https://payhip.com/b/9mAn3
+- US HTS Chapter 99 Tariff Checker (Pro Workpaper $14.99) · https://payhip.com/b/4lIGY
+- Terraform State Secret Validator (Pro Workpaper $12.99) · https://payhip.com/b/qNLJr
+- Google Consent Mode v2 and MV3 Auditor (Pro Workpaper $11.99) · https://payhip.com/b/1MPqj
+- Passkey DBSC and WebAuthn Auth Auditor (Pro Workpaper $11.99) · https://payhip.com/b/lD9tr
+- Webhook Replay and Payload Diff Checker (Pro Workpaper $11.99) · https://payhip.com/b/7kFR9
+- Game Release Preflight Airlock (Pro Workpaper $11.99) · https://payhip.com/b/Q3nI4
+- Bank Statement OFX QFX and MT940 Validator (Pro Workpaper $14.99) · https://payhip.com/b/AqHmk
+- Manuscript Statistical Integrity Auditor (Pro Workpaper $14.99) · https://payhip.com/b/bL5rj
+- Zebra ZPL Label and Barcode Airlock (Pro Workpaper $11.99) · https://payhip.com/b/VswC8
+- Windows Autopilot and Update Compliance Auditor (Pro Workpaper $12.99) · https://payhip.com/b/yMNeo
+- Play Billing 8 Xcode 27 and Gradle 9 Validator (Pro Workpaper $12.99) · https://payhip.com/b/QNWcn
+- California AB 853 and C2PA Content Credentials Validator (Pro Workpaper $12.99) · https://payhip.com/b/YfNSC
+- FLSA 2027 Independent Contractor Classification Auditor (Pro Workpaper $12.99) · https://payhip.com/b/rW6BZ
+- CBP Foreign Importer of Record Manifest Validator (Pro Workpaper $12.99) · https://payhip.com/b/9Me8n
+- Grafana 12 AngularJS Removal and Migration Linter (Pro Workpaper $11.99) · https://payhip.com/b/zBV9H
+- MySQL to Cloudflare D1 Schema Migration Validator (Pro Workpaper $11.99) · https://payhip.com/b/fFVyD
+- ShopGuard VS Code Pro ($14.99) · https://payhip.com/b/ewL8t
+- 2027 Compliance Pro Pass ($59 · 10 Pro Packs) · https://payhip.com/b/kwZar
+- 2027 Compliance 5-Seat Team Pack ($119 · 10 Pro Packs) · https://payhip.com/b/zBwAQ
+
+### Payhip Basic Impulse Editions (10)
+- EU Data Act Cloud Switching Basic Checker ($7.99) · https://payhip.com/b/8UWlJ
+- FedRAMP 20x OSCAL Basic Validator ($7.99) · https://payhip.com/b/HmP78
+- IRS 2027 1099-IRIS and 1099-DA Basic Checker ($7.99) · https://payhip.com/b/zt9Jv
+- IFRS 18 and ESEF 2027 Basic Validator ($7.99) · https://payhip.com/b/ETt6F
+- Germany 2027 XRechnung and EN 16931 Basic Checker ($7.99) · https://payhip.com/b/diQCA
+- CA/B 100-Day TLS and ACME-ARI Basic Checker ($6.99) · https://payhip.com/b/5Vd0g
+- GitHub Actions 2027 CI Sunset Basic Linter ($6.99) · https://payhip.com/b/wvj8E
+- Terraform State Secret Basic Validator ($6.99) · https://payhip.com/b/Vn5qW
+- US HTS Chapter 99 Tariff Basic Checker ($7.99) · https://payhip.com/b/tUTGR
+- Shopify 2027 Expiring Token Basic Auditor ($6.99) · https://payhip.com/b/2rody
 
 ## MCP tools by server
 - m2m-x402-oracles · npi_oig_verify, npi_oig_batch_10, shopguard_scripttag_audit, roth_catchup_2027_audit, sc081_tls_readiness, gha_2027_sunset_lint

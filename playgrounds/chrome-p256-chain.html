@@ -8,225 +8,80 @@
 <title>Chrome 164 ECDSA P-256 CA Chain Checker · GodParticle</title>
 <link rel="canonical" href="https://godparticle.dev/playgrounds/chrome-p256-chain.html">
 <style>
-  /* GodParticle Design System: Material Design 3 Layout + Apple HIG */
-  :root {
-    color-scheme: dark light;
-    --sp-2: 6px; --sp-3: 8px; --sp-4: 12px; --sp-5: 16px; --sp-6: 24px; --sp-7: 32px; --sp-9: 48px;
-    --surface: #0b0f15; --surface-1: #111822; --surface-2: #17212e; --surface-3: #1f2c3d; --surface-code: #080c11;
-    --outline: #233041; --outline-strong: #34465d;
-    --text: #f1f5f9; --muted: #97a9bc;
-    --ok: #34d399; --ok-fill: #0c6e53; --ok-sub: rgba(52,211,153,.13);
-    --warn: #fbbf24; --bad: #f87171;
-    --primary: #5ba4ff; --primary-fill: #1b5dd3;
-    --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
-    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 20px rgba(0,0,0,.18);
-    /* aliases used in compact inline rules */
-    --bg: var(--surface); --s1: var(--surface-1); --s2: var(--surface-2); --sc: var(--surface-code);
-    --ol: var(--outline); --os: var(--outline-strong); --tx: var(--text); --mu: var(--muted);
-    --of: var(--ok-fill); --wn: var(--warn); --bd: var(--bad); --pr: var(--primary); --pf: var(--primary-fill);
-    --m: var(--mono); --sh: var(--shadow);
-  }
-  @media (prefers-color-scheme: light) {
-    :root {
-      --surface: #f7f9fc; --surface-1: #ffffff; --surface-2: #eef3f9; --surface-3: #e3ebf5; --surface-code: #f1f5f9;
-      --outline: #d5dfeb; --outline-strong: #aebecd;
-      --text: #0f172a; --muted: #475569;
-      --ok: #047857; --ok-fill: #047857; --ok-sub: rgba(4,120,87,.1);
-      --warn: #b45309; --bad: #b91c1c;
-      --primary: #1453c2; --primary-fill: #1453c2;
-      --shadow: 0 1px 2px rgba(15,23,42,.05), 0 6px 18px rgba(15,23,42,.05);
-    }
-  }
-  *, *::before, *::after { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    padding: var(--sp-6) max(16px, 4vw, env(safe-area-inset-left)) max(48px, env(safe-area-inset-bottom)) max(16px, 4vw, env(safe-area-inset-right));
-    background: var(--surface); color: var(--text);
-    font: 16px/1.58 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable", "Segoe UI", system-ui, Roboto, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  main { max-width: 960px; margin: 0 auto; }
-  a { color: var(--primary); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .pg-bar {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px;
-    padding-bottom: 14px; margin-bottom: 24px; border-bottom: 1px solid var(--outline);
-  }
-  .pg-back {
-    display: inline-flex; align-items: center; min-height: 44px;
-    font-weight: 600; font-size: 0.9rem; color: var(--text);
-  }
-  .pg-back:hover { color: var(--primary); text-decoration: none; }
-  .pg-badge {
-    display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
-    border: 1px solid rgba(52,211,153,.35); background: var(--ok-sub);
-    font: 600 0.73rem/1.35 var(--mono); letter-spacing: .05em; color: var(--ok); text-transform: uppercase;
-  }
-  small { font: 600 0.74rem/1.4 var(--mono); letter-spacing: .06em; color: var(--ok); text-transform: uppercase; }
-  h1 { margin: 0 0 12px; font-size: clamp(1.65rem, 3.8vw, 2.35rem); line-height: 1.12; letter-spacing: -.03em; font-weight: 750; }
-  .lead { color: var(--muted); margin: 0 0 24px; max-width: 68ch; font-size: 1.01rem; line-height: 1.6; }
-  .lead strong { color: var(--text); font-weight: 600; }
-  .card {
-    background: var(--surface-1); border: 1px solid var(--outline); border-radius: 14px;
-    padding: 24px; margin-bottom: 24px; box-shadow: var(--shadow);
-  }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 14px; }
-  label { display: block; font-size: 0.86rem; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
-  label strong { color: var(--text); }
-  input, select, textarea {
-    width: 100%; padding: 11px 13px; border-radius: 10px;
-    border: 1px solid var(--outline-strong); background: var(--surface-code); color: var(--text);
-    font: 0.84rem/1.5 var(--mono);
-  }
-  select { min-height: 44px; margin-bottom: 14px; max-width: 360px; }
-  textarea { min-height: 150px; resize: vertical; }
-  .row { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
-  button, .pill {
-    display: inline-flex; align-items: center; justify-content: center;
-    min-height: 44px; padding: 9px 16px; border-radius: 10px;
-    border: 1px solid var(--outline-strong); background: var(--surface-2); color: var(--text);
-    font: 600 0.88rem/1.2 inherit; cursor: pointer; text-decoration: none; white-space: nowrap;
-    transition: background-color 140ms ease, border-color 140ms ease;
-  }
-  button:hover, .pill:hover { border-color: var(--primary); background: var(--surface-3); text-decoration: none; }
-  :focus-visible { outline: 2px solid var(--ok); outline-offset: 3px; }
-  .primary { background: var(--primary-fill); border-color: var(--primary); color: #ffffff; }
-  .primary:hover { background: var(--primary); color: #07101d; }
-  .accent { background: var(--ok-fill); border-color: var(--ok); color: #ffffff; }
-  .accent:hover { background: var(--ok); color: #071510; }
-  #out { margin-top: 4px; }
-  #out > p:first-child {
-    margin: 0 0 12px; padding: 11px 14px; border-radius: 10px;
-    background: var(--surface-2); border: 1px solid var(--outline); font-size: 0.91rem;
-  }
-  pre {
-    background: var(--surface-code); border: 1px solid var(--outline); border-radius: 10px;
-    padding: 14px 16px; overflow-x: auto; font: 0.81rem/1.5 var(--mono); white-space: pre-wrap; margin: 0;
-  }
-  .table-wrap {
-    width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
-    border: 1px solid var(--outline); border-radius: 10px; background: var(--surface-1);
-    margin-top: 12px;
-  }
-  table {
-    width: 100%; border-collapse: collapse; font-size: 0.86rem; line-height: 1.48;
-    font-variant-numeric: tabular-nums; overflow-wrap: normal; word-break: normal;
-  }
-  th, td {
-    padding: 10px 14px; border-bottom: 1px solid var(--outline);
-    text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal;
-  }
-  tbody tr:last-child td { border-bottom: none; }
-  thead th, tr:first-child th {
-    background: var(--surface-2); color: var(--muted);
-    font: 600 0.73rem/1.35 var(--mono); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap;
-  }
-  code { font: 0.84em var(--mono); padding: 2px 6px; border-radius: 5px; background: var(--surface-2); overflow-wrap: break-word; }
-  .ok { color: var(--ok); font-weight: 650; }
-  .bad { color: var(--bad); font-weight: 650; }
-  .warn { color: var(--warn); font-weight: 650; }
-  details {
-    margin-top: 12px; border: 1px solid var(--outline); border-radius: 10px;
-    background: var(--surface-code); padding: 0 14px;
-  }
-  details[open] { padding-bottom: 12px; }
-  summary {
-    cursor: pointer; min-height: 44px; display: flex; align-items: center;
-    font: 600 0.85rem/1.4 inherit; color: var(--muted);
-  }
-  summary:hover { color: var(--text); }
-  details[open] summary { border-bottom: 1px solid var(--outline); margin-bottom: 10px; color: var(--text); }
-  .cta {
-    margin-top: 20px; padding: 18px 20px; border-radius: 12px;
-    background: var(--surface-2); border: 1px solid var(--outline);
-  }
-  .cta-sub { margin: 6px 0 14px; font-size: 0.88rem; color: var(--muted); }
-  .cta-links { display: flex; flex-wrap: wrap; gap: 8px; }
-  .cta .pill:not(.primary):not(.accent) { background: var(--surface-1); border-color: var(--outline); }
-  .tiers {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
-    font-size: 0.85rem; color: var(--muted); margin-top: 16px;
-  }
-  .note { font-size: 0.82rem; color: var(--muted); margin-top: 12px; }
-  @media (max-width: 679px) {
-    .table-wrap { border: none; background: transparent; overflow-x: visible; }
-    table.resp-table, table.resp-table tbody { display: block; width: 100%; }
-    table.resp-table thead {
-      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
-    }
-    table.resp-table tbody tr {
-      display: block; padding: 14px; margin-bottom: 10px;
-      background: var(--surface-2); border: 1px solid var(--outline); border-radius: 10px;
-    }
-    table.resp-table tbody tr:last-child { margin-bottom: 0; }
-    table.resp-table td {
-      display: block; padding: 7px 0; border-bottom: 1px solid var(--outline);
-      white-space: normal; overflow-wrap: break-word;
-    }
-    table.resp-table td:first-child { padding-top: 0; }
-    table.resp-table td:last-child { padding-bottom: 0; border-bottom: none; }
-    table.resp-table td::before {
-      content: attr(data-label); display: block; margin-bottom: 3px;
-      font: 600 0.71rem/1.3 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted);
-    }
-  }
-  @media (max-width: 599px) {
-    .card { padding: 16px; }
-    .grid { grid-template-columns: 1fr; }
-    button, .pill { white-space: normal; text-align: center; }
-    .row button { flex: 1 1 100%; }
-    select { width: 100%; max-width: none; }
-    .cta-links .pill { flex: 1 1 auto; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition: none !important; }
-  }
+:root{color-scheme:dark light;--bg:#0b0f15;--s1:#111822;--s2:#17212e;--s3:#1f2c3d;--sc:#080c11;--ol:#233041;--os:#34465d;--tx:#f1f5f9;--mu:#97a9bc;--ok:#34d399;--of:#0c6e53;--oks:rgba(52,211,153,.13);--wn:#fbbf24;--bd:#f87171;--pr:#5ba4ff;--pf:#1b5dd3;--m:ui-monospace,"SF Mono",Consolas,monospace;--sh:0 1px 2px rgba(0,0,0,.3),0 8px 20px rgba(0,0,0,.18)}
+@media(prefers-color-scheme:light){:root{--bg:#f7f9fc;--s1:#fff;--s2:#eef3f9;--s3:#e3ebf5;--sc:#f1f5f9;--ol:#d5dfeb;--os:#aebecd;--tx:#0f172a;--mu:#475569;--ok:#047857;--of:#047857;--oks:rgba(4,120,87,.1);--wn:#b45309;--bd:#b91c1c;--pr:#1453c2;--pf:#1453c2;--sh:0 1px 2px rgba(15,23,42,.05),0 6px 18px rgba(15,23,42,.05)}}
+*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;padding:24px max(16px,4vw,env(safe-area-inset-left)) max(48px,env(safe-area-inset-bottom)) max(16px,4vw,env(safe-area-inset-right));background:var(--bg);color:var(--tx);font:16px/1.58 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:960px;margin:0 auto}a{color:var(--pr);text-decoration:none}a:hover{text-decoration:underline}
+.pg-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;padding-bottom:14px;margin-bottom:24px;border-bottom:1px solid var(--ol)}
+.pg-back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:.9rem;color:var(--tx)}.pg-back:hover{color:var(--pr);text-decoration:none}
+.pg-badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;border:1px solid rgba(52,211,153,.35);background:var(--oks);font:600 .73rem/1.35 var(--m);letter-spacing:.05em;color:var(--ok);text-transform:uppercase}
+h1{margin:0 0 12px;font-size:clamp(1.65rem,3.8vw,2.35rem);line-height:1.12;letter-spacing:-.03em;font-weight:750}
+.lead{color:var(--mu);margin:0 0 24px;max-width:68ch;font-size:1.01rem;line-height:1.6}.lead strong{color:var(--tx);font-weight:600}
+.card{background:var(--s1);border:1px solid var(--ol);border-radius:14px;padding:24px;margin-bottom:24px;box-shadow:var(--sh)}
+.lbl{display:block;font-size:.86rem;color:var(--mu);font-weight:600;margin-bottom:6px}.lbl strong{color:var(--tx)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 16px}
+button,.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;border-radius:10px;border:1px solid var(--os);background:var(--s2);color:var(--tx);font:600 .88rem/1.2 inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
+button:hover,.pill:hover{border-color:var(--pr);background:var(--s3);text-decoration:none}:focus-visible{outline:2px solid var(--ok);outline-offset:3px}
+.primary{background:var(--pf);border-color:var(--pr);color:#fff}.primary:hover{background:var(--pr);color:#07101d}
+.accent{background:var(--of);border-color:var(--ok);color:#fff}.accent:hover{background:var(--ok);color:#071510}
+#out{margin-top:4px}#out>p:first-child{margin:0 0 12px;padding:11px 14px;border-radius:10px;background:var(--s2);border:1px solid var(--ol);font-size:.91rem}
+pre{background:var(--sc);border:1px solid var(--ol);border-radius:10px;padding:14px 16px;overflow-x:auto;font:.81rem/1.5 var(--m);white-space:pre-wrap;margin:0}
+pre.sample{max-height:210px;overflow:auto;border-color:var(--os);margin-bottom:12px}
+.table-wrap{width:100%;overflow-x:auto;border:1px solid var(--ol);border-radius:10px;background:var(--s1);margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:.86rem;line-height:1.48;font-variant-numeric:tabular-nums}
+th,td{padding:10px 14px;border-bottom:1px solid var(--ol);text-align:left;vertical-align:top}tbody tr:last-child td{border-bottom:none}
+thead th{background:var(--s2);color:var(--mu);font:600 .73rem/1.35 var(--m);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+code{font:.84em var(--m);padding:2px 6px;border-radius:5px;background:var(--s2);overflow-wrap:break-word}
+.ok{color:var(--ok);font-weight:650}.bad{color:var(--bd);font-weight:650}.warn{color:var(--wn);font-weight:650}
+.cta{margin-top:20px;padding:18px 20px;border-radius:12px;background:var(--s2);border:1px solid var(--ol)}
+.cta-sub{margin:6px 0 14px;font-size:.88rem;color:var(--mu)}.cta-links{display:flex;flex-wrap:wrap;gap:8px}.cta .pill:not(.primary):not(.accent){background:var(--s1);border-color:var(--ol)}
+.tiers{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:.85rem;color:var(--mu);margin-top:16px}
+@media(max-width:679px){.table-wrap{border:none;background:transparent;overflow-x:visible}table.resp-table,table.resp-table tbody{display:block;width:100%}table.resp-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}table.resp-table tbody tr{display:block;padding:14px;margin-bottom:10px;background:var(--s2);border:1px solid var(--ol);border-radius:10px}table.resp-table tbody tr:last-child{margin-bottom:0}table.resp-table td{display:block;padding:7px 0;border-bottom:1px solid var(--ol);white-space:normal;overflow-wrap:break-word}table.resp-table td:last-child{border-bottom:none}table.resp-table td::before{content:attr(data-label);display:block;margin-bottom:3px;font:600 .71rem/1.3 var(--m);letter-spacing:.05em;text-transform:uppercase;color:var(--mu)}}
+@media(max-width:599px){.card{padding:16px}button,.pill{white-space:normal;text-align:center}.row button{flex:1 1 100%}.cta-links .pill{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
   <div class="pg-bar">
     <a class="pg-back" href="https://godparticle.dev/">&larr; Back to godparticle.dev</a>
-    <span class="pg-badge">Zero Cloud Upload · connect-src 'none'</span>
+    <span class="pg-badge">Locked Sample Demo · connect-src 'none'</span>
   </div>
   <h1>Chrome 164 ECDSA P-256 CA Chain Checker</h1>
-  <p class="lead">Inspects PEM X.509 certificate chains in browser memory for <strong>Chrome 164 (March 15, 2027)</strong> distrust of <code>CA:TRUE</code> root/intermediate/cross-certificates using <strong>ECDSA P-256</strong> (<code>OID 1.2.840.10045.3.1.7</code>). Leaf server certs (<code>CA:FALSE</code>) using P-256 are explicitly <strong>exempt</strong>.</p>
+  <p class="lead">Inspects locked sample PEM X.509 certificate chains in browser memory for <strong>Chrome 164 (March 15, 2027)</strong> distrust of <code>CA:TRUE</code> root/intermediate/cross-certificates using <strong>ECDSA P-256</strong> (<code>OID 1.2.840.10045.3.1.7</code>). Leaf server certs (<code>CA:FALSE</code>) using P-256 are explicitly <strong>exempt</strong>.</p>
   <div class="card">
-    <label for="pemIn"><strong>Paste PEM certificate chain</strong> (up to 6 public certs; never paste private keys):</label>
-    <textarea id="pemIn" spellcheck="false" placeholder="-----BEGIN CERTIFICATE-----&#10;...&#10;-----END CERTIFICATE-----"></textarea>
+    <span class="lbl"><strong>Locked Sample PEM Fixture</strong> (select a sample chain to decode ASN.1 in browser memory):</span>
     <div class="row">
-      <button id="sample" class="accent" type="button">Test Broken 2027 Sample</button>
-      <button id="sampleOk" type="button">Test P-384 CA + P-256 Leaf (Exempt)</button>
-      <button id="run" class="primary" type="button">Inspect Chain Locally</button>
-      <button id="clear" type="button">Clear</button>
+      <button id="s1Btn" class="accent" type="button">Sample 1: Non-Compliant P-256 CA Chain</button>
+      <button id="s2Btn" class="primary" type="button">Sample 2: Passing P-384 CA + P-256 Leaf</button>
+      <button id="s3Btn" type="button">Sample 3: Exempt P-256 Leaf Edge Case</button>
     </div>
-    <div id="out"><pre>Click "Test Broken 2027 Sample" to inspect a synthetic P-256 Root/Intermediate CA + P-256 Leaf chain.</pre></div>
-    <section class="cta" aria-label="Full 2027 offline pack">
-      <strong>Unlock full Chrome 164 &amp; CA/B SC-081v3 offline suite</strong>
-      <p class="cta-sub">Scan multi-host PEM bundles, ACME ARI, and CycloneDX 1.6 CBOM locally — pure stdlib, zero cloud upload.</p>
+    <pre id="sampleView" class="sample" aria-label="Selected sample PEM chain"></pre>
+    <div id="out" aria-live="polite"></div>
+    <section class="cta" aria-label="Download offline pack">
+      <strong>Need to audit your own files? Download Basic ($6.99–$8.99) or Pro Workpaper Edition ($12.99–$17.99).</strong>
+      <p class="cta-sub">Scan multi-host PEM bundles, ACME ARI, and CycloneDX 1.6 CBOM locally with SARIF 2.1.0 + HTML Audit Certificates — pure stdlib.</p>
       <div class="cta-links">
-        <a class="pill accent" href="https://www.agensi.io/skills/ca-b-sc-081-100-day-tls-acme-ari-pack" target="_blank" rel="noopener">TLS Pack ($19 Agensi)</a>
-        <a class="pill primary" href="https://buy.polar.sh/polar_cl_KQGTQ8JO2nPjREZ4B990bMPeLZgVdDIQl71243HQw10" target="_blank" rel="noopener">Pro ($49 Polar MoR)</a>
-        <a class="pill" href="https://payhip.com/b/AL5PS" target="_blank" rel="noopener">Chrome P-256 ($19 Payhip)</a>
-        <a class="pill" href="https://skillhq.dev/skills/godparticle72774/cab-sc081-100day-tls-acme-ari-pack" target="_blank" rel="noopener">TLS Pack ($19 SkillHQ)</a>
-        <a class="pill" href="https://payhip.com/b/kwZar" target="_blank" rel="noopener">All 10 Packs ($149 Pro Pass)</a>
-        <a class="pill" href="https://buy.polar.sh/polar_cl_R9mWjGaIgxE4mZVwkOIZgGTtsJwEElGrzOvmp4DKuj0" target="_blank" rel="noopener">5-Seat Team ($299 Polar)</a>
+        <a class="pill" href="https://payhip.com/b/5Vd0g" target="_blank" rel="noopener">TLS Basic ($6.99)</a>
+        <a class="pill accent" href="https://payhip.com/b/AL5PS" target="_blank" rel="noopener">P-256 Pro ($12.99)</a>
+        <a class="pill primary" href="https://www.agensi.io/skills/chrome-164-p-256-ca-gate" target="_blank" rel="noopener">Agensi P-256 ($9)</a>
+        <a class="pill" href="https://www.agensi.io/skills/ca-b-sc-081-100-day-tls-acme-ari-pack" target="_blank" rel="noopener">Agensi TLS 100d ($9)</a>
+        <a class="pill" href="https://buy.polar.sh/polar_cl_KQGTQ8JO2nPjREZ4B990bMPeLZgVdDIQl71243HQw10" target="_blank" rel="noopener">Polar Pro ($49)</a>
+        <a class="pill" href="https://payhip.com/b/kwZar" target="_blank" rel="noopener">Pro Pass ($59)</a>
       </div>
     </section>
   </div>
   <div class="tiers">
-    <a class="pill" href="https://godparticle.dev/">Back to godparticle.dev</a>
-    <span>Free Preview: Browser + <code>cert_audit_chrome_p256_ca</code> · Deterministic technical validation software only.</span>
+    <a class="pill" href="https://godparticle.dev/privacy.html">Privacy</a>
+    <a class="pill" href="mailto:support@godparticle.dev">support@godparticle.dev</a>
+    <span>Deterministic technical validation software only — not security or legal advice.</span>
   </div>
 </main>
 <script>
-(function(){
-  const P256_OID = '1.2.840.10045.3.1.7';
-  const CURVES = {'1.2.840.10045.3.1.7':'secp256r1 (P-256)','1.3.132.0.34':'secp384r1 (P-384)','1.3.132.0.35':'secp521r1 (P-521)'};
-  const RDNS = {'2.5.4.3':'CN','2.5.4.6':'C','2.5.4.10':'O'};
-  const BROKEN_SAMPLE = `-----BEGIN CERTIFICATE-----
+(()=>{
+const P256='1.2.840.10045.3.1.7',CV={'1.2.840.10045.3.1.7':'secp256r1 (P-256)','1.3.132.0.34':'secp384r1 (P-384)','1.3.132.0.35':'secp521r1 (P-521)'},RD={'2.5.4.3':'CN','2.5.4.6':'C','2.5.4.10':'O'};
+const LEAF=`-----BEGIN CERTIFICATE-----
 MIIBSTCB76ADAgECAhRpF09OUE4CP3SQsnFGjL6cfSFKLjAKBggqhkjOPQQDAjAd
 MRswGQYDVQQDDBJEZW1vIFAyNTYgSW50ZXIgQ0EwHhcNMjYxMjAxMDAwMDAwWhcN
 MjcwMzAxMDAwMDAwWjAaMRgwFgYDVQQDDA9hcHAuZXhhbXBsZS5jb20wWTATBgcq
@@ -234,8 +89,8 @@ hkjOPQIBBggqhkjOPQMBBwNCAARsr5J7e+zbHKI6T2m3b6HxddwyJn0JbumcgKtB
 k2RwRhzP9KumHLbzN2JMx0/Ad0dq3eMptFrYD4mnuDE+XyCAoxAwDjAMBgNVHRMB
 Af8EAjAAMAoGCCqGSM49BAMCA0kAMEYCIQD0Y9JA0lG4SaAzupYp0nt5BqNznOL4
 pP9HF4ZR0fx3oAIhALzvbw+bienGTmOFrIj2h6LNId6FpQPFqqnEiCy5Dj7A
------END CERTIFICATE-----
------BEGIN CERTIFICATE-----
+-----END CERTIFICATE-----`;
+const BAD=LEAF+`\n-----BEGIN CERTIFICATE-----
 MIIBXjCCAQSgAwIBAgIUJw6YfRClJXK1pT3SJUIvoksyyXkwCgYIKoZIzj0EAwIw
 HDEaMBgGA1UEAwwRRGVtbyBQMjU2IFJvb3QgQ0EwHhcNMjYxMjAxMDAwMDAwWhcN
 MjcxMjAxMDAwMDAwWjAdMRswGQYDVQQDDBJEZW1vIFAyNTYgSW50ZXIgQ0EwWTAT
@@ -244,8 +99,7 @@ BgcqhkjOPQIBBggqhkjOPQMBBwNCAAQYXDaWD+bNR2VdoWklDu+fOlEqy0FwHvO4
 HRMBAf8EBTADAQH/MA4GA1UdDwEB/wQEAwIBhjAKBggqhkjOPQQDAgNIADBFAiAh
 YMDm2BPRgdGlYrdZ7vOv+bb5hQGKsdxEJwZF+kQw/QIhANEHEen9ryJ104gPL2pQ
 JsgHfug2214lt4OjEh+7hrFb
------END CERTIFICATE-----
------BEGIN CERTIFICATE-----
+-----END CERTIFICATE-----\n-----BEGIN CERTIFICATE-----
 MIIBXTCCAQOgAwIBAgIUPtxVvbxLF67zHd7XS9UyDJATA78wCgYIKoZIzj0EAwIw
 HDEaMBgGA1UEAwwRRGVtbyBQMjU2IFJvb3QgQ0EwHhcNMjYxMjAxMDAwMDAwWhcN
 MjcxMjAxMDAwMDAwWjAcMRowGAYDVQQDDBFEZW1vIFAyNTYgUm9vdCBDQTBZMBMG
@@ -255,7 +109,7 @@ EwEB/wQFMAMBAf8wDgYDVR0PAQH/BAQDAgGGMAoGCCqGSM49BAMCA0gAMEUCIHU9
 zA/JbNLL7m8E1cxZ8vltjtXgPVj7AspiS9Suqa8zAiEA1qztjdpeL/P0LmxzqtDR
 /5BmkgJUyvuy605c9IIExGo=
 -----END CERTIFICATE-----`;
-  const OK_SAMPLE = `-----BEGIN CERTIFICATE-----
+const OK=`-----BEGIN CERTIFICATE-----
 MIIBZTCB7aADAgECAhQZPFhkafsSvR9vzKl+yCMp3pLApDAKBggqhkjOPQQDAjAc
 MRowGAYDVQQDDBFEZW1vIFAzODQgUm9vdCBDQTAeFw0yNjEyMDEwMDAwMDBaFw0y
 NzAzMDEwMDAwMDBaMBkxFzAVBgNVBAMMDm9rLmV4YW1wbGUuY29tMFkwEwYHKoZI
@@ -264,8 +118,7 @@ q9B5MxbYwavhUAOEGi7t+0+p3DGxauubGb5XNJmzr9SW46MQMA4wDAYDVR0TAQH/
 BAIwADAKBggqhkjOPQQDAgNnADBkAjALt8woJcNZBZyfikVX8q3h97qD4SkGF3J4
 hCO7+Pjo06ZPqgC5Ell+liqPMjJ8vE8CMDRvQgwNi+8omOobybRBa+VnDc262hMe
 bqkg1lTqjIm8go4HFOFvA6/lyaiZ1GTi8A==
------END CERTIFICATE-----
------BEGIN CERTIFICATE-----
+-----END CERTIFICATE-----\n-----BEGIN CERTIFICATE-----
 MIIBmzCCASCgAwIBAgIUaJ/9aG8wKW3CP1Vfke2MPxVb+a0wCgYIKoZIzj0EAwIw
 HDEaMBgGA1UEAwwRRGVtbyBQMzg0IFJvb3QgQ0EwHhcNMjYxMjAxMDAwMDAwWhcN
 MjcxMjAxMDAwMDAwWjAcMRowGAYDVQQDDBFEZW1vIFAzODQgUm9vdCBDQTB2MBAG
@@ -276,128 +129,28 @@ Af8EBAMCAYYwCgYIKoZIzj0EAwIDaQAwZgIxAOK8//x27IeMkyARtB4pb463wBOR
 TnmMwAp+0aUnjNnChK1l+nSGteVMGWEjejsvjwIxAOAMVyAOQOf4e/ZiRXbRtQUe
 T9X6fzJ8NyCNq60JeBJP/nx0vApoepO3YcvSZHD1MQ==
 -----END CERTIFICATE-----`;
-
-  function tlv(buf, off) {
-    if (off >= buf.length) throw new Error('Truncated DER');
-    const tag = buf[off], cls = (tag >> 6) & 3;
-    let num = tag & 31, p = off + 1;
-    if (num === 31) { num = 0; do { num = (num << 7) | (buf[p] & 127); } while (buf[p++] & 128); }
-    let len = buf[p++];
-    if (len & 128) { const k = len & 127; len = 0; for (let j = 0; j < k; j++) len = len * 256 + buf[p++]; }
-    return { tag, cls, num, val: buf.subarray(p, p + len), end: p + len };
-  }
-  function kids(buf) { const out = []; let p = 0; while (p < buf.length) { const n = tlv(buf, p); out.push(n); p = n.end; } return out; }
-  function oidStr(b) {
-    const a = []; let p = 0;
-    while (p < b.length) {
-      let v = 0; while (true) { const x = b[p++]; v = (v << 7) | (x & 127); if (!(x & 128)) break; }
-      if (!a.length) a.push(v < 40 ? 0 : v < 80 ? 1 : 2, v < 40 ? v : v < 80 ? v - 40 : v - 80); else a.push(v);
-    }
-    return a.join('.');
-  }
-  function nameStr(node) {
-    const td = new TextDecoder();
-    return kids(node.val).map(s => kids(s.val).map(kv => {
-      const p = kids(kv.val);
-      return p.length >= 2 && p[0].tag === 6 ? (RDNS[oidStr(p[0].val)] || oidStr(p[0].val)) + '=' + td.decode(p[1].val) : '';
-    }).filter(Boolean).join('+')).reverse().join(', ');
-  }
-  function parsePem(pem) {
-    const bin = atob(pem.replace(/-----[^-]+-----|\s/g, ''));
-    const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
-    const cert = tlv(bytes, 0), tbs = kids(kids(cert.val)[0].val);
-    let i = (tbs[0].cls === 2 && tbs[0].num === 0) ? 1 : 0;
-    const issuer = nameStr(tbs[i + 2]), subject = nameStr(tbs[i + 4]);
-    const spki = kids(tbs[i + 5].val), alg = kids(spki[0].val);
-    const algOid = alg[0] && alg[0].tag === 6 ? oidStr(alg[0].val) : 'unknown';
-    const curveOid = (algOid === '1.2.840.10045.2.1' && alg[1] && alg[1].tag === 6) ? oidStr(alg[1].val) : null;
-    let isCa = false;
-    for (const n of tbs.slice(i + 6)) {
-      if (n.cls === 2 && n.num === 3) {
-        for (const ext of kids(tlv(n.val, 0).val)) {
-          const ep = kids(ext.val);
-          if (ep[0] && ep[0].tag === 6 && oidStr(ep[0].val) === '2.5.29.19') {
-            const bc = kids(tlv(ep[ep.length - 1].val, 0).val);
-            if (bc[0] && bc[0].tag === 1) isCa = bc[0].val[0] !== 0;
-          }
-        }
-      }
-    }
-    const role = isCa ? (subject === issuer ? 'Root CA' : 'Intermediate/Cross CA') : 'Leaf Server';
-    const isP256 = curveOid === P256_OID;
-    const status = (isCa && isP256) ? 'BLOCKED (Chrome 164 Mar 15, 2027)' : (!isCa && isP256) ? 'EXEMPT LEAF (Allowed)' : 'COMPLIANT';
-    return { subject, issuer, role, isCa, curve: CURVES[curveOid] || (algOid === '1.2.840.113549.1.1.1' ? 'RSA' : algOid), curveOid: curveOid || algOid, isP256, status };
-  }
-  const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-  function run() {
-    const raw = document.getElementById('pemIn').value;
-    if (/PRIVATE KEY/i.test(raw)) { document.getElementById('out').innerHTML = '<pre class="bad">Refused: never paste private keys into a browser.</pre>'; return; }
-    const blocks = raw.match(/-----BEGIN CERTIFICATE-----[\s\S]*?-----END CERTIFICATE-----/g) || [];
-    if (!blocks.length) { document.getElementById('out').innerHTML = '<pre class="warn">No PEM CERTIFICATE blocks found.</pre>'; return; }
-    try {
-      const rows = blocks.slice(0, 6).map(parsePem);
-      const viol = rows.filter(r => r.isCa && r.isP256).length;
-      const exempt = rows.filter(r => !r.isCa && r.isP256).length;
-      let html = '<p>' + (viol ? '<span class="bad">FAIL: ' + viol + ' CA:TRUE P-256 certificate(s) distrusted on 2027-03-15</span>' : '<span class="ok">PASS: 0 CA:TRUE P-256 violations</span>') + ' · Leaf P-256 exemptions: <strong>' + exempt + '</strong></p>';
-      html += '<table><tr><th>#</th><th>Subject</th><th>Role</th><th>Curve / Key</th><th>OID</th><th>Chrome 164 Verdict</th></tr>';
-      rows.forEach((r, idx) => {
-        const cls = (r.isCa && r.isP256) ? 'bad' : 'ok';
-        html += '<tr><td>' + idx + '</td><td>' + esc(r.subject) + '</td><td>' + esc(r.role) + '</td><td>' + esc(r.curve) + '</td><td><code>' + esc(r.curveOid) + '</code></td><td class="' + cls + '">' + esc(r.status) + '</td></tr>';
-      });
-      document.getElementById('out').innerHTML = html + '</table>';
-    } catch (e) {
-      document.getElementById('out').innerHTML = '<pre class="bad">ASN.1 parse error: ' + esc(e.message) + '</pre>';
-    }
-  }
-  document.getElementById('sample').onclick = () => { document.getElementById('pemIn').value = BROKEN_SAMPLE; run(); };
-  document.getElementById('sampleOk').onclick = () => { document.getElementById('pemIn').value = OK_SAMPLE; run(); };
-  document.getElementById('run').onclick = run;
-  document.getElementById('clear').onclick = () => { document.getElementById('pemIn').value = ''; document.getElementById('out').innerHTML = '<pre>Cleared.</pre>'; };
-})();
-
-(function(){
-  const outEl = document.getElementById('out');
-  if (!outEl) return;
-  function upgradeTables() {
-    outEl.querySelectorAll('table').forEach(tbl => {
-      if (tbl.dataset.upgraded === '1') return;
-      tbl.dataset.upgraded = '1';
-      tbl.classList.add('resp-table');
-      let headers = [];
-      const firstRow = tbl.querySelector('tr');
-      if (firstRow && firstRow.querySelectorAll('th').length) {
-        headers = Array.from(firstRow.querySelectorAll('th')).map(th => {
-          th.setAttribute('scope', 'col');
-          return th.textContent.trim();
-        });
-        if (!tbl.querySelector('thead')) {
-          const thead = document.createElement('thead');
-          const tbody = tbl.querySelector('tbody') || document.createElement('tbody');
-          const allRows = Array.from(tbl.querySelectorAll('tr'));
-          thead.appendChild(allRows[0]);
-          allRows.slice(1).forEach(r => tbody.appendChild(r));
-          tbl.innerHTML = '';
-          tbl.appendChild(thead);
-          tbl.appendChild(tbody);
-        }
-      }
-      tbl.querySelectorAll('tbody tr').forEach(tr => {
-        Array.from(tr.children).forEach((td, idx) => {
-          if (td.tagName === 'TD' && headers[idx] && !td.hasAttribute('data-label')) {
-            td.setAttribute('data-label', headers[idx]);
-          }
-        });
-      });
-      if (!tbl.parentElement || !tbl.parentElement.classList.contains('table-wrap')) {
-        const wrap = document.createElement('div');
-        wrap.className = 'table-wrap';
-        tbl.parentNode.insertBefore(wrap, tbl);
-        wrap.appendChild(tbl);
-      }
-    });
-  }
-  new MutationObserver(upgradeTables).observe(outEl, { childList: true, subtree: true });
-  upgradeTables();
+const FX={s1:BAD,s2:OK,s3:LEAF},el=id=>document.getElementById(id),esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+function tlv(b,o){if(o>=b.length)throw 1;const t=b[o],c=(t>>6)&3;let n=t&31,p=o+1;if(n===31){n=0;do{n=(n<<7)|(b[p]&127)}while(b[p++]&128)}let l=b[p++];if(l&128){const k=l&127;l=0;for(let j=0;j<k;j++)l=l*256+b[p++]}return{tag:t,cls:c,num:n,val:b.subarray(p,p+l),end:p+l}}
+function kids(b){const a=[];let p=0;while(p<b.length){const n=tlv(b,p);a.push(n);p=n.end}return a}
+function oid(b){const a=[];let p=0;while(p<b.length){let v=0;while(1){const x=b[p++];v=(v<<7)|(x&127);if(!(x&128))break}if(!a.length)a.push(v<40?0:v<80?1:2,v<40?v:v<80?v-40:v-80);else a.push(v)}return a.join('.')}
+function dn(n){const td=new TextDecoder();return kids(n.val).map(s=>kids(s.val).map(kv=>{const p=kids(kv.val);return p.length>=2&&p[0].tag===6?(RD[oid(p[0].val)]||oid(p[0].val))+'='+td.decode(p[1].val):''}).filter(Boolean).join('+')).reverse().join(', ')}
+function parsePem(pem){
+const bytes=Uint8Array.from(atob(pem.replace(/-----[^-]+-----|\s/g,'')),c=>c.charCodeAt(0));
+const tbs=kids(kids(tlv(bytes,0).val)[0].val);let i=(tbs[0].cls===2&&tbs[0].num===0)?1:0;
+const iss=dn(tbs[i+2]),sub=dn(tbs[i+4]),alg=kids(kids(tbs[i+5].val)[0].val);
+const ao=alg[0]&&alg[0].tag===6?oid(alg[0].val):'?',co=(ao==='1.2.840.10045.2.1'&&alg[1]&&alg[1].tag===6)?oid(alg[1].val):null;
+let ca=0;for(const n of tbs.slice(i+6))if(n.cls===2&&n.num===3)for(const e of kids(tlv(n.val,0).val)){const ep=kids(e.val);if(ep[0]&&ep[0].tag===6&&oid(ep[0].val)==='2.5.29.19'){const bc=kids(tlv(ep[ep.length-1].val,0).val);if(bc[0]&&bc[0].tag===1)ca=bc[0].val[0]!==0}}
+const p256=co===P256,st=(ca&&p256)?'BLOCKED (Chrome 164 Mar 15, 2027)':(!ca&&p256)?'EXEMPT LEAF (Allowed)':'COMPLIANT';
+return{sub,role:ca?(sub===iss?'Root CA':'Intermediate/Cross CA'):'Leaf Server',ca,cv:CV[co]||(ao==='1.2.840.113549.1.1.1'?'RSA':ao),oid:co||ao,p256,st};
+}
+function run(k){
+const raw=FX[k];el('sampleView').textContent=raw;
+const rows=(raw.match(/-----BEGIN CERTIFICATE-----[\s\S]*?-----END CERTIFICATE-----/g)||[]).map(parsePem),v=rows.filter(r=>r.ca&&r.p256).length,ex=rows.filter(r=>!r.ca&&r.p256).length;
+let h='<p>'+(v?'<span class="bad">FAIL: '+v+' CA:TRUE P-256 certificate(s) distrusted on 2027-03-15</span>':'<span class="ok">PASS: 0 CA:TRUE P-256 violations</span>')+' · Leaf P-256 exemptions: <strong>'+ex+'</strong></p><div class="table-wrap"><table class="resp-table"><thead><tr><th scope="col">#</th><th scope="col">Subject</th><th scope="col">Role</th><th scope="col">Curve / Key</th><th scope="col">OID</th><th scope="col">Chrome 164 Verdict</th></tr></thead><tbody>';
+rows.forEach((r,idx)=>h+='<tr><td data-label="#">'+idx+'</td><td data-label="Subject">'+esc(r.sub)+'</td><td data-label="Role">'+esc(r.role)+'</td><td data-label="Curve / Key">'+esc(r.cv)+'</td><td data-label="OID"><code>'+esc(r.oid)+'</code></td><td data-label="Chrome 164 Verdict" class="'+(r.ca&&r.p256?'bad':'ok')+'">'+esc(r.st)+'</td></tr>');
+el('out').innerHTML=h+'</tbody></table></div>';
+}
+el('s1Btn').onclick=()=>run('s1');el('s2Btn').onclick=()=>run('s2');el('s3Btn').onclick=()=>run('s3');run('s1');
 })();
 </script>
 </body>

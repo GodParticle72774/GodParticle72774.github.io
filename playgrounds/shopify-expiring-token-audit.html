@@ -8,223 +8,82 @@
 <title>Shopify 2027 Expiring Offline Token &amp; GraphQL Auditor · GodParticle</title>
 <link rel="canonical" href="https://godparticle.dev/playgrounds/shopify-expiring-token-audit.html">
 <style>
-  /* GodParticle Design System: Material Design 3 Layout + Apple HIG */
-  :root {
-    color-scheme: dark light;
-    --sp-2: 6px; --sp-3: 8px; --sp-4: 12px; --sp-5: 16px; --sp-6: 24px; --sp-7: 32px; --sp-9: 48px;
-    --surface: #0b0f15; --surface-1: #111822; --surface-2: #17212e; --surface-3: #1f2c3d; --surface-code: #080c11;
-    --outline: #233041; --outline-strong: #34465d;
-    --text: #f1f5f9; --muted: #97a9bc;
-    --ok: #34d399; --ok-fill: #0c6e53; --ok-sub: rgba(52,211,153,.13);
-    --warn: #fbbf24; --bad: #f87171;
-    --primary: #5ba4ff; --primary-fill: #1b5dd3;
-    --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
-    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 20px rgba(0,0,0,.18);
-    /* aliases used in compact inline rules */
-    --bg: var(--surface); --s1: var(--surface-1); --s2: var(--surface-2); --sc: var(--surface-code);
-    --ol: var(--outline); --os: var(--outline-strong); --tx: var(--text); --mu: var(--muted);
-    --of: var(--ok-fill); --wn: var(--warn); --bd: var(--bad); --pr: var(--primary); --pf: var(--primary-fill);
-    --m: var(--mono); --sh: var(--shadow);
-  }
-  @media (prefers-color-scheme: light) {
-    :root {
-      --surface: #f7f9fc; --surface-1: #ffffff; --surface-2: #eef3f9; --surface-3: #e3ebf5; --surface-code: #f1f5f9;
-      --outline: #d5dfeb; --outline-strong: #aebecd;
-      --text: #0f172a; --muted: #475569;
-      --ok: #047857; --ok-fill: #047857; --ok-sub: rgba(4,120,87,.1);
-      --warn: #b45309; --bad: #b91c1c;
-      --primary: #1453c2; --primary-fill: #1453c2;
-      --shadow: 0 1px 2px rgba(15,23,42,.05), 0 6px 18px rgba(15,23,42,.05);
-    }
-  }
-  *, *::before, *::after { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    padding: var(--sp-6) max(16px, 4vw, env(safe-area-inset-left)) max(48px, env(safe-area-inset-bottom)) max(16px, 4vw, env(safe-area-inset-right));
-    background: var(--surface); color: var(--text);
-    font: 16px/1.58 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable", "Segoe UI", system-ui, Roboto, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  main { max-width: 960px; margin: 0 auto; }
-  a { color: var(--primary); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .pg-bar {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px;
-    padding-bottom: 14px; margin-bottom: 24px; border-bottom: 1px solid var(--outline);
-  }
-  .pg-back {
-    display: inline-flex; align-items: center; min-height: 44px;
-    font-weight: 600; font-size: 0.9rem; color: var(--text);
-  }
-  .pg-back:hover { color: var(--primary); text-decoration: none; }
-  .pg-badge {
-    display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
-    border: 1px solid rgba(52,211,153,.35); background: var(--ok-sub);
-    font: 600 0.73rem/1.35 var(--mono); letter-spacing: .05em; color: var(--ok); text-transform: uppercase;
-  }
-  small { font: 600 0.74rem/1.4 var(--mono); letter-spacing: .06em; color: var(--ok); text-transform: uppercase; }
-  h1 { margin: 0 0 12px; font-size: clamp(1.65rem, 3.8vw, 2.35rem); line-height: 1.12; letter-spacing: -.03em; font-weight: 750; }
-  .lead { color: var(--muted); margin: 0 0 24px; max-width: 68ch; font-size: 1.01rem; line-height: 1.6; }
-  .lead strong { color: var(--text); font-weight: 600; }
-  .card {
-    background: var(--surface-1); border: 1px solid var(--outline); border-radius: 14px;
-    padding: 24px; margin-bottom: 24px; box-shadow: var(--shadow);
-  }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 14px; }
-  label { display: block; font-size: 0.86rem; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
-  label strong { color: var(--text); }
-  input, select, textarea {
-    width: 100%; padding: 11px 13px; border-radius: 10px;
-    border: 1px solid var(--outline-strong); background: var(--surface-code); color: var(--text);
-    font: 0.84rem/1.5 var(--mono);
-  }
-  select { min-height: 44px; margin-bottom: 14px; max-width: 360px; }
-  textarea { min-height: 150px; resize: vertical; }
-  .row { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
-  button, .pill {
-    display: inline-flex; align-items: center; justify-content: center;
-    min-height: 44px; padding: 9px 16px; border-radius: 10px;
-    border: 1px solid var(--outline-strong); background: var(--surface-2); color: var(--text);
-    font: 600 0.88rem/1.2 inherit; cursor: pointer; text-decoration: none; white-space: nowrap;
-    transition: background-color 140ms ease, border-color 140ms ease;
-  }
-  button:hover, .pill:hover { border-color: var(--primary); background: var(--surface-3); text-decoration: none; }
-  :focus-visible { outline: 2px solid var(--ok); outline-offset: 3px; }
-  .primary { background: var(--primary-fill); border-color: var(--primary); color: #ffffff; }
-  .primary:hover { background: var(--primary); color: #07101d; }
-  .accent { background: var(--ok-fill); border-color: var(--ok); color: #ffffff; }
-  .accent:hover { background: var(--ok); color: #071510; }
-  #out { margin-top: 4px; }
-  #out > p:first-child {
-    margin: 0 0 12px; padding: 11px 14px; border-radius: 10px;
-    background: var(--surface-2); border: 1px solid var(--outline); font-size: 0.91rem;
-  }
-  pre {
-    background: var(--surface-code); border: 1px solid var(--outline); border-radius: 10px;
-    padding: 14px 16px; overflow-x: auto; font: 0.81rem/1.5 var(--mono); white-space: pre-wrap; margin: 0;
-  }
-  .table-wrap {
-    width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
-    border: 1px solid var(--outline); border-radius: 10px; background: var(--surface-1);
-    margin-top: 12px;
-  }
-  table {
-    width: 100%; border-collapse: collapse; font-size: 0.86rem; line-height: 1.48;
-    font-variant-numeric: tabular-nums; overflow-wrap: normal; word-break: normal;
-  }
-  th, td {
-    padding: 10px 14px; border-bottom: 1px solid var(--outline);
-    text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal;
-  }
-  tbody tr:last-child td { border-bottom: none; }
-  thead th, tr:first-child th {
-    background: var(--surface-2); color: var(--muted);
-    font: 600 0.73rem/1.35 var(--mono); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap;
-  }
-  code { font: 0.84em var(--mono); padding: 2px 6px; border-radius: 5px; background: var(--surface-2); overflow-wrap: break-word; }
-  .ok { color: var(--ok); font-weight: 650; }
-  .bad { color: var(--bad); font-weight: 650; }
-  .warn { color: var(--warn); font-weight: 650; }
-  details {
-    margin-top: 12px; border: 1px solid var(--outline); border-radius: 10px;
-    background: var(--surface-code); padding: 0 14px;
-  }
-  details[open] { padding-bottom: 12px; }
-  summary {
-    cursor: pointer; min-height: 44px; display: flex; align-items: center;
-    font: 600 0.85rem/1.4 inherit; color: var(--muted);
-  }
-  summary:hover { color: var(--text); }
-  details[open] summary { border-bottom: 1px solid var(--outline); margin-bottom: 10px; color: var(--text); }
-  .cta {
-    margin-top: 20px; padding: 18px 20px; border-radius: 12px;
-    background: var(--surface-2); border: 1px solid var(--outline);
-  }
-  .cta-sub { margin: 6px 0 14px; font-size: 0.88rem; color: var(--muted); }
-  .cta-links { display: flex; flex-wrap: wrap; gap: 8px; }
-  .cta .pill:not(.primary):not(.accent) { background: var(--surface-1); border-color: var(--outline); }
-  .tiers {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
-    font-size: 0.85rem; color: var(--muted); margin-top: 16px;
-  }
-  .note { font-size: 0.82rem; color: var(--muted); margin-top: 12px; }
-  @media (max-width: 679px) {
-    .table-wrap { border: none; background: transparent; overflow-x: visible; }
-    table.resp-table, table.resp-table tbody { display: block; width: 100%; }
-    table.resp-table thead {
-      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
-    }
-    table.resp-table tbody tr {
-      display: block; padding: 14px; margin-bottom: 10px;
-      background: var(--surface-2); border: 1px solid var(--outline); border-radius: 10px;
-    }
-    table.resp-table tbody tr:last-child { margin-bottom: 0; }
-    table.resp-table td {
-      display: block; padding: 7px 0; border-bottom: 1px solid var(--outline);
-      white-space: normal; overflow-wrap: break-word;
-    }
-    table.resp-table td:first-child { padding-top: 0; }
-    table.resp-table td:last-child { padding-bottom: 0; border-bottom: none; }
-    table.resp-table td::before {
-      content: attr(data-label); display: block; margin-bottom: 3px;
-      font: 600 0.71rem/1.3 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted);
-    }
-  }
-  @media (max-width: 599px) {
-    .card { padding: 16px; }
-    .grid { grid-template-columns: 1fr; }
-    button, .pill { white-space: normal; text-align: center; }
-    .row button { flex: 1 1 100%; }
-    select { width: 100%; max-width: none; }
-    .cta-links .pill { flex: 1 1 auto; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition: none !important; }
-  }
+:root{color-scheme:dark light;--bg:#0b0f15;--s1:#111822;--s2:#17212e;--s3:#1f2c3d;--sc:#080c11;--ol:#233041;--os:#34465d;--tx:#f1f5f9;--mu:#97a9bc;--ok:#34d399;--of:#0c6e53;--oks:rgba(52,211,153,.13);--wn:#fbbf24;--bd:#f87171;--pr:#5ba4ff;--pf:#1b5dd3;--m:ui-monospace,"SF Mono",Consolas,monospace;--sh:0 1px 2px rgba(0,0,0,.3),0 8px 20px rgba(0,0,0,.18)}
+@media(prefers-color-scheme:light){:root{--bg:#f7f9fc;--s1:#fff;--s2:#eef3f9;--s3:#e3ebf5;--sc:#f1f5f9;--ol:#d5dfeb;--os:#aebecd;--tx:#0f172a;--mu:#475569;--ok:#047857;--of:#047857;--oks:rgba(4,120,87,.1);--wn:#b45309;--bd:#b91c1c;--pr:#1453c2;--pf:#1453c2;--sh:0 1px 2px rgba(15,23,42,.05),0 6px 18px rgba(15,23,42,.05)}}
+*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;padding:24px max(16px,4vw,env(safe-area-inset-left)) max(48px,env(safe-area-inset-bottom)) max(16px,4vw,env(safe-area-inset-right));background:var(--bg);color:var(--tx);font:16px/1.58 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:960px;margin:0 auto}a{color:var(--pr);text-decoration:none}a:hover{text-decoration:underline}
+.pg-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;padding-bottom:14px;margin-bottom:24px;border-bottom:1px solid var(--ol)}
+.pg-back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:.9rem;color:var(--tx)}.pg-back:hover{color:var(--pr);text-decoration:none}
+.pg-badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;border:1px solid rgba(52,211,153,.35);background:var(--oks);font:600 .73rem/1.35 var(--m);letter-spacing:.05em;color:var(--ok);text-transform:uppercase}
+h1{margin:0 0 12px;font-size:clamp(1.65rem,3.8vw,2.35rem);line-height:1.12;letter-spacing:-.03em;font-weight:750}
+.lead{color:var(--mu);margin:0 0 24px;max-width:68ch;font-size:1.01rem;line-height:1.6}.lead strong{color:var(--tx);font-weight:600}
+.card{background:var(--s1);border:1px solid var(--ol);border-radius:14px;padding:24px;margin-bottom:24px;box-shadow:var(--sh)}
+.lbl{display:block;font-size:.86rem;color:var(--mu);font-weight:600;margin-bottom:6px}.lbl strong{color:var(--tx)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 16px}
+button,.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;border-radius:10px;border:1px solid var(--os);background:var(--s2);color:var(--tx);font:600 .88rem/1.2 inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
+button:hover,.pill:hover{border-color:var(--pr);background:var(--s3);text-decoration:none}:focus-visible{outline:2px solid var(--ok);outline-offset:3px}
+.primary{background:var(--pf);border-color:var(--pr);color:#fff}.primary:hover{background:var(--pr);color:#07101d}
+.accent{background:var(--of);border-color:var(--ok);color:#fff}.accent:hover{background:var(--ok);color:#071510}
+#out{margin-top:4px}#out>p:first-child{margin:0 0 12px;padding:11px 14px;border-radius:10px;background:var(--s2);border:1px solid var(--ol);font-size:.91rem}
+pre{background:var(--sc);border:1px solid var(--ol);border-radius:10px;padding:14px 16px;overflow-x:auto;font:.81rem/1.5 var(--m);white-space:pre-wrap;margin:0}
+pre.sample{max-height:210px;overflow:auto;border-color:var(--os);margin-bottom:12px}
+.table-wrap{width:100%;overflow-x:auto;border:1px solid var(--ol);border-radius:10px;background:var(--s1);margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:.86rem;line-height:1.48;font-variant-numeric:tabular-nums}
+th,td{padding:10px 14px;border-bottom:1px solid var(--ol);text-align:left;vertical-align:top}tbody tr:last-child td{border-bottom:none}
+thead th{background:var(--s2);color:var(--mu);font:600 .73rem/1.35 var(--m);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+code{font:.84em var(--m);padding:2px 6px;border-radius:5px;background:var(--s2);overflow-wrap:break-word}
+.ok{color:var(--ok);font-weight:650}.bad{color:var(--bd);font-weight:650}.warn{color:var(--wn);font-weight:650}
+.cta{margin-top:20px;padding:18px 20px;border-radius:12px;background:var(--s2);border:1px solid var(--ol)}
+.cta-sub{margin:6px 0 14px;font-size:.88rem;color:var(--mu)}.cta-links{display:flex;flex-wrap:wrap;gap:8px}.cta .pill:not(.primary):not(.accent){background:var(--s1);border-color:var(--ol)}
+.tiers{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:.85rem;color:var(--mu);margin-top:16px}
+.note{font-size:.82rem;color:var(--mu);margin-top:12px}
+@media(max-width:679px){.table-wrap{border:none;background:transparent;overflow-x:visible}table.resp-table,table.resp-table tbody{display:block;width:100%}table.resp-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}table.resp-table tbody tr{display:block;padding:14px;margin-bottom:10px;background:var(--s2);border:1px solid var(--ol);border-radius:10px}table.resp-table tbody tr:last-child{margin-bottom:0}table.resp-table td{display:block;padding:7px 0;border-bottom:1px solid var(--ol);white-space:normal;overflow-wrap:break-word}table.resp-table td:last-child{border-bottom:none}table.resp-table td::before{content:attr(data-label);display:block;margin-bottom:3px;font:600 .71rem/1.3 var(--m);letter-spacing:.05em;text-transform:uppercase;color:var(--mu)}}
+@media(max-width:599px){.card{padding:16px}button,.pill{white-space:normal;text-align:center}.row button{flex:1 1 100%}.cta-links .pill{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
   <div class="pg-bar">
     <a class="pg-back" href="https://godparticle.dev/">&larr; Back to godparticle.dev</a>
-    <span class="pg-badge">Zero Cloud Upload · connect-src 'none'</span>
+    <span class="pg-badge">Locked Sample Demo · connect-src 'none'</span>
   </div>
   <h1>Shopify 2027 Expiring Offline Token &amp; GraphQL Auditor</h1>
-  <p class="lead">Audits <code>shopify.app.toml</code>, session schema, and code snippets locally against Shopify's <strong>2027 public-app cutover</strong> (<strong>Jan 1</strong> store review &amp; legacy REST/ScriptTag cutoff, <strong>Jan 15</strong> expiring-token warnings, <strong>Apr 1, 2027</strong> HTTP 403 enforcement on non-refreshing public-app offline tokens; custom apps exempt).</p>
+  <p class="lead">Audits locked sample <code>shopify.app.toml</code>, Prisma session schemas, and API snippets locally against Shopify's <strong>2027 public-app cutover</strong> (<strong>Jan 1</strong> store review &amp; legacy REST/ScriptTag cutoff, <strong>Jan 15</strong> warnings, <strong>Apr 1, 2027</strong> HTTP 403 enforcement on non-refreshing offline tokens).</p>
   <div class="card">
-    <label for="cfgIn"><strong>Paste <code>shopify.app.toml</code>, Prisma/SQL Session Schema, or API Snippet</strong> (synthetic test data only):</label>
-    <textarea id="cfgIn" spellcheck="false"></textarea>
+    <span class="lbl"><strong>Locked Sample App Manifest &amp; Schema</strong> (click a sample fixture to audit locally):</span>
     <div class="row">
-      <button id="brokenBtn" class="accent" type="button">Load Broken 2027 App Sample</button>
-      <button id="okBtn" type="button">Load Compliant Sample</button>
-      <button id="run" class="primary" type="button">Audit Locally</button>
-      <button id="clear" type="button">Clear</button>
+      <button id="s1Btn" class="accent" type="button">Sample 1: Non-Compliant Public App</button>
+      <button id="s2Btn" class="primary" type="button">Sample 2: Passing 2026-04 Baseline</button>
+      <button id="s3Btn" type="button">Sample 3: Token False &amp; Media Edge Case</button>
     </div>
-    <div id="out"><pre>Click "Load Broken 2027 App Sample" or paste your config/code to audit offline.</pre></div>
-    <section class="cta" aria-label="Full 2027 offline pack">
-      <strong>Unlock full Shopify 2027 audit &amp; ShopGuard Pro</strong>
-      <p class="cta-sub">Scan full partner apps, session schemas, and themes locally in VS Code, CI SARIF, or standalone Python.</p>
+    <pre id="sampleView" class="sample" aria-label="Selected sample Shopify config"></pre>
+    <div id="out" aria-live="polite"></div>
+    <section class="cta" aria-label="Download offline pack">
+      <strong>Need to audit your own files? Download Basic ($6.99–$8.99) or Pro Workpaper Edition ($12.99–$17.99).</strong>
+      <p class="cta-sub">Scan full partner apps, session schemas, and themes locally in VS Code, CI SARIF 2.1.0, or standalone Python.</p>
       <div class="cta-links">
-        <a class="pill accent" href="https://payhip.com/b/zHTy0" target="_blank" rel="noopener">Token Audit Pack ($19 Payhip)</a>
-        <a class="pill primary" href="https://payhip.com/b/ewL8t" target="_blank" rel="noopener">ShopGuard Lifetime ($29 Payhip)</a>
-        <a class="pill" href="https://buy.polar.sh/polar_cl_SiC0WSswTPE6iMBmcb4iJEU5Q0h7LzfCLCPuV14vphh" target="_blank" rel="noopener">ShopGuard Pro ($19/mo Polar)</a>
-        <a class="pill" href="https://payhip.com/b/kwZar" target="_blank" rel="noopener">All 10 Packs ($149 Pro Pass)</a>
-        <a class="pill" href="https://buy.polar.sh/polar_cl_R9mWjGaIgxE4mZVwkOIZgGTtsJwEElGrzOvmp4DKuj0?utm_source=godparticle_dev&amp;utm_medium=playground" target="_blank" rel="noopener">5-Seat Team ($299 Polar)</a>
+        <a class="pill" href="https://payhip.com/b/2rody" target="_blank" rel="noopener">Buy Basic ($6.99)</a>
+        <a class="pill accent" href="https://payhip.com/b/zHTy0" target="_blank" rel="noopener">Buy Pro ($11.99)</a>
+        <a class="pill primary" href="https://www.agensi.io/skills/shopify-expiring-token-audit" target="_blank" rel="noopener">Agensi ($9)</a>
+        <a class="pill" href="https://payhip.com/b/ewL8t" target="_blank" rel="noopener">ShopGuard ($14.99 Payhip)</a>
+        <a class="pill" href="https://marketplace.visualstudio.com/items?itemName=GodParticle.shopguard-vscode" target="_blank" rel="noopener">VS Code Extension</a>
       </div>
     </section>
   </div>
   <div class="tiers">
     <a class="pill" href="https://godparticle.dev/">Back to godparticle.dev</a>
-    <a class="pill" href="https://marketplace.visualstudio.com/items?itemName=GodParticle.shopguard-vscode" target="_blank" rel="noopener">ShopGuard VS Code (v1.3.0)</a>
+    <a class="pill" href="https://godparticle.dev/privacy.html">Privacy</a>
+    <a class="pill" href="mailto:support@godparticle.dev">support@godparticle.dev</a>
     <a class="pill" href="https://open-vsx.org/extension/GodParticle/shopguard-vscode" target="_blank" rel="noopener">Open VSX</a>
   </div>
   <p class="note">Deterministic technical static-analysis preview only — verify scope against current Shopify Partner documentation (custom apps are exempt from public-app expiring offline token mandates).</p>
 </main>
 <script>
 (function(){
-const BROKEN=`# shopify.app.toml (Public App)
+const FIXTURES={
+s1:`# shopify.app.toml (Public App)
 name = "acme-inventory-sync"
 application_url = "https://app.example.invalid"
 
@@ -243,8 +102,8 @@ model Session {
 
 // sync.ts
 await fetch("https://shop.myshopify.com/admin/api/2025-07/products.json");
-const q = "mutation { scriptTagCreate(input: {src: \\"https://cdn.example.invalid/x.js\\"}) { userErrors { message } } }";`;
-const COMPLIANT=`# shopify.app.toml (Public App)
+const q = "mutation { scriptTagCreate(input: {src: \\"https://cdn.example.invalid/x.js\\"}) { userErrors { message } } }";`,
+s2:`# shopify.app.toml (Public App)
 name = "acme-inventory-sync"
 application_url = "https://app.example.invalid"
 
@@ -263,9 +122,13 @@ model Session {
   expires             DateTime?
   refreshToken        String?
   refreshTokenExpires DateTime?
-}
-
-// sync.ts — GraphQL Admin API 2026-04 with token refresh handler`;
+}`,
+s3:`[auth]
+expiring_offline_access_tokens = false
+[webhooks]
+api_version = "2026-01"
+// mutation productCreateMedia(...)`
+};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'),el=id=>document.getElementById(id);
 function audit(txt){
   const fn=[],add=(s,r,c,m)=>fn.push({s,r,c,m});
@@ -275,7 +138,7 @@ function audit(txt){
   if(expFalse)add('bad','SHP-TOK-001','Apr 1, 2027','expiring_offline_access_tokens = false blocks public-app refresh rotation; set to true.');
   else if(isToml&&!hasExp)add('bad','SHP-TOK-002','Jan 15 / Apr 1, 2027','Missing expiring_offline_access_tokens = true under [auth] in shopify.app.toml.');
   else if(hasExp)add('ok','SHP-TOK-002','Compliant','expiring_offline_access_tokens = true configured.');
-  if(/model\s+Session|CREATE\s+TABLE\s+[`"]?sessions?/i.test(txt)){
+  if(/model\s+Session/i.test(txt)){
     const hasRef=/refresh_?token/i.test(txt),hasRefExp=/refresh_?token_?expires/i.test(txt);
     if(!hasRef||!hasRefExp)add('bad','SHP-DB-003','Apr 1, 2027','Session storage missing refreshToken and/or refreshTokenExpires columns required for 60m offline token rotation.');
     else add('ok','SHP-DB-003','Compliant','Session schema includes refreshToken and refreshTokenExpires columns.');
@@ -285,65 +148,17 @@ function audit(txt){
   if(/\/admin\/api\/[^"'\s]+\/(?:products|variants|script_tags)\.json/i.test(txt))add('bad','SHP-REST-005','Legacy REST','Legacy REST Admin product/variant/script_tags endpoint detected; migrate to GraphQL Admin API + App Embed blocks.');
   if(/\b(?:scriptTagCreate|scriptTagUpdate|ScriptTag)\b/.test(txt))add('bad','SHP-GQL-006','Deprecated','Deprecated ScriptTag GraphQL mutation/type detected; migrate to Theme App Extensions.');
   if(/\b(?:productCreateMedia|fulfillmentServiceCreate)\b/.test(txt))add('warn','SHP-GQL-007','2026-01/04','Review 2026-01/2026-04 GraphQL input-shape changes for media/fulfillment mutations.');
-  if(!fn.length)add('ok','SHP-PASS','Clean','No Shopify 2027 expiring-token, legacy REST, or ScriptTag blockers detected in snippet.');
   return fn;
 }
-function run(){
-  const raw=el('cfgIn').value.trim();if(!raw){el('out').innerHTML='<pre class="warn">Paste shopify.app.toml, session schema, or API code first.</pre>';return;}
+function run(key){
+  const raw=FIXTURES[key];el('sampleView').textContent=raw;
   const fn=audit(raw),er=fn.filter(x=>x.s==='bad').length,wn=fn.filter(x=>x.s==='warn').length;
-  let h='<p>'+(er?'<span class="bad">FAIL: '+er+' blocker(s)</span>':'<span class="ok">PASS: 0 blockers</span>')+' · Warnings: <strong class="'+(wn?'warn':'ok')+'">'+wn+'</strong></p><table><tr><th>Rule</th><th>Cliff</th><th>Finding</th></tr>';
-  fn.forEach(x=>h+='<tr><td><code>'+esc(x.r)+'</code></td><td><code>'+esc(x.c)+'</code></td><td class="'+x.s+'">'+esc(x.m)+'</td></tr>');
-  el('out').innerHTML=h+'</table>';
+  let h='<p>'+(er?'<span class="bad">FAIL: '+er+' blocker(s)</span>':'<span class="ok">PASS: 0 blockers</span>')+' · Warnings: <strong class="'+(wn?'warn':'ok')+'">'+wn+'</strong></p><div class="table-wrap"><table class="resp-table"><thead><tr><th scope="col">Rule</th><th scope="col">Cliff</th><th scope="col">Finding</th></tr></thead><tbody>';
+  fn.forEach(x=>h+='<tr><td data-label="Rule"><code>'+esc(x.r)+'</code></td><td data-label="Cliff"><code>'+esc(x.c)+'</code></td><td data-label="Finding" class="'+x.s+'">'+esc(x.m)+'</td></tr>');
+  el('out').innerHTML=h+'</tbody></table></div>';
 }
-el('brokenBtn').onclick=()=>{el('cfgIn').value=BROKEN;run();};
-el('okBtn').onclick=()=>{el('cfgIn').value=COMPLIANT;run();};
-el('run').onclick=run;
-el('clear').onclick=()=>{el('cfgIn').value='';el('out').innerHTML='<pre>Cleared.</pre>';};
-})();
-
-(function(){
-  const outEl = document.getElementById('out');
-  if (!outEl) return;
-  function upgradeTables() {
-    outEl.querySelectorAll('table').forEach(tbl => {
-      if (tbl.dataset.upgraded === '1') return;
-      tbl.dataset.upgraded = '1';
-      tbl.classList.add('resp-table');
-      let headers = [];
-      const firstRow = tbl.querySelector('tr');
-      if (firstRow && firstRow.querySelectorAll('th').length) {
-        headers = Array.from(firstRow.querySelectorAll('th')).map(th => {
-          th.setAttribute('scope', 'col');
-          return th.textContent.trim();
-        });
-        if (!tbl.querySelector('thead')) {
-          const thead = document.createElement('thead');
-          const tbody = tbl.querySelector('tbody') || document.createElement('tbody');
-          const allRows = Array.from(tbl.querySelectorAll('tr'));
-          thead.appendChild(allRows[0]);
-          allRows.slice(1).forEach(r => tbody.appendChild(r));
-          tbl.innerHTML = '';
-          tbl.appendChild(thead);
-          tbl.appendChild(tbody);
-        }
-      }
-      tbl.querySelectorAll('tbody tr').forEach(tr => {
-        Array.from(tr.children).forEach((td, idx) => {
-          if (td.tagName === 'TD' && headers[idx] && !td.hasAttribute('data-label')) {
-            td.setAttribute('data-label', headers[idx]);
-          }
-        });
-      });
-      if (!tbl.parentElement || !tbl.parentElement.classList.contains('table-wrap')) {
-        const wrap = document.createElement('div');
-        wrap.className = 'table-wrap';
-        tbl.parentNode.insertBefore(wrap, tbl);
-        wrap.appendChild(tbl);
-      }
-    });
-  }
-  new MutationObserver(upgradeTables).observe(outEl, { childList: true, subtree: true });
-  upgradeTables();
+el('s1Btn').onclick=()=>run('s1');el('s2Btn').onclick=()=>run('s2');el('s3Btn').onclick=()=>run('s3');
+run('s1');
 })();
 </script>
 </body>

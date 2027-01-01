@@ -17,11 +17,11 @@
     h1{margin:0 0 10px;font-size:clamp(1.65rem,4vw,2.3rem);line-height:1.12;letter-spacing:-.03em}
     .lead{color:var(--mu);margin:0 0 24px;max-width:66ch}
     .card{background:var(--s1);border:1px solid var(--ol);border-radius:14px;padding:24px;box-shadow:var(--sh)}
-    label{display:block;font-weight:600;font-size:14px;margin-bottom:8px}
+    .lbl{display:block;font-weight:600;font-size:14px;margin-bottom:8px}
     .hint{color:var(--mu);font-size:13.5px;margin:0 0 12px}
-    textarea,pre{width:100%;padding:14px;border-radius:10px;border:1px solid var(--os);background:var(--sc);color:var(--tx);font:13px/1.5 var(--m)}
-    textarea{min-height:150px;resize:vertical}pre{border-color:var(--ol);overflow-x:auto;white-space:pre-wrap;margin:12px 0 0}
-    .row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+    pre{width:100%;padding:14px;border-radius:10px;border:1px solid var(--ol);background:var(--sc);color:var(--tx);font:13px/1.5 var(--m);overflow-x:auto;white-space:pre-wrap;margin:12px 0 0}
+    pre.sample{border-color:var(--os);max-height:190px;overflow:auto;margin-top:0}
+    .row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 16px}
     button,.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--os);background:var(--s2);color:var(--tx);font:600 14px/1.2 inherit;cursor:pointer;text-decoration:none}
     button:hover,.pill:hover{border-color:var(--pr);text-decoration:none}
     .primary{background:var(--pf);border-color:var(--pr);color:#fff}
@@ -35,7 +35,9 @@
     details{margin-top:12px;border:1px solid var(--ol);border-radius:10px;background:var(--sc);padding:0 14px}
     summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;font-size:13.5px;color:var(--mu)}
     details[open]{padding-bottom:12px}
-    .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid var(--ol)}
+    .cta{margin-top:20px;padding:18px 20px;border-radius:12px;background:var(--s2);border:1px solid var(--ol)}
+    .cta-sub{margin:6px 0 12px;font-size:13.5px;color:var(--mu)}
+    .links{display:flex;flex-wrap:wrap;gap:8px}
     @media(max-width:679px){.table-wrap{border:none;background:transparent}table.resp-table,table.resp-table tbody{display:block}table.resp-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}table.resp-table tbody tr{display:block;padding:14px;margin-bottom:10px;background:var(--s2);border:1px solid var(--ol);border-radius:10px}table.resp-table td{display:block;padding:7px 0;border-bottom:1px solid var(--ol)}table.resp-table td:first-child{padding-top:0}table.resp-table td:last-child{padding-bottom:0;border:none}table.resp-table td::before{content:attr(data-label);display:block;margin-bottom:3px;font:600 11px/1.3 var(--m);text-transform:uppercase;color:var(--mu)}}
     @media(max-width:599px){.card{padding:18px}.row button{flex:1 1 100%}}
   </style>
@@ -44,30 +46,36 @@
   <main>
     <div class="pg-bar">
       <a class="back" href="https://godparticle.dev/">&larr; Back to godparticle.dev</a>
-      <span class="badge">Zero Cloud Upload · connect-src 'none'</span>
+      <span class="badge">Locked Sample Demo · connect-src 'none'</span>
     </div>
     <h1>TLS Certificate Lifetime Checker (CA/B SC-081v3)</h1>
-    <p class="lead">Checks public PEM certificates or comma-separated issuance and expiry dates against CA/B Forum Ballot SC-081v3 maximum validity windows (200 days from Mar 15, 2026; 100 days from Mar 15, 2027; 47 days from Mar 15, 2029).</p>
+    <p class="lead">Checks locked sample issuance and expiry pairs against CA/B Forum Ballot SC-081v3 maximum validity windows (200 days from Mar 15, 2026; 100 days from Mar 15, 2027; 47 days from Mar 15, 2029).</p>
     <div class="card">
-      <label for="input">Public PEM certificates or <code>ISSUED_DATE,EXPIRY_DATE</code> per line</label>
-      <p class="hint">Evaluates up to 3 records locally in browser memory. Use synthetic data; never paste private keys.</p>
-      <textarea id="input" rows="7" autocomplete="off" spellcheck="false" maxlength="300000">2027-03-15,2027-06-24</textarea>
+      <span class="lbl">Locked Sample Fixture (<code>ISSUED_DATE,EXPIRY_DATE</code>)</span>
+      <p class="hint">Click a sample fixture below to run the deterministic SC-081v3 window check in browser memory.</p>
       <div class="row">
-        <button id="run" class="primary" type="button">Run Lifetime Check</button>
-        <button id="sample" class="accent" type="button">Load 2027 101-Day Example</button>
-        <button id="clear" type="button">Clear</button>
+        <button id="s1" class="accent" type="button">Sample 1: Non-Compliant 101-Day Pair</button>
+        <button id="s2" class="primary" type="button">Sample 2: Passing 2027 Baseline</button>
+        <button id="s3" type="button">Sample 3: 2029 47-Day Cliff Edge Case</button>
       </div>
+      <pre id="sampleView" class="sample" aria-label="Selected sample dates"></pre>
       <div id="humanOut" aria-live="polite"></div>
       <details open>
         <summary>Machine-readable JSON output</summary>
         <pre id="result">Ready</pre>
       </details>
-      <div class="links">
-        <a class="pill accent" href="https://buy.polar.sh/polar_cl_KQGTQ8JO2nPjREZ4B990bMPeLZgVdDIQl71243HQw10" rel="noreferrer">CertAirlock Pro ($49)</a>
-        <a class="pill" href="https://buy.polar.sh/polar_cl_A67FKIdvXK4HuZzjXoPMh9JAQpLzQ1FqSPe1F0Q1zAr" rel="noreferrer">Team ($149/yr, 5 seats)</a>
-        <a class="pill" href="https://buy.polar.sh/polar_cl_dt2ivAiXeC2ndbyvtEeDFA1QZSDxvAbT3Zy3m1nqAak" rel="noreferrer">Org ($249/yr, 25 seats)</a>
-        <a class="pill" href="https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv" rel="noreferrer">Metered Credits</a>
-      </div>
+      <section class="cta" aria-label="Download offline pack">
+        <strong>Need to audit your own files? Download Basic ($6.99–$8.99) or Pro Workpaper Edition ($12.99–$17.99).</strong>
+        <p class="cta-sub">Scan multi-host PEM bundles, ACME ARI windows, and CycloneDX 1.6 CBOM locally with SARIF 2.1.0 + Audit Certificates.</p>
+        <div class="links">
+          <a class="pill" href="https://payhip.com/b/5Vd0g" target="_blank" rel="noopener">Buy Basic ($6.99)</a>
+          <a class="pill accent" href="https://payhip.com/b/tSJU2" target="_blank" rel="noopener">Buy Pro ($12.99)</a>
+          <a class="pill primary" href="https://www.agensi.io/skills/ca-b-sc-081-100-day-tls-acme-ari-pack" target="_blank" rel="noopener">Agensi ($9)</a>
+          <a class="pill" href="https://skillhq.dev/skills/godparticle72774/cab-sc081-100day-tls-acme-ari-pack" target="_blank" rel="noopener">SkillHQ</a>
+          <a class="pill" href="https://buy.polar.sh/polar_cl_KQGTQ8JO2nPjREZ4B990bMPeLZgVdDIQl71243HQw10" rel="noreferrer">Pro ($49 Polar MoR)</a>
+        </div>
+      </section>
+      <p class="footer-note">Deterministic technical validation software only · <a href="/privacy.html">Privacy Policy</a> · <a href="mailto:support@godparticle.dev">support@godparticle.dev</a></p>
     </div>
   </main>
   <script src="check.js"></script>

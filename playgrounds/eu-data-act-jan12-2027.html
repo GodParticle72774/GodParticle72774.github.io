@@ -19,15 +19,15 @@ main{max-width:960px;margin:0 auto}a{color:var(--pr);text-decoration:none}a:hove
 h1{margin:0 0 12px;font-size:clamp(1.65rem,3.8vw,2.35rem);line-height:1.12;letter-spacing:-.03em;font-weight:750}
 .lead{color:var(--mu);margin:0 0 24px;max-width:68ch;font-size:1.01rem;line-height:1.6}.lead strong{color:var(--tx);font-weight:600}
 .card{background:var(--s1);border:1px solid var(--ol);border-radius:14px;padding:24px;margin-bottom:24px;box-shadow:var(--sh)}
-label{display:block;font-size:.86rem;color:var(--mu);font-weight:600;margin-bottom:6px}label strong{color:var(--tx)}
-textarea{width:100%;min-height:165px;padding:11px 13px;border-radius:10px;border:1px solid var(--os);background:var(--sc);color:var(--tx);font:.84rem/1.5 var(--m);resize:vertical}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.lbl{display:block;font-size:.86rem;color:var(--mu);font-weight:600;margin-bottom:6px}.lbl strong{color:var(--tx)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 16px}
 button,.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;border-radius:10px;border:1px solid var(--os);background:var(--s2);color:var(--tx);font:600 .88rem/1.2 inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
 button:hover,.pill:hover{border-color:var(--pr);background:var(--s3);text-decoration:none}:focus-visible{outline:2px solid var(--ok);outline-offset:3px}
 .primary{background:var(--pf);border-color:var(--pr);color:#fff}.primary:hover{background:var(--pr);color:#07101d}
 .accent{background:var(--of);border-color:var(--ok);color:#fff}.accent:hover{background:var(--ok);color:#071510}
 #out{margin-top:4px}#out>p:first-child{margin:0 0 12px;padding:11px 14px;border-radius:10px;background:var(--s2);border:1px solid var(--ol);font-size:.91rem}
 pre{background:var(--sc);border:1px solid var(--ol);border-radius:10px;padding:14px 16px;overflow-x:auto;font:.81rem/1.5 var(--m);white-space:pre-wrap;margin:0}
+pre.sample{max-height:210px;overflow:auto;border-color:var(--os);margin-bottom:12px}
 .table-wrap{width:100%;overflow-x:auto;border:1px solid var(--ol);border-radius:10px;background:var(--s1);margin-top:12px}
 table{width:100%;border-collapse:collapse;font-size:.86rem;line-height:1.48;font-variant-numeric:tabular-nums}
 th,td{padding:10px 14px;border-bottom:1px solid var(--ol);text-align:left;vertical-align:top}tbody tr:last-child td{border-bottom:none}
@@ -47,21 +47,23 @@ details[open] summary{border-bottom:1px solid var(--ol);margin-bottom:10px;color
 </head>
 <body>
 <main class="playground" data-cat="eu">
-<div class="pg-bar"><a class="pg-back" href="https://godparticle.dev/">&larr; Back to godparticle.dev</a><span class="pg-badge">Zero Cloud Upload · connect-src 'none'</span></div>
+<div class="pg-bar"><a class="pg-back" href="https://godparticle.dev/">&larr; Back to godparticle.dev</a><span class="pg-badge">Locked Sample Demo · connect-src 'none'</span></div>
 <h1>EU Data Act Cloud Switching Auditor (EU 2023/2854)</h1>
-<p class="lead">Audits SaaS export manifests, contract windows, and billing SKUs locally against <strong>Regulation (EU) 2023/2854 Chapter VI</strong> ahead of the <strong>Jan 12, 2027</strong> switching cliff: Art. 23 manifest completeness &amp; retention windows, Art. 25 <code>&le; 2</code>-month notice / <code>&ge; 30d</code> transition &amp; retrieval floors, and Art. 29 zero-egress billing checks.</p>
+<p class="lead">Audits locked sample SaaS export manifests locally against <strong>Regulation (EU) 2023/2854 Chapter VI</strong> ahead of the <strong>Jan 12, 2027</strong> switching cliff: Art. 23 manifest completeness, Art. 25 <code>&le; 2</code>-month notice / <code>&ge; 30d</code> transition &amp; retrieval floors, and Art. 29 zero-egress billing checks.</p>
 <div class="card">
-<label for="payloadIn"><strong>Cloud Switching Manifest JSON</strong> (synthetic test data only):</label>
-<textarea id="payloadIn" spellcheck="false"></textarea>
-<div class="row"><button id="brokenBtn" class="accent" type="button">Load Broken 2027 Sample</button><button id="okBtn" type="button">Load Compliant Sample</button><button id="runBtn" class="primary" type="button">Audit Manifest Locally</button><button id="sarifBtn" type="button">Export SARIF 2.1.0</button><button id="clearBtn" type="button">Clear</button></div>
-<div id="out"><pre>Click "Load Broken 2027 Sample" or "Load Compliant Sample" to run EU Data Act checks locally.</pre></div>
-<section class="cta" aria-label="Full 2027 offline pack">
-<strong>Unlock full EU Data Act Cloud Switching Auditor offline pack</strong>
-<p class="cta-sub">Batch-audit SaaS switching manifests, export SARIF 2.1.0 findings, and enforce Chapter VI statutory thresholds offline — pure Python stdlib.</p>
+<span class="lbl"><strong>Locked Sample Fixture</strong> (select a fixture to run deterministic browser checks):</span>
+<div class="row"><button id="s1Btn" class="accent" type="button">Sample 1: Non-Compliant Payload</button><button id="s2Btn" class="primary" type="button">Sample 2: Passing Baseline</button><button id="s3Btn" type="button">Sample 3: Notice &amp; SKU Edge Case</button><button id="sarifBtn" type="button">Toggle SARIF 2.1.0</button></div>
+<pre id="sampleView" class="sample" aria-label="Selected sample manifest"></pre>
+<div id="out" aria-live="polite"></div>
+<section class="cta" aria-label="Download offline pack">
+<strong>Need to audit your own files? Download Basic ($6.99–$8.99) or Pro Workpaper Edition ($12.99–$17.99).</strong>
+<p class="cta-sub">Batch-audit your own SaaS switching manifests, export SARIF 2.1.0 + HTML Audit Certificates + CSV Remediation Matrices offline — pure Python stdlib.</p>
 <div class="cta-links">
-<a class="pill accent" href="https://payhip.com/b/nIH1d" target="_blank" rel="noopener">Offline Pack ($19 Payhip)</a>
-<a class="pill primary" href="https://payhip.com/b/kwZar" target="_blank" rel="noopener">All Packs ($149 Pro Pass)</a>
-<a class="pill" href="https://buy.polar.sh/polar_cl_R9mWjGaIgxE4mZVwkOIZgGTtsJwEElGrzOvmp4DKuj0?utm_source=godparticle_dev&amp;utm_medium=playground" target="_blank" rel="noopener">5-Seat Team ($299 Polar MoR)</a>
+<a class="pill" href="https://payhip.com/b/8UWlJ" target="_blank" rel="noopener">Buy Basic ($7.99)</a>
+<a class="pill accent" href="https://payhip.com/b/nIH1d" target="_blank" rel="noopener">Buy Pro ($14.99)</a>
+<a class="pill primary" href="https://www.agensi.io/skills/eu-data-act-cloud-switching-auditor-eu-2023-2854" target="_blank" rel="noopener">Agensi ($15)</a>
+<a class="pill" href="https://payhip.com/b/kwZar" target="_blank" rel="noopener">Pro Pass ($59)</a>
+<a class="pill" href="https://buy.polar.sh/polar_cl_R9mWjGaIgxE4mZVwkOIZgGTtsJwEElGrzOvmp4DKuj0?utm_source=godparticle_dev&amp;utm_medium=playground" target="_blank" rel="noopener">5-Seat Team (Polar $299)</a>
 </div>
 </section>
 </div>
@@ -70,63 +72,48 @@ details[open] summary{border-bottom:1px solid var(--ol);margin-bottom:10px;color
 <script>
 (function(){
 const R23="DA-ACT-ART23-MANIFEST-COMPLETE",R25="DA-ACT-ART25-NOTICE-WINDOWS",R29="DA-ACT-ART29-ZERO-EGRESS-BILLING";
-const BROKEN={"record_id":"rec-err-1","effective_cliff":"2026-12-15","manifest":{"data_categories":["customer_records","telemetry"],"retention_windows_days":{"customer_records":365},"export_format":"proprietary-dump"},"contract_metadata":{"notice_months":3.5,"transition_days":20,"retrieval_days":15},"billing_skus":[{"sku_id":"SKU-ZERO","egress_tier":"zero-egress"}]};
-const COMPLIANT={"record_id":"rec-001","effective_cliff":"2027-01-12","manifest":{"data_categories":["customer_records","telemetry"],"retention_windows_days":{"customer_records":365,"telemetry":90},"export_format":"json-lines"},"contract_metadata":{"notice_months":2.0,"transition_days":45,"retrieval_days":60},"billing_skus":[{"sku_id":"SKU-A","egress_tier":"standard"},{"sku_id":"SKU-B","egress_tier":"premium"}]};
+const FIXTURES={
+s1:{record_id:"rec-err-1",effective_cliff:"2026-12-15",manifest:{data_categories:["customer_records","telemetry"],retention_windows_days:{customer_records:365},export_format:"proprietary-dump"},contract_metadata:{notice_months:3.5,transition_days:20,retrieval_days:15},billing_skus:[{sku_id:"SKU-ZERO",egress_tier:"zero-egress"}]},
+s2:{record_id:"rec-001",effective_cliff:"2027-01-12",manifest:{data_categories:["customer_records","telemetry"],retention_windows_days:{customer_records:365,telemetry:90},export_format:"json-lines"},contract_metadata:{notice_months:2.0,transition_days:45,retrieval_days:60},billing_skus:[{sku_id:"SKU-A",egress_tier:"standard"},{sku_id:"SKU-B",egress_tier:"premium"}]},
+s3:{record_id:"rec-edge-2",effective_cliff:"2027-01-12",manifest:{data_categories:["customer_records","audit_logs"],retention_windows_days:{customer_records:365,audit_logs:180},export_format:"parquet"},contract_metadata:{notice_months:2.0,transition_days:30,retrieval_days:25},billing_skus:[{sku_id:"SKU-FLAT",egress_tier:"flat-rate-zero"}]}
+};
 const FMTS=new Set(["json-lines","csv","parquet","xml"]),esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
 const el=id=>document.getElementById(id),num=v=>typeof v==="number"&&Number.isFinite(v);
+let cur="s1",sarif=false;
 function evaluate(rec){
-if(!rec||typeof rec!=="object"||Array.isArray(rec))throw Error("Root JSON must be a record object.");
 const fn=[],add=(s,r,f,m)=>fn.push({s,r,f,m}),cliff=String(rec.effective_cliff||"").trim();
-if(!/^\d{4}-\d{2}-\d{2}$/.test(cliff)||isNaN(Date.parse(cliff+"T00:00:00Z")))add("bad",R25,"effective_cliff","Missing or invalid effective_cliff ISO date (expected 2027-01-12).");
-else if(cliff!=="2027-01-12")add("warn",R25,"effective_cliff","Effective cliff "+cliff+" != 2027-01-12.");
-const man=rec.manifest;
-if(!man||typeof man!=="object"||Array.isArray(man))add("bad",R23,"manifest","Manifest object missing.");
-else{
-const cats=man.data_categories,wins=man.retention_windows_days,fmt=String(man.export_format||"").trim().toLowerCase();
-if(!Array.isArray(cats)||!cats.length)add("bad",R23,"data_categories","data_categories must be non-empty.");
-else if(cats.some(c=>typeof c!=="string"||!c.trim()))add("warn",R23,"data_categories","Each category must be a non-empty string.");
-if(!wins||typeof wins!=="object"||Array.isArray(wins)||!Object.keys(wins).length)add("bad",R23,"retention_windows_days","retention_windows_days mapping required.");
-else{
-if(Array.isArray(cats)){const miss=cats.filter(c=>typeof c==="string"&&!(c in wins));if(miss.length)add("warn",R23,"retention_windows_days","Missing retention for: "+miss.join(", "));}
-for(const [k,v] of Object.entries(wins))if(!num(v)||v<=0)add("warn",R23,"retention."+k,"Invalid retention days: "+v);
-}
+if(cliff!=="2027-01-12")add("warn",R25,"effective_cliff","Effective cliff "+cliff+" != 2027-01-12.");
+const man=rec.manifest,cats=man.data_categories,wins=man.retention_windows_days,fmt=String(man.export_format||"").toLowerCase();
+const miss=cats.filter(c=>!(c in wins));if(miss.length)add("warn",R23,"retention_windows_days","Missing retention for: "+miss.join(", "));
 if(!FMTS.has(fmt))add("warn",R23,"export_format","export_format must be json-lines/csv/parquet/xml.");
-}
 const cm=rec.contract_metadata;
-if(!cm||typeof cm!=="object"||Array.isArray(cm))add("bad",R25,"contract_metadata","contract_metadata object missing.");
-else{
-if(!num(cm.notice_months))add("bad",R25,"notice_months","Must be numeric.");else if(cm.notice_months>2.0)add("warn",R25,"notice_months",cm.notice_months+" mo > 2 mo cap.");
-if(!num(cm.transition_days))add("bad",R25,"transition_days","Must be numeric.");else if(cm.transition_days<30)add("warn",R25,"transition_days",cm.transition_days+"d < 30d floor.");
-if(!num(cm.retrieval_days))add("bad",R25,"retrieval_days","Must be numeric.");else if(cm.retrieval_days<30)add("warn",R25,"retrieval_days",cm.retrieval_days+"d < 30d floor.");
-}
-if(Array.isArray(rec.billing_skus))rec.billing_skus.forEach((sku,i)=>{
-if(!sku||typeof sku!=="object")return;
+if(cm.notice_months>2.0)add("warn",R25,"notice_months",cm.notice_months+" mo > 2 mo cap.");
+if(cm.transition_days<30)add("warn",R25,"transition_days",cm.transition_days+"d < 30d floor.");
+if(cm.retrieval_days<30)add("warn",R25,"retrieval_days",cm.retrieval_days+"d < 30d floor.");
+(rec.billing_skus||[]).forEach((sku,i)=>{
 const tier=String(sku.egress_tier||"").toLowerCase(),id=String(sku.sku_id||("index-"+i));
-if(tier.includes("zero-egress")||tier.includes("no-egress")||tier.includes("flat-rate-zero")||/\bzero[-_ ]?egress\b/.test(tier))add("warn",R29,id,"SKU "+id+" uses prohibited zero-egress tier.");
+if(tier.includes("zero-egress")||tier.includes("no-egress")||tier.includes("flat-rate-zero"))add("warn",R29,id,"SKU "+id+" uses prohibited zero-egress tier.");
 });
 return fn;
 }
-function render(showSarif){
-const raw=el("payloadIn").value.trim();
-if(!raw){el("out").innerHTML='<pre class="warn">Paste a JSON manifest first.</pre>';return;}
-try{
-const doc=JSON.parse(raw),fn=evaluate(doc),recId=String(doc.record_id||"unknown"),cnt=fn.length;
-const payload=showSarif?{$schema:"https://json.schemastore.org/sarif-2.1.0.json",version:"2.1.0",runs:[{tool:{driver:{name:"eu-data-act-airlock",version:"1.0.0"}},results:fn.map(x=>({ruleId:x.r,level:x.s==="bad"?"error":"warning",message:{text:x.m},locations:[{physicalLocation:{artifactLocation:{uri:recId}}}]}))}]}:{record_id:recId,cliff:"2027-01-12",passed:cnt===0,findings_count:cnt,findings:fn};
+function render(){
+const doc=FIXTURES[cur],fn=evaluate(doc),recId=doc.record_id,cnt=fn.length;
+el("sampleView").textContent=JSON.stringify(doc,null,2);
+const payload=sarif?{$schema:"https://json.schemastore.org/sarif-2.1.0.json",version:"2.1.0",runs:[{tool:{driver:{name:"eu-data-act-airlock",version:"1.0.0"}},results:fn.map(x=>({ruleId:x.r,level:x.s==="bad"?"error":"warning",message:{text:x.m},locations:[{physicalLocation:{artifactLocation:{uri:recId}}}]}))}]}:{record_id:recId,cliff:"2027-01-12",passed:cnt===0,findings_count:cnt,findings:fn};
 let h="<p>"+(cnt?'<span class="bad">ACTION REQUIRED: '+cnt+" discrepancy(ies)</span>":'<span class="ok">PASS: 0 EU Data Act Chapter VI discrepancies</span>')+" · Record: <code>"+esc(recId)+"</code></p>";
 if(cnt){
 h+='<div class="table-wrap"><table class="resp-table"><thead><tr><th scope="col">Rule</th><th scope="col">Field</th><th scope="col">Finding</th></tr></thead><tbody>';
 fn.forEach(x=>{h+='<tr><td data-label="Rule"><code>'+esc(x.r)+'</code></td><td data-label="Field"><code>'+esc(x.f)+'</code></td><td data-label="Finding" class="'+x.s+'">'+esc(x.m)+"</td></tr>";});
 h+="</tbody></table></div>";
 }
-h+="<details"+(showSarif?" open":"")+"><summary>"+(showSarif?"SARIF 2.1.0":"Deterministic JSON")+" output</summary><pre>"+esc(JSON.stringify(payload,null,2))+"</pre></details>";
+h+="<details"+(sarif?" open":"")+"><summary>"+(sarif?"SARIF 2.1.0":"Deterministic JSON")+" output</summary><pre>"+esc(JSON.stringify(payload,null,2))+"</pre></details>";
 el("out").innerHTML=h;
-}catch(e){el("out").innerHTML='<pre class="bad">'+esc(e.message)+"</pre>";}
 }
-el("brokenBtn").onclick=()=>{el("payloadIn").value=JSON.stringify(BROKEN,null,2);render(false);};
-el("okBtn").onclick=()=>{el("payloadIn").value=JSON.stringify(COMPLIANT,null,2);render(false);};
-el("runBtn").onclick=()=>render(false);
-el("sarifBtn").onclick=()=>render(true);
-el("clearBtn").onclick=()=>{el("payloadIn").value="";el("out").innerHTML="<pre>Cleared.</pre>";};
+el("s1Btn").onclick=()=>{cur="s1";render();};
+el("s2Btn").onclick=()=>{cur="s2";render();};
+el("s3Btn").onclick=()=>{cur="s3";render();};
+el("sarifBtn").onclick=()=>{sarif=!sarif;render();};
+render();
 })();
 </script>
 </body>

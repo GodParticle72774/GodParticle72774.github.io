@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'none'; img-src 'self' data:; base-uri 'none'">
   <title>Form 1099-DA · TY 2026 Digital Asset Thresholds &amp; Lot Rules | GodParticle</title>
-  <meta name="description" content="Review TY 2026 IRS Form 1099-DA reporting thresholds ($10,000 qualifying stablecoins, $600 PDAP cliff, covered vs. noncovered lots) and test sample dispositions locally.">
+  <meta name="description" content="Review TY 2026 IRS Form 1099-DA reporting thresholds ($10,000 qualifying stablecoins, $600 PDAP cliff, covered vs. noncovered lots) and test locked sample dispositions locally.">
   <meta property="og:title" content="Form 1099-DA · TY 2026 Digital Asset Thresholds &amp; Lot Rules">
-  <meta property="og:description" content="Review TY 2026 IRS Form 1099-DA reporting thresholds and test sample digital asset dispositions locally in your browser.">
+  <meta property="og:description" content="Review TY 2026 IRS Form 1099-DA reporting thresholds and test locked sample digital asset dispositions locally in your browser.">
   <meta property="og:image" content="https://godparticle.dev/validators.png">
   <link rel="canonical" href="https://godparticle.dev/1099-da/">
   <link rel="stylesheet" href="/styles.css?v=20261230b">
-  <script defer src="../analytics.js"></script>
+  <script defer src="demo.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -33,14 +33,40 @@
     <section class="hero" aria-labelledby="da-title">
       <p class="eyebrow">GodParticle · IRS Form 1099-DA Reference &amp; Local Checker</p>
       <h1 id="da-title">TY 2026 Form 1099-DA Digital Asset Thresholds</h1>
-      <p class="lead">Review the four statutory reporting buckets and optional de minimis thresholds for Tax Year 2026 digital asset dispositions (filed in early 2027), then test sample rows locally in your browser with zero cloud uploads.</p>
+      <p class="lead">Review the four statutory reporting buckets and optional de minimis thresholds for Tax Year 2026 digital asset dispositions (filed in early 2027), then test locked sample rows locally in your browser with zero cloud uploads.</p>
       <div class="controls">
-        <a class="btn btn-primary" href="/#t1099da">Open Interactive 1099-DA Calculator &rarr;</a>
-        <a class="btn btn-green" href="https://buy.polar.sh/polar_cl_n4bVIJnOf8g3nLCsKUeEy60m3lHwzQAmL2IRG1QN5ur" target="_blank" rel="noopener">Full 40-Vector Python Suite — $59</a>
+        <a class="btn" href="https://payhip.com/b/zt9Jv" target="_blank" rel="noopener">Buy Basic ($7.99 Payhip)</a>
+        <a class="btn btn-green" href="https://payhip.com/b/YjcMb" target="_blank" rel="noopener">Buy Pro ($14.99 Payhip)</a>
+        <a class="btn btn-primary" href="https://www.agensi.io/skills/irs-2027-1099-iris-1099-da-migration-pack" target="_blank" rel="noopener">Agensi ($14)</a>
+        <a class="btn" href="https://buy.polar.sh/polar_cl_n4bVIJnOf8g3nLCsKUeEy60m3lHwzQAmL2IRG1QN5ur" target="_blank" rel="noopener">Full 40-Vector Suite — $59 Polar</a>
       </div>
     </section>
 
     <main id="main">
+      <div class="card card-full">
+        <h2>Locked Sample Demo · TY 2026 Form 1099-DA Bucket &amp; De Minimis Checker</h2>
+        <p class="muted">Select a locked sample fixture below to evaluate covered vs. noncovered lots, the $10,000 stablecoin threshold, and the $600 PDAP cliff locally (<code>connect-src 'none'</code>).</p>
+        <div class="controls">
+          <button class="btn btn-primary" type="button" id="daS1">Sample 1: Threshold-Crossing Lots</button>
+          <button class="btn btn-green" type="button" id="daS2">Sample 2: Passing De Minimis Exempt</button>
+          <button class="btn" type="button" id="daS3">Sample 3: $600.01 PDAP Cliff Edge Case</button>
+        </div>
+        <pre id="daSample" aria-label="Selected 1099-DA sample fixture"></pre>
+        <div id="daOut" class="out" aria-live="polite"></div>
+        <div class="cta-bar">
+          <div>
+            <strong>Need to audit your own files? Download Basic ($6.99–$8.99) or Pro Workpaper Edition ($12.99–$17.99).</strong><br>
+            <span class="muted">Unlock multi-lot FIFO / HIFO / Specific-ID splitting, 40 adversarial test vectors, SARIF 2.1.0, and HTML Audit Certificates offline.</span>
+          </div>
+          <div class="controls">
+            <a class="btn" href="https://payhip.com/b/zt9Jv" target="_blank" rel="noopener">Buy Basic ($7.99)</a>
+            <a class="btn btn-green" href="https://payhip.com/b/YjcMb" target="_blank" rel="noopener">Buy Pro ($14.99)</a>
+            <a class="btn btn-primary" href="https://www.agensi.io/skills/irs-2027-1099-iris-1099-da-migration-pack" target="_blank" rel="noopener">Agensi ($14)</a>
+            <a class="btn" href="https://buy.polar.sh/polar_cl_n4bVIJnOf8g3nLCsKUeEy60m3lHwzQAmL2IRG1QN5ur" target="_blank" rel="noopener">Polar Pro ($59)</a>
+          </div>
+        </div>
+      </div>
+
       <div class="card card-full">
         <h2>TY 2026 Form 1099-DA Statutory Matrix</h2>
         <div class="table-wrap">
@@ -85,7 +111,7 @@
     </main>
 
     <footer>
-      Free browser preview executes locally. Use synthetic test data only; deterministic engineering tool, not tax or legal advice. · <a href="https://godparticle.dev/">godparticle.dev</a> · <a href="/privacy.html">Privacy Policy</a>
+      Locked sample preview executes locally with zero uploads. Deterministic engineering tool, not tax or legal advice. · <a href="https://godparticle.dev/">godparticle.dev</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="mailto:support@godparticle.dev">support@godparticle.dev</a>
     </footer>
   </div>
 </body>
