@@ -5,12 +5,20 @@
   <subtitle>Offline compliance validators, pure-stdlib packs, browser playgrounds, and MCP 2026-07-28 servers.</subtitle>
   <link href="https://godparticle.dev/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://godparticle.dev/" rel="alternate" type="text/html"/>
-  <updated>2026-12-30T21:50:00Z</updated>
+  <updated>2027-01-01T00:08:00Z</updated>
   <author>
     <name>GodParticle</name>
     <email>support@godparticle.dev</email>
     <uri>https://godparticle.dev/</uri>
   </author>
+
+  <entry>
+    <id>https://pypi.org/project/eu-data-act-jan12-switching-airlock/1.0.1/</id>
+    <title>eu-data-act-jan12-switching-airlock 1.0.1 Live + 36 Payhip SKUs &amp; 23 Agensi Skills</title>
+    <link href="https://pypi.org/project/eu-data-act-jan12-switching-airlock/1.0.1/"/>
+    <updated>2027-01-01T00:08:00Z</updated>
+    <summary>EU Data Act Jan 12 Switching Airlock 1.0.1 live across PyPI (PEP 740), Official MCP Registry, GitHub Releases (.mcpb + SHA256SUMS.txt), Glama (9/9), and TensorBlock (9/9 merged). Expanded Payhip catalog to 36 active SKUs with 14 new $19 offline validators (Consent Mode v2/MV3, Passkey DBSC/WebAuthn, Webhook Replay/Diff, Game Release Preflight, BankBridge OFX/QFX/MT940, Manuscript Stats, Zebra ZPL, Windows Autopilot, Play Billing 8/Xcode 27/Gradle 9, CA AB 853/C2PA, FLSA 2027 Contractor, CBP Foreign Importer, Grafana 12 AngularJS, and MySQL-to-D1) plus 23 live individual Agensi skills and 2 bundles.</summary>
+  </entry>
 
   <entry>
     <id>https://godparticle.dev/playgrounds/eu-data-act-jan12-2027.html</id>

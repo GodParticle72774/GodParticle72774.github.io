@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status_basis": "Live releases through 2026-12-30",
+  "status_basis": "Live releases through 2026-12-31",
   "polar_universal_credits": {
     "meter_id": "e40570bd-9295-4fa9-b5a4-14329df42591",
     "meter_event_name": "mcp_tool_call",
@@ -263,6 +263,31 @@
       "glama_indexed_version": "1.0.1",
       "mcpservers_org_url": "https://mcpservers.org/servers/godparticle72774/gha-fleetguard-2027",
       "tensorblock_url": "https://tensorblock.co/mcp/servers/github-godparticle72774-gha-fleetguard-2027-0c126385"
+    },
+    {
+      "name": "eu-data-act-jan12-switching-airlock",
+      "version": "1.0.1",
+      "status": "live_recorded",
+      "protocol": "2026-07-28",
+      "transport": [
+        "stdio",
+        "streamable-http"
+      ],
+      "tools": [
+        "eu_data_act_jan12_switching_airlock_validate_record",
+        "eu_data_act_jan12_switching_airlock_batch_audit",
+        "eu_data_act_jan12_switching_airlock_list_rules"
+      ],
+      "paid": [
+        "eu_data_act_jan12_switching_airlock_batch_audit"
+      ],
+      "url": "/playgrounds/eu-data-act-jan12-2027.html",
+      "checkout": "https://payhip.com/b/nIH1d",
+      "meter_checkout": "https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv",
+      "registry_id": "io.github.GodParticle72774/eu-data-act-jan12-switching-airlock",
+      "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.GodParticle72774%2Feu-data-act-jan12-switching-airlock/versions/1.0.1",
+      "glama_url": "https://glama.ai/mcp/servers/GodParticle72774/eu-data-act-jan12-switching-airlock",
+      "tensorblock_url": "https://www.tensorblock.co/mcp/servers/github-godparticle72774-eu-data-act-jan12-switching-airlock-b0a1fc79"
     }
   ],
   "cli": [
@@ -342,6 +367,13 @@
       "status": "live_recorded",
       "version": "1.0.0",
       "url": "https://pypi.org/project/gha-fleetguard-2027/1.0.0/"
+    },
+    {
+      "package": "eu-data-act-jan12-switching-airlock",
+      "registry": "pypi",
+      "status": "live_recorded",
+      "version": "1.0.1",
+      "url": "https://pypi.org/project/eu-data-act-jan12-switching-airlock/1.0.1/"
     }
   ],
   "github_actions": [
@@ -565,7 +597,19 @@
       "https://www.agensi.io/skills/shopify-expiring-token-audit",
       "https://www.agensi.io/skills/gha-q1-auth-cutover-2027-pack",
       "https://www.agensi.io/skills/google-cse-shutdown-2027-pack",
-      "https://www.agensi.io/skills/gp-receipt-as-product-ed25519-pack"
+      "https://www.agensi.io/skills/gp-receipt-as-product-ed25519-pack",
+      "https://www.agensi.io/skills/us-hts-chapter-99-tariff-checker",
+      "https://www.agensi.io/skills/google-consent-mode-v2-and-mv3-auditor",
+      "https://www.agensi.io/skills/passkey-dbsc-and-webauthn-auth-auditor",
+      "https://www.agensi.io/skills/webhook-replay-and-payload-diff-checker",
+      "https://www.agensi.io/skills/game-release-preflight-airlock",
+      "https://www.agensi.io/skills/eu-data-act-cloud-switching-auditor-eu-2023-2854",
+      "https://www.agensi.io/skills/fedramp-20x-oscal-validator",
+      "https://www.agensi.io/skills/terraform-state-secret-validator",
+      "https://www.agensi.io/skills/play-billing-8-xcode-27-and-gradle-9-validator",
+      "https://www.agensi.io/skills/bank-statement-ofx-qfx-and-mt940-validator",
+      "https://www.agensi.io/skills/zebra-zpl-label-and-barcode-airlock",
+      "https://www.agensi.io/skills/windows-autopilot-and-update-compliance-auditor"
     ],
     "bundles": [
       "https://www.agensi.io/bundles/godparticle-2027-us-eu-compliance-5-pack-bundle",
@@ -594,7 +638,21 @@
     "https://payhip.com/b/nIH1d",
     "https://payhip.com/b/9mAn3",
     "https://payhip.com/b/4lIGY",
-    "https://payhip.com/b/qNLJr"
+    "https://payhip.com/b/qNLJr",
+    "https://payhip.com/b/1MPqj",
+    "https://payhip.com/b/lD9tr",
+    "https://payhip.com/b/7kFR9",
+    "https://payhip.com/b/Q3nI4",
+    "https://payhip.com/b/AqHmk",
+    "https://payhip.com/b/bL5rj",
+    "https://payhip.com/b/VswC8",
+    "https://payhip.com/b/yMNeo",
+    "https://payhip.com/b/QNWcn",
+    "https://payhip.com/b/YfNSC",
+    "https://payhip.com/b/rW6BZ",
+    "https://payhip.com/b/9Me8n",
+    "https://payhip.com/b/zBV9H",
+    "https://payhip.com/b/fFVyD"
   ],
   "privacy": "https://godparticle.dev/privacy.html",
   "feed": "https://godparticle.dev/feed.xml",
@@ -615,7 +673,8 @@
       "https://glama.ai/mcp/servers/GodParticle72774/w2-obbba-mcp",
       "https://glama.ai/mcp/servers/GodParticle72774/ifrs18-esef-validator",
       "https://glama.ai/mcp/servers/GodParticle72774/eu-battery-passport-2027",
-      "https://glama.ai/mcp/servers/GodParticle72774/gha-fleetguard-2027"
+      "https://glama.ai/mcp/servers/GodParticle72774/gha-fleetguard-2027",
+      "https://glama.ai/mcp/servers/GodParticle72774/eu-data-act-jan12-switching-airlock"
     ],
     "mcpservers_org_live": [
       "https://mcpservers.org/servers/godparticle72774/eu-battery-passport-2027",
@@ -631,7 +690,8 @@
     "tensorblock_merged": [
       "https://tensorblock.co/mcp/servers/github-godparticle72774-gp-einvoice-mcp-6db51f42",
       "https://tensorblock.co/mcp/servers/github-godparticle72774-ec01-1099-mcp-9ef16c83",
-      "https://tensorblock.co/mcp/servers/github-godparticle72774-gha-fleetguard-2027-0c126385"
+      "https://tensorblock.co/mcp/servers/github-godparticle72774-gha-fleetguard-2027-0c126385",
+      "https://www.tensorblock.co/mcp/servers/github-godparticle72774-eu-data-act-jan12-switching-airlock-b0a1fc79"
     ],
     "mcp_shelf_queued": "8/8 Free queue (>= 2027-01-25/26)"
   },

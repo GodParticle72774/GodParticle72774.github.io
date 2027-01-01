@@ -20,8 +20,11 @@
       playground: { label: "Open Zero-Egress Playground", url: "/playgrounds/eu-data-act-jan12-2027.html" },
       links: [
         { label: "Buy Offline Pack ($19 Payhip)", url: "https://payhip.com/b/nIH1d", primary: true },
-        { label: "Pro Pass ($149 · 10 Packs)", url: "https://payhip.com/b/kwZar" },
-        { label: "EUR-Lex Reg. 2023/2854", url: "https://eur-lex.europa.eu/eli/reg/2023/2854/oj" }
+        { label: "Agensi ($19 MoR)", url: "https://www.agensi.io/skills/eu-data-act-cloud-switching-auditor-eu-2023-2854" },
+        { label: "PyPI MCP 1.0.1", url: "https://pypi.org/project/eu-data-act-jan12-switching-airlock/1.0.1/" },
+        { label: "Glama Directory", url: "https://glama.ai/mcp/servers/GodParticle72774/eu-data-act-jan12-switching-airlock" },
+        { label: "TensorBlock", url: "https://www.tensorblock.co/mcp/servers/github-godparticle72774-eu-data-act-jan12-switching-airlock-b0a1fc79" },
+        { label: "Pro Pass ($149 · 10 Packs)", url: "https://payhip.com/b/kwZar" }
       ],
       snippetLabel: "Offline Python stdlib CLI (after $19 download)",
       snippet: "python eu_data_act_auditor.py --manifest export_manifest.json --billing skus.csv --sarif out.sarif",
@@ -374,6 +377,24 @@
       snippet: "uvx gha-fleetguard-2027==1.0.0",
       guarantee: "100% Deterministic · PEP 740 Attested · .mcpb SHA-256 Verified"
     },
+    "eu-data-act-mcp": {
+      id: "eu-data-act-mcp",
+      title: "eu-data-act-jan12-switching-airlock v1.0.1 (3 MCP Tools)",
+      badge: "PEP 740 OIDC",
+      badgeClass: "is-success",
+      scope: "Jan 12, 2027 Regulation (EU) 2023/2854 Chapter VI cloud switching notice, transition, and retrieval floors, Article 23 export manifests, and Article 29 zero-egress billing SKUs.",
+      playground: { label: "Open EU Data Act Playground", url: "/playgrounds/eu-data-act-jan12-2027.html" },
+      links: [
+        { label: "PyPI 1.0.1 (PEP 740)", url: "https://pypi.org/project/eu-data-act-jan12-switching-airlock/1.0.1/", primary: true },
+        { label: "Glama Directory", url: "https://glama.ai/mcp/servers/GodParticle72774/eu-data-act-jan12-switching-airlock" },
+        { label: "TensorBlock", url: "https://www.tensorblock.co/mcp/servers/github-godparticle72774-eu-data-act-jan12-switching-airlock-b0a1fc79" },
+        { label: "Agensi ($19 MoR)", url: "https://www.agensi.io/skills/eu-data-act-cloud-switching-auditor-eu-2023-2854" },
+        { label: "Payhip ($19)", url: "https://payhip.com/b/nIH1d" }
+      ],
+      snippetLabel: "Run or install via uvx / pip",
+      snippet: "uvx eu-data-act-jan12-switching-airlock==1.0.1",
+      guarantee: "100% Deterministic · PEP 740 Attested · .mcpb SHA-256 Verified"
+    },
     "security-packs": {
       id: "security-packs",
       title: "FedRAMP 20x, Terraform, Receipt Binder & HTS Packs",
@@ -382,11 +403,68 @@
       scope: "Standalone pure-stdlib offline Python 3.10+ packs for FedRAMP 20x OSCAL validation, Terraform state secret scanning, Ed25519 receipt binding, and US HTS Chapter 99 tariff checks.",
       links: [
         { label: "FedRAMP 20x Payhip ($19)", url: "https://payhip.com/b/9mAn3", primary: true },
+        { label: "FedRAMP 20x Agensi ($19)", url: "https://www.agensi.io/skills/fedramp-20x-oscal-validator" },
+        { label: "US HTS Agensi ($19)", url: "https://www.agensi.io/skills/us-hts-chapter-99-tariff-checker" },
         { label: "Terraform State Payhip ($19)", url: "https://payhip.com/b/qNLJr" },
+        { label: "Terraform State Agensi ($19)", url: "https://www.agensi.io/skills/terraform-state-secret-validator" },
         { label: "Receipt Binder Agensi ($19)", url: "https://www.agensi.io/skills/gp-receipt-as-product-ed25519-pack" }
       ],
       snippetLabel: "Run any offline pack locally",
       snippet: "python -m unittest discover -s tests && python cli.py --help",
+      guarantee: "100% Deterministic · Zero External Dependencies · CR-21 Verified"
+    },
+    "web-auth-packs": {
+      id: "web-auth-packs",
+      title: "Consent Mode v2, Passkey DBSC, Webhooks & Mobile Packs",
+      badge: "Offline Python Packs",
+      badgeClass: "is-primary",
+      scope: "Pure-stdlib offline Python 3.10+ validators for Google Consent Mode v2 & Chrome MV3, Passkey DBSC & WebAuthn, HMAC webhook replay/payload diffs, Game Release preflight, and Play Billing 8 / Xcode 27 / Gradle 9.",
+      links: [
+        { label: "Consent Mode Payhip ($19)", url: "https://payhip.com/b/1MPqj", primary: true },
+        { label: "Passkey DBSC Payhip ($19)", url: "https://payhip.com/b/lD9tr" },
+        { label: "Webhook Diff Payhip ($19)", url: "https://payhip.com/b/7kFR9" },
+        { label: "Game Release Payhip ($19)", url: "https://payhip.com/b/Q3nI4" },
+        { label: "Play Billing 8 Payhip ($19)", url: "https://payhip.com/b/QNWcn" },
+        { label: "Play Billing 8 Agensi ($19)", url: "https://www.agensi.io/skills/play-billing-8-xcode-27-and-gradle-9-validator" }
+      ],
+      snippetLabel: "Run any offline pack locally",
+      snippet: "python -m unittest discover -s tests && python cli.py --help",
+      guarantee: "100% Deterministic · Zero External Dependencies · CR-21 Verified"
+    },
+    "enterprise-data-packs": {
+      id: "enterprise-data-packs",
+      title: "BankBridge OFX/QFX/MT940, ZPL, Manuscript & Autopilot Packs",
+      badge: "Offline Python Packs",
+      badgeClass: "is-primary",
+      scope: "Standalone pure-stdlib offline Python 3.10+ validators for OFX/QFX/MT940 bank statements, manuscript statistical integrity, Zebra ZPL thermal labels, and Windows Autopilot compliance.",
+      links: [
+        { label: "BankBridge Payhip ($19)", url: "https://payhip.com/b/AqHmk", primary: true },
+        { label: "BankBridge Agensi ($19)", url: "https://www.agensi.io/skills/bank-statement-ofx-qfx-and-mt940-validator" },
+        { label: "Manuscript Stats Payhip ($19)", url: "https://payhip.com/b/bL5rj" },
+        { label: "Zebra ZPL Payhip ($19)", url: "https://payhip.com/b/VswC8" },
+        { label: "Zebra ZPL Agensi ($19)", url: "https://www.agensi.io/skills/zebra-zpl-label-and-barcode-airlock" },
+        { label: "Windows Autopilot Payhip ($19)", url: "https://payhip.com/b/yMNeo" },
+        { label: "Windows Autopilot Agensi ($19)", url: "https://www.agensi.io/skills/windows-autopilot-and-update-compliance-auditor" }
+      ],
+      snippetLabel: "Run any offline pack locally",
+      snippet: "python -m unittest discover -s tests && python cli.py --help",
+      guarantee: "100% Deterministic · Zero External Dependencies · CR-21 Verified"
+    },
+    "wave4-packs": {
+      id: "wave4-packs",
+      title: "C2PA, FLSA 2027, CBP Importer, Grafana 12 & MySQL-to-D1 Packs",
+      badge: "Offline Python Packs",
+      badgeClass: "is-primary",
+      scope: "Standalone pure-stdlib offline Python 3.10+ validators for California AB 853 / C2PA Content Credentials, FLSA 2027 independent contractor audits, CBP Foreign Importer of Record manifests, Grafana 12 AngularJS removal, and MySQL-to-Cloudflare D1 schema migrations.",
+      links: [
+        { label: "CA AB 853 & C2PA Payhip ($19)", url: "https://payhip.com/b/YfNSC", primary: true },
+        { label: "FLSA 2027 Auditor Payhip ($19)", url: "https://payhip.com/b/rW6BZ" },
+        { label: "CBP Importer Payhip ($19)", url: "https://payhip.com/b/9Me8n" },
+        { label: "Grafana 12 Linter Payhip ($19)", url: "https://payhip.com/b/zBV9H" },
+        { label: "MySQL to D1 Payhip ($19)", url: "https://payhip.com/b/fFVyD" }
+      ],
+      snippetLabel: "Run any offline pack locally",
+      snippet: "python -m unittest discover -s tests && python *_offline.py --help",
       guarantee: "100% Deterministic · Zero External Dependencies · CR-21 Verified"
     },
     "sarif-actions": {
