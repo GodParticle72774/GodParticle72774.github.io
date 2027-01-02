@@ -822,7 +822,7 @@
           btn.href = entry.spec.url;
           if (entry.spec.url.indexOf("http") === 0) {
             btn.target = "_blank";
-            btn.rel = "noopener";
+            btn.rel = entry.spec.url.indexOf("https://checkout.godparticle.dev/go/") === 0 ? "nofollow noopener" : "noopener";
           }
           tierRow.appendChild(btn);
         });
@@ -833,7 +833,7 @@
         primaryBtn.href = first.url;
         if (first.url.indexOf("http") === 0) {
           primaryBtn.target = "_blank";
-          primaryBtn.rel = "noopener";
+          primaryBtn.rel = first.url.indexOf("https://checkout.godparticle.dev/go/") === 0 ? "nofollow noopener" : "noopener";
         }
         actionsEl.appendChild(primaryBtn);
       }
@@ -847,7 +847,7 @@
         a.href = lnk.url;
         if (lnk.url.indexOf("http") === 0) {
           a.target = "_blank";
-          a.rel = "noopener";
+          a.rel = lnk.url.indexOf("https://checkout.godparticle.dev/go/") === 0 ? "nofollow noopener" : "noopener";
         }
         linksEl.appendChild(a);
       });

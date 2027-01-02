@@ -303,6 +303,10 @@
       min-width: 0;
       overflow-wrap: anywhere;
     }
+    .gp-promo-strip { padding: 12px 16px; border-radius: var(--md-sys-shape-corner-l); background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); border: 1px solid var(--md-sys-color-outline-variant); }
+    .gp-promo-strip-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+    .gp-promo-copy { font-size: 0.92rem; line-height: 1.45; flex: 1 1 240px; }
+    .gp-promo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   </style>
   <script src="/app.js?v=20261230m3" defer></script>
   <script type="application/ld+json">
@@ -546,6 +550,18 @@
     <!-- Main Content Stage -->
     <main class="m3-main-stage" id="main">
       <div class="m3-stage-inner gp-stack">
+        <!-- JAN 2027 LAUNCH PROMO STRIP -->
+        <div class="gp-promo-strip" role="region" aria-label="January 2027 launch promotion">
+          <div class="gp-promo-strip-inner">
+            <span class="m3-shape-badge is-primary">25% OFF Launch Code: JAN2027</span>
+            <span class="gp-promo-copy"><strong>Basic from $5.24 &middot; Pro Workpaper from $8.99</strong> through Jan 15 on Payhip &middot; <strong>$29.99 All-11 Tools Bundle (-25% Launch Sale through Jan 12)</strong> on itch.io</span>
+            <div class="gp-promo-actions">
+              <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/payhip/8UWlJ" target="_blank" rel="nofollow noopener">Payhip -25% (JAN2027) &#8599;</a>
+              <a class="m3-btn m3-btn-filled" href="https://checkout.godparticle.dev/go/itch/tools-launch-sale-2027" target="_blank" rel="nofollow noopener">itch.io -25% &amp; $29.99 Bundle &#8599;</a>
+            </div>
+          </div>
+        </div>
+
         <!-- Compact Top Utility Bar (with mobile Light/Dark toggle) -->
         <header class="m3-top-bar">
           <a class="gp-brand-mobile" href="/">
@@ -720,13 +736,13 @@
                       <a href="/playgrounds/eu-data-act-jan12-2027.html">Open Playground</a>
                       <a href="/tools/eu-data-act.html">Product Guide</a>
                       <a href="/samples/eu-data-act-sample-workpaper.html">Preview Sample Pro Workpaper</a>
-                      <a href="https://checkout.godparticle.dev/go/agensi/eu-data-act-cloud-switching-auditor-eu-2023-2854" target="_blank" rel="noopener">Agensi $15 ↗</a>
+                      <a href="https://checkout.godparticle.dev/go/agensi/eu-data-act-cloud-switching-auditor-eu-2023-2854" target="_blank" rel="nofollow noopener">Agensi $15 ↗</a>
                       <a href="https://eur-lex.europa.eu/eli/reg/2023/2854/oj" target="_blank" rel="noopener">EUR-Lex ↗</a>
                     </div>
                     <div class="gp-card-actions">
                       <div class="gp-tier-row">
-                        <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/payhip/8UWlJ" target="_blank" rel="noopener">Buy Basic ($7.99) ↗</a>
-                        <a class="m3-btn m3-btn-filled" href="https://checkout.godparticle.dev/go/payhip/nIH1d" target="_blank" rel="noopener">Buy Pro ($14.99) ↗</a>
+                        <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/payhip/8UWlJ" target="_blank" rel="nofollow noopener">Buy Basic ($7.99) ↗</a>
+                        <a class="m3-btn m3-btn-filled" href="https://checkout.godparticle.dev/go/payhip/nIH1d" target="_blank" rel="nofollow noopener">Buy Pro ($14.99) ↗</a>
                       </div>
                       <button type="button" class="m3-btn m3-btn-tonal js-inspect-btn" aria-expanded="true">Inspect &amp; Install</button>
                     </div>
@@ -746,15 +762,15 @@
                     <div class="gp-card-links">
                       <a href="/playgrounds/chrome-p256-chain.html">Open Playground</a>
                       <a href="/tools/cab-100day-tls.html">Product Guide</a>
-                      <a href="https://checkout.godparticle.dev/go/itch/cab-100day-tls-acme-ari-certificate-checker" target="_blank" rel="noopener">itch.io $6.99/$12.99 ↗</a>
+                      <a href="https://checkout.godparticle.dev/go/itch/cab-100day-tls-acme-ari-certificate-checker" target="_blank" rel="nofollow noopener">itch.io $6.99/$12.99 ↗</a>
                       <a href="https://www.agensi.io/skills/chrome-164-p-256-ca-gate" target="_blank" rel="noopener">Agensi $9 ↗</a>
                       <a href="https://cabforum.org/working-groups/server/baseline-requirements/" target="_blank" rel="noopener">CA/B BR ↗</a>
                       <a href="https://www.chromium.org/Home/chromium-security/root-ca-policy/" target="_blank" rel="noopener">Chrome Policy ↗</a>
                     </div>
                     <div class="gp-card-actions">
                       <div class="gp-tier-row">
-                        <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/payhip/5Vd0g" target="_blank" rel="noopener">TLS Basic ($6.99) ↗</a>
-                        <a class="m3-btn m3-btn-filled" href="https://checkout.godparticle.dev/go/payhip/AL5PS" target="_blank" rel="noopener">P-256 Pro ($12.99) ↗</a>
+                        <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/payhip/5Vd0g" target="_blank" rel="nofollow noopener">TLS Basic ($6.99) ↗</a>
+                        <a class="m3-btn m3-btn-filled" href="https://checkout.godparticle.dev/go/payhip/AL5PS" target="_blank" rel="nofollow noopener">P-256 Pro ($12.99) ↗</a>
                       </div>
                       <button type="button" class="m3-btn m3-btn-tonal js-inspect-btn" aria-expanded="false">Inspect &amp; Install</button>
                     </div>
@@ -780,8 +796,8 @@
                     </div>
                     <div class="gp-card-actions">
                       <div class="gp-tier-row">
-                        <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/payhip/zt9Jv" target="_blank" rel="noopener">Buy Basic ($7.99) ↗</a>
-                        <a class="m3-btn m3-btn-filled" href="https://checkout.godparticle.dev/go/payhip/YjcMb" target="_blank" rel="noopener">Buy Pro ($14.99) ↗</a>
+                        <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/payhip/zt9Jv" target="_blank" rel="nofollow noopener">Buy Basic ($7.99) ↗</a>
+                        <a class="m3-btn m3-btn-filled" href="https://checkout.godparticle.dev/go/payhip/YjcMb" target="_blank" rel="nofollow noopener">Buy Pro ($14.99) ↗</a>
                       </div>
                       <button type="button" class="m3-btn m3-btn-tonal js-inspect-btn" aria-expanded="false">Inspect &amp; Install</button>
                     </div>
@@ -801,7 +817,7 @@
                     <div class="gp-card-links">
                       <a href="/playgrounds/gha-npm-oidc-2027.html">Open Playground</a>
                       <a href="/tools/gha-2027-sunset.html">Product Guide</a>
-                      <a href="https://checkout.godparticle.dev/go/itch/github-actions-2027-ci-sunset-node-24-linter" target="_blank" rel="noopener">itch.io $6.99/$11.99 ↗</a>
+                      <a href="https://checkout.godparticle.dev/go/itch/github-actions-2027-ci-sunset-node-24-linter" target="_blank" rel="nofollow noopener">itch.io $6.99/$11.99 ↗</a>
                       <a href="https://www.agensi.io/skills/gha-fleetguard-2027-ci-sunset-pack" target="_blank" rel="noopener">FleetGuard Agensi $9 ↗</a>
                       <a href="https://www.agensi.io/skills/gha-q1-auth-cutover-2027-pack" target="_blank" rel="noopener">Q1 Auth Agensi $9 ↗</a>
                       <a href="https://payhip.com/b/dGDzJ" target="_blank" rel="noopener">Q1 Auth Pro $11.99 ↗</a>
@@ -809,8 +825,8 @@
                     </div>
                     <div class="gp-card-actions">
                       <div class="gp-tier-row">
-                        <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/payhip/wvj8E" target="_blank" rel="noopener">Buy Basic ($6.99) ↗</a>
-                        <a class="m3-btn m3-btn-filled" href="https://checkout.godparticle.dev/go/payhip/6WOwU" target="_blank" rel="noopener">Buy Pro ($12.99) ↗</a>
+                        <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/payhip/wvj8E" target="_blank" rel="nofollow noopener">Buy Basic ($6.99) ↗</a>
+                        <a class="m3-btn m3-btn-filled" href="https://checkout.godparticle.dev/go/payhip/6WOwU" target="_blank" rel="nofollow noopener">Buy Pro ($12.99) ↗</a>
                       </div>
                       <button type="button" class="m3-btn m3-btn-tonal js-inspect-btn" aria-expanded="false">Inspect &amp; Install</button>
                     </div>
@@ -837,8 +853,8 @@
                     </div>
                     <div class="gp-card-actions">
                       <div class="gp-tier-row">
-                        <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/payhip/ETt6F" target="_blank" rel="noopener">Buy Basic ($7.99) ↗</a>
-                        <a class="m3-btn m3-btn-filled" href="https://checkout.godparticle.dev/go/payhip/5i6Lx" target="_blank" rel="noopener">Buy Pro ($14.99) ↗</a>
+                        <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/payhip/ETt6F" target="_blank" rel="nofollow noopener">Buy Basic ($7.99) ↗</a>
+                        <a class="m3-btn m3-btn-filled" href="https://checkout.godparticle.dev/go/payhip/5i6Lx" target="_blank" rel="nofollow noopener">Buy Pro ($14.99) ↗</a>
                       </div>
                       <button type="button" class="m3-btn m3-btn-tonal js-inspect-btn" aria-expanded="false">Inspect &amp; Install</button>
                     </div>
@@ -865,8 +881,8 @@
                     </div>
                     <div class="gp-card-actions">
                       <div class="gp-tier-row">
-                        <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/payhip/diQCA" target="_blank" rel="noopener">Buy Basic ($7.99) ↗</a>
-                        <a class="m3-btn m3-btn-filled" href="https://checkout.godparticle.dev/go/payhip/zkQU7" target="_blank" rel="noopener">Buy Pro ($14.99) ↗</a>
+                        <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/payhip/diQCA" target="_blank" rel="nofollow noopener">Buy Basic ($7.99) ↗</a>
+                        <a class="m3-btn m3-btn-filled" href="https://checkout.godparticle.dev/go/payhip/zkQU7" target="_blank" rel="nofollow noopener">Buy Pro ($14.99) ↗</a>
                       </div>
                       <button type="button" class="m3-btn m3-btn-tonal js-inspect-btn" aria-expanded="false">Inspect &amp; Install</button>
                     </div>
@@ -892,7 +908,7 @@
                       <a href="https://eur-lex.europa.eu/eli/reg/2023/1542/oj" target="_blank" rel="noopener">EUR-Lex ↗</a>
                     </div>
                     <div class="gp-card-actions">
-                      <a class="m3-btn m3-btn-filled" href="https://checkout.godparticle.dev/go/payhip/Gcho7" target="_blank" rel="noopener">Buy Pro Workpaper ($14.99) ↗</a>
+                      <a class="m3-btn m3-btn-filled" href="https://checkout.godparticle.dev/go/payhip/Gcho7" target="_blank" rel="nofollow noopener">Buy Pro Workpaper ($14.99) ↗</a>
                       <button type="button" class="m3-btn m3-btn-tonal js-inspect-btn" aria-expanded="false">Inspect &amp; Install</button>
                     </div>
                   </article>
@@ -916,8 +932,8 @@
                     </div>
                     <div class="gp-card-actions">
                       <div class="gp-tier-row">
-                        <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/payhip/2rody" target="_blank" rel="noopener">Buy Basic ($6.99) ↗</a>
-                        <a class="m3-btn m3-btn-filled" href="https://checkout.godparticle.dev/go/payhip/zHTy0" target="_blank" rel="noopener">Buy Pro ($11.99) ↗</a>
+                        <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/payhip/2rody" target="_blank" rel="nofollow noopener">Buy Basic ($6.99) ↗</a>
+                        <a class="m3-btn m3-btn-filled" href="https://checkout.godparticle.dev/go/payhip/zHTy0" target="_blank" rel="nofollow noopener">Buy Pro ($11.99) ↗</a>
                       </div>
                       <button type="button" class="m3-btn m3-btn-tonal js-inspect-btn" aria-expanded="false">Inspect &amp; Install</button>
                     </div>
@@ -980,7 +996,7 @@
                     <p class="m3-body-m" style="margin: 0; color: var(--md-sys-color-on-surface-variant);">Separates FLSA <code>0.5x</code> overtime premiums (Code TT) and validates Code TP voluntary tips against all 71 Treasury Tipped Occupation Codes.</p>
                     <div class="gp-card-links">
                       <a href="/playgrounds/w2-obbba-2027.html">Open Playground</a>
-                      <a href="https://checkout.godparticle.dev/go/agensi/form-w-2-obbba-2027-payroll-filing-pack" target="_blank" rel="noopener">Agensi $12 ↗</a>
+                      <a href="https://checkout.godparticle.dev/go/agensi/form-w-2-obbba-2027-payroll-filing-pack" target="_blank" rel="nofollow noopener">Agensi $12 ↗</a>
                       <a href="https://payhip.com/b/vWJuR" target="_blank" rel="noopener">Payhip Pro $14.99 ↗</a>
                       <a href="https://buy.polar.sh/polar_cl_OKqtpKZTQT5T0zOWenEMhztfdBYkpKKdfVqDt41tbuN" target="_blank" rel="noopener">Polar Pro $49 ↗</a>
                       <a href="https://www.irs.gov/forms-pubs/about-form-w-2" target="_blank" rel="noopener">IRS W-2 / TD 10044 ↗</a>
@@ -1011,8 +1027,8 @@
                     </div>
                     <div class="gp-card-actions">
                       <div class="gp-tier-row">
-                        <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/payhip/zt9Jv" target="_blank" rel="noopener">Buy Basic ($7.99) ↗</a>
-                        <a class="m3-btn m3-btn-filled" href="https://checkout.godparticle.dev/go/payhip/YjcMb" target="_blank" rel="noopener">Buy Pro ($14.99) ↗</a>
+                        <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/payhip/zt9Jv" target="_blank" rel="nofollow noopener">Buy Basic ($7.99) ↗</a>
+                        <a class="m3-btn m3-btn-filled" href="https://checkout.godparticle.dev/go/payhip/YjcMb" target="_blank" rel="nofollow noopener">Buy Pro ($14.99) ↗</a>
                       </div>
                       <button type="button" class="m3-btn m3-btn-tonal js-inspect-btn" aria-expanded="false">Inspect &amp; Install</button>
                     </div>
@@ -1031,7 +1047,7 @@
                     <p class="m3-body-m" style="margin: 0; color: var(--md-sys-color-on-surface-variant);">Classifies Exchange Online 90-day <code>SMTP AUTH</code> telemetry into XOAUTH2, Direct Send, cert connectors, or the 50-mailbox cap.</p>
                     <div class="gp-card-links">
                       <a href="/playgrounds/m365-smtp-basic-auth-2027.html">Open Auditor</a>
-                      <a href="https://checkout.godparticle.dev/go/agensi/microsoft-365-smtp-basic-auth-2027-auditor" target="_blank" rel="noopener">Agensi $10 ↗</a>
+                      <a href="https://checkout.godparticle.dev/go/agensi/microsoft-365-smtp-basic-auth-2027-auditor" target="_blank" rel="nofollow noopener">Agensi $10 ↗</a>
                       <a href="https://payhip.com/b/zX5iC" target="_blank" rel="noopener">Payhip Pro $11.99 ↗</a>
                       <a href="https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/deprecation-of-basic-authentication-exchange-online" target="_blank" rel="noopener">MS Learn ↗</a>
                     </div>
@@ -1336,7 +1352,7 @@
                     <p class="m3-body-m" style="margin: 0; color: var(--md-sys-color-on-surface-variant);">Pure-stdlib offline packs for FedRAMP 20x OSCAL, Terraform state secret scanning, Ed25519 receipt binding, and US HTS Chapter 99 tariffs.</p>
                     <ul class="kv-list">
                       <li><span>FedRAMP 20x OSCAL Validator</span><span class="link-list"><a href="/tools/fedramp-oscal.html">Guide</a><a href="/samples/fedramp-oscal-sample-workpaper.html">Preview Sample Pro Workpaper</a><a href="https://payhip.com/b/HmP78" target="_blank" rel="noopener">Basic $7.99</a><a href="https://payhip.com/b/9mAn3" target="_blank" rel="noopener">Pro $14.99</a><a href="https://www.agensi.io/skills/fedramp-20x-oscal-validator" target="_blank" rel="noopener">Agensi $15</a></span></li>
-                      <li><span>Terraform State Secret Validator</span><span class="link-list"><a href="/tools/terraform-state-secret.html">Guide</a><a href="https://checkout.godparticle.dev/go/itch/terraform-state-secret-drift-validator" target="_blank" rel="noopener">itch.io $6.99/$12.99</a><a href="https://payhip.com/b/Vn5qW" target="_blank" rel="noopener">Basic $6.99</a><a href="https://payhip.com/b/qNLJr" target="_blank" rel="noopener">Pro $12.99</a><a href="https://www.agensi.io/skills/terraform-state-secret-validator" target="_blank" rel="noopener">Agensi $9</a></span></li>
+                      <li><span>Terraform State Secret Validator</span><span class="link-list"><a href="/tools/terraform-state-secret.html">Guide</a><a href="https://checkout.godparticle.dev/go/itch/terraform-state-secret-drift-validator" target="_blank" rel="nofollow noopener">itch.io $6.99/$12.99</a><a href="https://payhip.com/b/Vn5qW" target="_blank" rel="noopener">Basic $6.99</a><a href="https://payhip.com/b/qNLJr" target="_blank" rel="noopener">Pro $12.99</a><a href="https://www.agensi.io/skills/terraform-state-secret-validator" target="_blank" rel="noopener">Agensi $9</a></span></li>
                       <li><span>Receipt Binder Ed25519</span><span class="link-list"><a href="https://payhip.com/b/O3ale" target="_blank" rel="noopener">Pro $11.99</a><a href="https://www.agensi.io/skills/gp-receipt-as-product-ed25519-pack" target="_blank" rel="noopener">Agensi $8</a></span></li>
                       <li><span>US HTS Chapter 99 Tariff Checker</span><span class="link-list"><a href="/tools/us-hts-chapter99.html">Guide</a><a href="https://payhip.com/b/tUTGR" target="_blank" rel="noopener">Basic $7.99</a><a href="https://payhip.com/b/4lIGY" target="_blank" rel="noopener">Pro $14.99</a><a href="https://www.agensi.io/skills/us-hts-chapter-99-tariff-checker" target="_blank" rel="noopener">Agensi $14</a></span></li>
                     </ul>
@@ -1356,9 +1372,9 @@
                     <ul class="kv-list">
                       <li><span>Google Consent Mode v2 &amp; MV3</span><span class="link-list"><a href="https://www.agensi.io/skills/google-consent-mode-v2-and-mv3-auditor" target="_blank" rel="noopener">Agensi $8</a><a href="https://payhip.com/b/1MPqj" target="_blank" rel="noopener">Pro $11.99</a></span></li>
                       <li><span>Passkey DBSC &amp; WebAuthn</span><span class="link-list"><a href="https://www.agensi.io/skills/passkey-dbsc-and-webauthn-auth-auditor" target="_blank" rel="noopener">Agensi $9</a><a href="https://payhip.com/b/lD9tr" target="_blank" rel="noopener">Pro $11.99</a></span></li>
-                      <li><span>Webhook Replay &amp; Payload Diff</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/itch/webhook-replay-payload-diff-checker" target="_blank" rel="noopener">itch.io $5.99/$11.99</a><a href="https://www.agensi.io/skills/webhook-replay-and-payload-diff-checker" target="_blank" rel="noopener">Agensi $8</a><a href="https://payhip.com/b/7kFR9" target="_blank" rel="noopener">Pro $11.99</a></span></li>
-                      <li><span>Game Release Preflight Airlock</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/itch/game-release-preflight-airlock" target="_blank" rel="noopener">itch.io $5.99/$11.99</a><a href="https://www.agensi.io/skills/game-release-preflight-airlock" target="_blank" rel="noopener">Agensi $8</a><a href="https://payhip.com/b/Q3nI4" target="_blank" rel="noopener">Pro $11.99</a></span></li>
-                      <li><span>Play Billing 8, Xcode 27 &amp; Gradle 9</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/itch/play-billing-8-xcode-27-gradle-9-store-validator" target="_blank" rel="noopener">itch.io $6.99/$12.99</a><a href="https://www.agensi.io/skills/play-billing-8-xcode-27-and-gradle-9-validator" target="_blank" rel="noopener">Agensi $9</a><a href="https://payhip.com/b/QNWcn" target="_blank" rel="noopener">Pro $12.99</a></span></li>
+                      <li><span>Webhook Replay &amp; Payload Diff</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/itch/webhook-replay-payload-diff-checker" target="_blank" rel="nofollow noopener">itch.io $5.99/$11.99</a><a href="https://www.agensi.io/skills/webhook-replay-and-payload-diff-checker" target="_blank" rel="noopener">Agensi $8</a><a href="https://payhip.com/b/7kFR9" target="_blank" rel="noopener">Pro $11.99</a></span></li>
+                      <li><span>Game Release Preflight Airlock</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/itch/game-release-preflight-airlock" target="_blank" rel="nofollow noopener">itch.io $5.99/$11.99</a><a href="https://www.agensi.io/skills/game-release-preflight-airlock" target="_blank" rel="noopener">Agensi $8</a><a href="https://payhip.com/b/Q3nI4" target="_blank" rel="noopener">Pro $11.99</a></span></li>
+                      <li><span>Play Billing 8, Xcode 27 &amp; Gradle 9</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/itch/play-billing-8-xcode-27-gradle-9-store-validator" target="_blank" rel="nofollow noopener">itch.io $6.99/$12.99</a><a href="https://www.agensi.io/skills/play-billing-8-xcode-27-and-gradle-9-validator" target="_blank" rel="noopener">Agensi $9</a><a href="https://payhip.com/b/QNWcn" target="_blank" rel="noopener">Pro $12.99</a></span></li>
                     </ul>
                     <div class="gp-card-actions">
                       <button type="button" class="m3-btn m3-btn-tonal js-inspect-btn" aria-expanded="false">Inspect &amp; Install</button>
@@ -1376,7 +1392,7 @@
                     <ul class="kv-list">
                       <li><span>Bank Statement OFX/QFX/MT940</span><span class="link-list"><a href="https://www.agensi.io/skills/bank-statement-ofx-qfx-and-mt940-validator" target="_blank" rel="noopener">Agensi $14</a><a href="https://payhip.com/b/AqHmk" target="_blank" rel="noopener">Pro $14.99</a></span></li>
                       <li><span>Manuscript Statistical Integrity</span><span class="link-list"><a href="https://www.agensi.io/skills/manuscript-statistical-integrity-auditor" target="_blank" rel="noopener">Agensi $14</a><a href="https://payhip.com/b/bL5rj" target="_blank" rel="noopener">Pro $14.99</a></span></li>
-                      <li><span>Zebra ZPL Label &amp; Barcode Airlock</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/itch/zebra-zpl-label-barcode-airlock" target="_blank" rel="noopener">itch.io $6.99/$12.99</a><a href="https://www.agensi.io/skills/zebra-zpl-label-and-barcode-airlock" target="_blank" rel="noopener">Agensi $8</a><a href="https://payhip.com/b/VswC8" target="_blank" rel="noopener">Pro $11.99</a></span></li>
+                      <li><span>Zebra ZPL Label &amp; Barcode Airlock</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/itch/zebra-zpl-label-barcode-airlock" target="_blank" rel="nofollow noopener">itch.io $6.99/$12.99</a><a href="https://www.agensi.io/skills/zebra-zpl-label-and-barcode-airlock" target="_blank" rel="noopener">Agensi $8</a><a href="https://payhip.com/b/VswC8" target="_blank" rel="noopener">Pro $11.99</a></span></li>
                       <li><span>Windows Autopilot &amp; Update Audit</span><span class="link-list"><a href="https://www.agensi.io/skills/windows-autopilot-and-update-compliance-auditor" target="_blank" rel="noopener">Agensi $9</a><a href="https://payhip.com/b/yMNeo" target="_blank" rel="noopener">Pro $12.99</a></span></li>
                     </ul>
                     <div class="gp-card-actions">
@@ -1393,11 +1409,11 @@
                     <h4 class="m3-title-l" style="margin: 0;">C2PA, FLSA, CBP, Grafana 12 &amp; MySQL-to-D1</h4>
                     <p class="m3-body-m" style="margin: 0; color: var(--md-sys-color-on-surface-variant);">Standalone pure-stdlib auditors for CA AB 853/C2PA credentials, FLSA 2027 contractor classification, CBP importer manifests, Grafana 12 AngularJS removal, and MySQL-to-D1 schemas.</p>
                     <ul class="kv-list">
-                      <li><span>CA AB 853 &amp; C2PA Credentials</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/itch/c2pa-content-credentials-ab-853-media-validator" target="_blank" rel="noopener">itch.io $6.99/$12.99</a><a href="https://www.agensi.io/skills/california-ab-853-and-c2pa-content-credentials-validator" target="_blank" rel="noopener">Agensi $12</a><a href="https://payhip.com/b/YfNSC" target="_blank" rel="noopener">Pro $12.99</a></span></li>
+                      <li><span>CA AB 853 &amp; C2PA Credentials</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/itch/c2pa-content-credentials-ab-853-media-validator" target="_blank" rel="nofollow noopener">itch.io $6.99/$12.99</a><a href="https://www.agensi.io/skills/california-ab-853-and-c2pa-content-credentials-validator" target="_blank" rel="noopener">Agensi $12</a><a href="https://payhip.com/b/YfNSC" target="_blank" rel="noopener">Pro $12.99</a></span></li>
                       <li><span>FLSA 2027 Contractor Auditor</span><span class="link-list"><a href="https://www.agensi.io/skills/flsa-2027-independent-contractor-classification-auditor" target="_blank" rel="noopener">Agensi $12</a><a href="https://payhip.com/b/rW6BZ" target="_blank" rel="noopener">Pro $12.99</a></span></li>
-                      <li><span>CBP Foreign Importer Manifest</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/agensi/cbp-foreign-importer-of-record-manifest-validator" target="_blank" rel="noopener">Agensi $12</a><a href="https://payhip.com/b/9Me8n" target="_blank" rel="noopener">Pro $12.99</a></span></li>
-                      <li><span>Grafana 12 AngularJS Linter</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/agensi/grafana-12-angularjs-removal-and-migration-linter" target="_blank" rel="noopener">Agensi $9</a><a href="https://payhip.com/b/zBV9H" target="_blank" rel="noopener">Pro $11.99</a></span></li>
-                      <li><span>MySQL to Cloudflare D1 Validator</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/agensi/mysql-to-cloudflare-d1-schema-migration-validator" target="_blank" rel="noopener">Agensi $9</a><a href="https://payhip.com/b/fFVyD" target="_blank" rel="noopener">Pro $11.99</a></span></li>
+                      <li><span>CBP Foreign Importer Manifest</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/agensi/cbp-foreign-importer-of-record-manifest-validator" target="_blank" rel="nofollow noopener">Agensi $12</a><a href="https://payhip.com/b/9Me8n" target="_blank" rel="noopener">Pro $12.99</a></span></li>
+                      <li><span>Grafana 12 AngularJS Linter</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/agensi/grafana-12-angularjs-removal-and-migration-linter" target="_blank" rel="nofollow noopener">Agensi $9</a><a href="https://payhip.com/b/zBV9H" target="_blank" rel="noopener">Pro $11.99</a></span></li>
+                      <li><span>MySQL to Cloudflare D1 Validator</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/agensi/mysql-to-cloudflare-d1-schema-migration-validator" target="_blank" rel="nofollow noopener">Agensi $9</a><a href="https://payhip.com/b/fFVyD" target="_blank" rel="noopener">Pro $11.99</a></span></li>
                     </ul>
                     <div class="gp-card-actions">
                       <button type="button" class="m3-btn m3-btn-tonal js-inspect-btn" aria-expanded="false">Inspect &amp; Install</button>
@@ -1480,23 +1496,23 @@
                     <h4 class="m3-title-l" style="margin: 0;">11 Dual-Tier itch.io Tools &amp; $14.99 Winter Bundle</h4>
                     <p class="m3-body-m" style="margin: 0; color: var(--md-sys-color-on-surface-variant);">Standalone Basic &amp; Pro Workpaper offline tools across Waves 1–3 on itch.io Tools plus the 3-Item Winter Sale Bundle (ends Jan 5).</p>
                     <ul class="kv-list">
-                      <li><span>3-Item Winter Sale Bundle (Ends Jan 5)</span><a href="https://checkout.godparticle.dev/go/itch/godparticle-winter-sale-2026" target="_blank" rel="noopener">$14.99 Bundle ↗</a></li>
-                      <li><span>Game Release Preflight Airlock</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/itch/game-release-preflight-airlock" target="_blank" rel="noopener">$5.99/$11.99</a><a href="https://godparticle72774.itch.io/game-release-preflight-airlock/devlog/1949253/v100-release-dual-tier-basic-pro-workpaper-editions" target="_blank" rel="noopener">Devlog</a></span></li>
-                      <li><span>Play Billing 8, Xcode 27 &amp; Gradle 9</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/itch/play-billing-8-xcode-27-gradle-9-store-validator" target="_blank" rel="noopener">$6.99/$12.99</a><a href="https://godparticle72774.itch.io/play-billing-8-xcode-27-gradle-9-store-validator/devlog/1949299/v100-release-dual-tier-basic-pro-workpaper-editions" target="_blank" rel="noopener">Devlog</a></span></li>
-                      <li><span>C2PA Content Credentials &amp; AB 853</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/itch/c2pa-content-credentials-ab-853-media-validator" target="_blank" rel="noopener">$6.99/$12.99</a><a href="https://godparticle72774.itch.io/c2pa-content-credentials-ab-853-media-validator/devlog/1949325/v100-release-dual-tier-basic-pro-workpaper-editions" target="_blank" rel="noopener">Devlog</a></span></li>
-                      <li><span>Webhook Replay &amp; Payload Diff</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/itch/webhook-replay-payload-diff-checker" target="_blank" rel="noopener">$5.99/$11.99</a><a href="https://godparticle72774.itch.io/webhook-replay-payload-diff-checker/devlog/1949346/v100-release-dual-tier-basic-pro-workpaper-editions" target="_blank" rel="noopener">Devlog</a></span></li>
-                      <li><span>Zebra ZPL Label &amp; Barcode Airlock</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/itch/zebra-zpl-label-barcode-airlock" target="_blank" rel="noopener">$6.99/$12.99</a><a href="https://godparticle72774.itch.io/zebra-zpl-label-barcode-airlock/devlog/1949368/v100-release-dual-tier-basic-pro-workpaper-editions" target="_blank" rel="noopener">Devlog</a></span></li>
-                      <li><span>Electron ASAR Bundle &amp; Secret Inspector</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/itch/electron-asar-bundle-secret-inspector" target="_blank" rel="noopener">$5.99/$11.99</a><a href="https://godparticle72774.itch.io/electron-asar-bundle-secret-inspector/devlog/1949725/v100-release-dual-tier-basic-pro-workpaper-editions" target="_blank" rel="noopener">Devlog</a></span></li>
-                      <li><span>Unicode ICU MessageFormat 2.0 Linter</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/itch/unicode-icu-messageformat-2-0-localization-linter" target="_blank" rel="noopener">$5.99/$11.99</a><a href="https://godparticle72774.itch.io/unicode-icu-messageformat-2-0-localization-linter/devlog/1949736/v100-release-dual-tier-basic-pro-workpaper-editions" target="_blank" rel="noopener">Devlog</a></span></li>
-                      <li><span>GitHub Actions 2027 CI Sunset Linter</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/itch/github-actions-2027-ci-sunset-node-24-linter" target="_blank" rel="noopener">$6.99/$11.99</a><a href="https://godparticle72774.itch.io/github-actions-2027-ci-sunset-node-24-linter/devlog/1949749/v100-release-dual-tier-basic-pro-workpaper-editions" target="_blank" rel="noopener">Devlog</a></span></li>
-                      <li><span>Terraform State Secret &amp; Drift Validator</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/itch/terraform-state-secret-drift-validator" target="_blank" rel="noopener">$6.99/$12.99</a><a href="https://godparticle72774.itch.io/terraform-state-secret-drift-validator/devlog/1955186/v100-release-dual-tier-basic-pro-workpaper-editions" target="_blank" rel="noopener">Devlog</a></span></li>
-                      <li><span>CA/B 100-Day TLS &amp; ACME-ARI Checker</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/itch/cab-100day-tls-acme-ari-certificate-checker" target="_blank" rel="noopener">$6.99/$12.99</a><a href="https://godparticle72774.itch.io/cab-100day-tls-acme-ari-certificate-checker/devlog/1955196/v210-release-dual-tier-basic-pro-workpaper-editions" target="_blank" rel="noopener">Devlog</a></span></li>
-                      <li><span>Tailwind v4 &amp; Figma Design Token Validator</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/itch/tailwind-v4-figma-design-token-validator" target="_blank" rel="noopener">$5.99/$11.99</a><a href="https://godparticle72774.itch.io/tailwind-v4-figma-design-token-validator/devlog/1955208/v100-release-dual-tier-basic-pro-workpaper-editions" target="_blank" rel="noopener">Devlog</a></span></li>
+                      <li><span>3-Item Winter Sale Bundle (Ends Jan 5)</span><a href="https://checkout.godparticle.dev/go/itch/godparticle-winter-sale-2026" target="_blank" rel="nofollow noopener">$14.99 Bundle ↗</a></li>
+                      <li><span>Game Release Preflight Airlock</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/itch/game-release-preflight-airlock" target="_blank" rel="nofollow noopener">$5.99/$11.99</a><a href="https://godparticle72774.itch.io/game-release-preflight-airlock/devlog/1949253/v100-release-dual-tier-basic-pro-workpaper-editions" target="_blank" rel="noopener">Devlog</a></span></li>
+                      <li><span>Play Billing 8, Xcode 27 &amp; Gradle 9</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/itch/play-billing-8-xcode-27-gradle-9-store-validator" target="_blank" rel="nofollow noopener">$6.99/$12.99</a><a href="https://godparticle72774.itch.io/play-billing-8-xcode-27-gradle-9-store-validator/devlog/1949299/v100-release-dual-tier-basic-pro-workpaper-editions" target="_blank" rel="noopener">Devlog</a></span></li>
+                      <li><span>C2PA Content Credentials &amp; AB 853</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/itch/c2pa-content-credentials-ab-853-media-validator" target="_blank" rel="nofollow noopener">$6.99/$12.99</a><a href="https://godparticle72774.itch.io/c2pa-content-credentials-ab-853-media-validator/devlog/1949325/v100-release-dual-tier-basic-pro-workpaper-editions" target="_blank" rel="noopener">Devlog</a></span></li>
+                      <li><span>Webhook Replay &amp; Payload Diff</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/itch/webhook-replay-payload-diff-checker" target="_blank" rel="nofollow noopener">$5.99/$11.99</a><a href="https://godparticle72774.itch.io/webhook-replay-payload-diff-checker/devlog/1949346/v100-release-dual-tier-basic-pro-workpaper-editions" target="_blank" rel="noopener">Devlog</a></span></li>
+                      <li><span>Zebra ZPL Label &amp; Barcode Airlock</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/itch/zebra-zpl-label-barcode-airlock" target="_blank" rel="nofollow noopener">$6.99/$12.99</a><a href="https://godparticle72774.itch.io/zebra-zpl-label-barcode-airlock/devlog/1949368/v100-release-dual-tier-basic-pro-workpaper-editions" target="_blank" rel="noopener">Devlog</a></span></li>
+                      <li><span>Electron ASAR Bundle &amp; Secret Inspector</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/itch/electron-asar-bundle-secret-inspector" target="_blank" rel="nofollow noopener">$5.99/$11.99</a><a href="https://godparticle72774.itch.io/electron-asar-bundle-secret-inspector/devlog/1949725/v100-release-dual-tier-basic-pro-workpaper-editions" target="_blank" rel="noopener">Devlog</a></span></li>
+                      <li><span>Unicode ICU MessageFormat 2.0 Linter</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/itch/unicode-icu-messageformat-2-0-localization-linter" target="_blank" rel="nofollow noopener">$5.99/$11.99</a><a href="https://godparticle72774.itch.io/unicode-icu-messageformat-2-0-localization-linter/devlog/1949736/v100-release-dual-tier-basic-pro-workpaper-editions" target="_blank" rel="noopener">Devlog</a></span></li>
+                      <li><span>GitHub Actions 2027 CI Sunset Linter</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/itch/github-actions-2027-ci-sunset-node-24-linter" target="_blank" rel="nofollow noopener">$6.99/$11.99</a><a href="https://godparticle72774.itch.io/github-actions-2027-ci-sunset-node-24-linter/devlog/1949749/v100-release-dual-tier-basic-pro-workpaper-editions" target="_blank" rel="noopener">Devlog</a></span></li>
+                      <li><span>Terraform State Secret &amp; Drift Validator</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/itch/terraform-state-secret-drift-validator" target="_blank" rel="nofollow noopener">$6.99/$12.99</a><a href="https://godparticle72774.itch.io/terraform-state-secret-drift-validator/devlog/1955186/v100-release-dual-tier-basic-pro-workpaper-editions" target="_blank" rel="noopener">Devlog</a></span></li>
+                      <li><span>CA/B 100-Day TLS &amp; ACME-ARI Checker</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/itch/cab-100day-tls-acme-ari-certificate-checker" target="_blank" rel="nofollow noopener">$6.99/$12.99</a><a href="https://godparticle72774.itch.io/cab-100day-tls-acme-ari-certificate-checker/devlog/1955196/v210-release-dual-tier-basic-pro-workpaper-editions" target="_blank" rel="noopener">Devlog</a></span></li>
+                      <li><span>Tailwind v4 &amp; Figma Design Token Validator</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/itch/tailwind-v4-figma-design-token-validator" target="_blank" rel="nofollow noopener">$5.99/$11.99</a><a href="https://godparticle72774.itch.io/tailwind-v4-figma-design-token-validator/devlog/1955208/v100-release-dual-tier-basic-pro-workpaper-editions" target="_blank" rel="noopener">Devlog</a></span></li>
                     </ul>
                     <div class="gp-card-actions">
                       <div class="gp-tier-row">
-                        <a class="m3-btn m3-btn-filled" href="https://checkout.godparticle.dev/go/itch/godparticle-winter-sale-2026" target="_blank" rel="noopener">Winter Bundle ($14.99) ↗</a>
-                        <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/itch/terraform-state-secret-drift-validator" target="_blank" rel="noopener">Terraform Tool ($6.99) ↗</a>
+                        <a class="m3-btn m3-btn-filled" href="https://checkout.godparticle.dev/go/itch/godparticle-winter-sale-2026" target="_blank" rel="nofollow noopener">Winter Bundle ($14.99) ↗</a>
+                        <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/itch/terraform-state-secret-drift-validator" target="_blank" rel="nofollow noopener">Terraform Tool ($6.99) ↗</a>
                       </div>
                       <button type="button" class="m3-btn m3-btn-tonal js-inspect-btn" aria-expanded="false">Inspect &amp; Install</button>
                     </div>
@@ -1514,14 +1530,14 @@
                     <h4 class="m3-title-l" style="margin: 0;">Game Audio, Godot QA &amp; TokenForge</h4>
                     <p class="m3-body-m" style="margin: 0; color: var(--md-sys-color-on-surface-variant);">260 procedural 48 kHz UI sound effects live on Epic Games Fab &amp; itch.io, Godot Touch &amp; Camera QA addons, $14.99 Winter Sale Bundle, and TokenForge Tailwind v4.</p>
                     <ul class="kv-list">
-                      <li><span>Branching UI SFX (260 Sounds)</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/fab/13aa2d65-eb6a-4ae8-affd-4f243baca012" target="_blank" rel="noopener">Epic Games Fab</a><a href="https://checkout.godparticle.dev/go/itch/tactile-branching-ui-sfx-260-procedural-48khz-sounds" target="_blank" rel="noopener">itch.io</a></span></li>
-                      <li><span>Godot Touch Recorder</span><span class="link-list"><a href="https://store.godotengine.org/asset/godparticle/godparticle-touch-gesture-recorder-lite/" target="_blank" rel="noopener">Godot Beta Lite</a><a href="https://checkout.godparticle.dev/go/itch/godparticle-godot-touch-gesture-recorder-pro" target="_blank" rel="noopener">itch.io Pro</a></span></li>
-                      <li><span>Camera QA &amp; Winter Sale ($14.99)</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/itch/godparticle-camera-qa-occlusion-pro-godot-43-48" target="_blank" rel="noopener">Camera QA Pro</a><a href="https://checkout.godparticle.dev/go/itch/godparticle-winter-sale-2026" target="_blank" rel="noopener">Winter Bundle ($14.99)</a><a href="https://checkout.godparticle.dev/go/itch/tailwind-v4-figma-design-token-validator" target="_blank" rel="noopener">Tailwind/Figma ($5.99)</a><a href="/family/">Family Showcase</a></span></li>
+                      <li><span>Branching UI SFX (260 Sounds)</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/fab/13aa2d65-eb6a-4ae8-affd-4f243baca012" target="_blank" rel="nofollow noopener">Epic Games Fab</a><a href="https://checkout.godparticle.dev/go/itch/tactile-branching-ui-sfx-260-procedural-48khz-sounds" target="_blank" rel="nofollow noopener">itch.io</a></span></li>
+                      <li><span>Godot Touch Recorder</span><span class="link-list"><a href="https://store.godotengine.org/asset/godparticle/godparticle-touch-gesture-recorder-lite/" target="_blank" rel="noopener">Godot Beta Lite</a><a href="https://checkout.godparticle.dev/go/itch/godparticle-godot-touch-gesture-recorder-pro" target="_blank" rel="nofollow noopener">itch.io Pro</a></span></li>
+                      <li><span>Camera QA &amp; Winter Sale ($14.99)</span><span class="link-list"><a href="https://checkout.godparticle.dev/go/itch/godparticle-camera-qa-occlusion-pro-godot-43-48" target="_blank" rel="nofollow noopener">Camera QA Pro</a><a href="https://checkout.godparticle.dev/go/itch/godparticle-winter-sale-2026" target="_blank" rel="nofollow noopener">Winter Bundle ($14.99)</a><a href="https://checkout.godparticle.dev/go/itch/tailwind-v4-figma-design-token-validator" target="_blank" rel="nofollow noopener">Tailwind/Figma ($5.99)</a><a href="/family/">Family Showcase</a></span></li>
                     </ul>
                     <div class="gp-card-actions">
                       <div class="gp-tier-row">
-                        <a class="m3-btn m3-btn-filled" href="https://checkout.godparticle.dev/go/itch/godparticle-winter-sale-2026" target="_blank" rel="noopener">Winter Sale ($14.99) ↗</a>
-                        <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/fab/13aa2d65-eb6a-4ae8-affd-4f243baca012" target="_blank" rel="noopener">UI SFX on Fab ↗</a>
+                        <a class="m3-btn m3-btn-filled" href="https://checkout.godparticle.dev/go/itch/godparticle-winter-sale-2026" target="_blank" rel="nofollow noopener">Winter Sale ($14.99) ↗</a>
+                        <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/fab/13aa2d65-eb6a-4ae8-affd-4f243baca012" target="_blank" rel="nofollow noopener">UI SFX on Fab ↗</a>
                       </div>
                       <button type="button" class="m3-btn m3-btn-tonal js-inspect-btn" aria-expanded="false">Inspect &amp; Install</button>
                     </div>
@@ -1580,16 +1596,16 @@
               <div id="paneActions" class="gp-pane-actions">
                 <a class="m3-btn m3-btn-filled" href="/playgrounds/eu-data-act-jan12-2027.html">Open Zero-Egress Playground</a>
                 <div class="gp-tier-row">
-                  <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/payhip/8UWlJ" target="_blank" rel="noopener">Buy Basic ($7.99)</a>
-                  <a class="m3-btn m3-btn-tonal" href="https://checkout.godparticle.dev/go/payhip/nIH1d" target="_blank" rel="noopener">Buy Pro ($14.99)</a>
+                  <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/payhip/8UWlJ" target="_blank" rel="nofollow noopener">Buy Basic ($7.99)</a>
+                  <a class="m3-btn m3-btn-tonal" href="https://checkout.godparticle.dev/go/payhip/nIH1d" target="_blank" rel="nofollow noopener">Buy Pro ($14.99)</a>
                 </div>
               </div>
 
               <div id="paneLinks" class="gp-pane-links">
                 <a class="m3-btn m3-btn-outlined" href="/samples/eu-data-act-sample-workpaper.html">Preview Sample Pro Workpaper</a>
                 <a class="m3-btn m3-btn-outlined" href="/tools/eu-data-act.html">Product Guide</a>
-                <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/agensi/eu-data-act-cloud-switching-auditor-eu-2023-2854" target="_blank" rel="noopener">Agensi ($15 MoR)</a>
-                <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/payhip/kwZar" target="_blank" rel="noopener">Pro Pass ($59 · 10 Packs)</a>
+                <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/agensi/eu-data-act-cloud-switching-auditor-eu-2023-2854" target="_blank" rel="nofollow noopener">Agensi ($15 MoR)</a>
+                <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/payhip/kwZar" target="_blank" rel="nofollow noopener">Pro Pass ($59 · 10 Packs)</a>
               </div>
 
               <div>
@@ -1641,9 +1657,9 @@
                 <span class="muted">Full 51-jurisdiction matrices, IRIS XML vs. Pub 1220 routing, SARIF 2.1.0, and HTML Audit Certificates offline.</span>
               </div>
               <div class="gp-hero-actions">
-                <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/payhip/zt9Jv" target="_blank" rel="noopener">Buy Basic ($7.99)</a>
-                <a class="m3-btn m3-btn-filled" href="https://checkout.godparticle.dev/go/payhip/YjcMb" target="_blank" rel="noopener">Buy Pro ($14.99)</a>
-                <a class="m3-btn m3-btn-tonal" href="https://checkout.godparticle.dev/go/agensi/irs-2027-1099-iris-1099-da-migration-pack" target="_blank" rel="noopener">Agensi ($14)</a>
+                <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/payhip/zt9Jv" target="_blank" rel="nofollow noopener">Buy Basic ($7.99)</a>
+                <a class="m3-btn m3-btn-filled" href="https://checkout.godparticle.dev/go/payhip/YjcMb" target="_blank" rel="nofollow noopener">Buy Pro ($14.99)</a>
+                <a class="m3-btn m3-btn-tonal" href="https://checkout.godparticle.dev/go/agensi/irs-2027-1099-iris-1099-da-migration-pack" target="_blank" rel="nofollow noopener">Agensi ($14)</a>
                 <a class="m3-btn m3-btn-outlined" href="https://buy.polar.sh/polar_cl_gsz9TMlxqXOV3wIUFpUNJKu8BcwPqm9dpYkft0GjCxO?utm_source=godparticle_dev&amp;utm_medium=web" target="_blank" rel="noopener">Polar Pro ($49)</a>
               </div>
             </div>
@@ -1665,9 +1681,9 @@
                 <span class="muted">Multi-lot FIFO / HIFO / Specific-ID splitting, 40 adversarial vectors, SARIF 2.1.0, and HTML Audit Certificates offline.</span>
               </div>
               <div class="gp-hero-actions">
-                <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/payhip/zt9Jv" target="_blank" rel="noopener">Buy Basic ($7.99)</a>
-                <a class="m3-btn m3-btn-filled" href="https://checkout.godparticle.dev/go/payhip/YjcMb" target="_blank" rel="noopener">Buy Pro ($14.99)</a>
-                <a class="m3-btn m3-btn-tonal" href="https://checkout.godparticle.dev/go/agensi/irs-2027-1099-iris-1099-da-migration-pack" target="_blank" rel="noopener">Agensi ($14)</a>
+                <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/payhip/zt9Jv" target="_blank" rel="nofollow noopener">Buy Basic ($7.99)</a>
+                <a class="m3-btn m3-btn-filled" href="https://checkout.godparticle.dev/go/payhip/YjcMb" target="_blank" rel="nofollow noopener">Buy Pro ($14.99)</a>
+                <a class="m3-btn m3-btn-tonal" href="https://checkout.godparticle.dev/go/agensi/irs-2027-1099-iris-1099-da-migration-pack" target="_blank" rel="nofollow noopener">Agensi ($14)</a>
                 <a class="m3-btn m3-btn-outlined" href="https://buy.polar.sh/polar_cl_n4bVIJnOf8g3nLCsKUeEy60m3lHwzQAmL2IRG1QN5ur?utm_source=godparticle_dev&amp;utm_medium=web" target="_blank" rel="noopener">Polar Pro ($59)</a>
               </div>
             </div>
@@ -1689,10 +1705,10 @@
                 <span class="muted">Scan full repositories in VS Code, CI SARIF 2.1.0, or standalone offline Python packs.</span>
               </div>
               <div class="gp-hero-actions">
-                <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/payhip/2rody" target="_blank" rel="noopener">Buy Basic ($6.99)</a>
-                <a class="m3-btn m3-btn-filled" href="https://checkout.godparticle.dev/go/payhip/zHTy0" target="_blank" rel="noopener">Buy Pro ($11.99)</a>
-                <a class="m3-btn m3-btn-tonal" href="https://checkout.godparticle.dev/go/payhip/ewL8t" target="_blank" rel="noopener">ShopGuard ($14.99)</a>
-                <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/agensi/shopify-expiring-token-audit" target="_blank" rel="noopener">Agensi ($9)</a>
+                <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/payhip/2rody" target="_blank" rel="nofollow noopener">Buy Basic ($6.99)</a>
+                <a class="m3-btn m3-btn-filled" href="https://checkout.godparticle.dev/go/payhip/zHTy0" target="_blank" rel="nofollow noopener">Buy Pro ($11.99)</a>
+                <a class="m3-btn m3-btn-tonal" href="https://checkout.godparticle.dev/go/payhip/ewL8t" target="_blank" rel="nofollow noopener">ShopGuard ($14.99)</a>
+                <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/agensi/shopify-expiring-token-audit" target="_blank" rel="nofollow noopener">Agensi ($9)</a>
                 <a class="m3-btn m3-btn-outlined" href="https://marketplace.visualstudio.com/items?itemName=GodParticle.shopguard-vscode" target="_blank" rel="noopener">VS Marketplace</a>
               </div>
             </div>
@@ -1727,8 +1743,8 @@
               <p class="m3-body-m" style="margin: 0; color: var(--md-sys-color-on-surface-variant);">Basic ($6.99–$7.99 single-file CLI/JSON) or Pro Workpaper ($11.99–$14.99 batch + SARIF 2.1.0 + HTML Audit Certificate + CSV Matrix).</p>
               <div class="gp-card-actions">
                 <div class="gp-tier-row">
-                  <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/payhip/8UWlJ" target="_blank" rel="noopener">Basic $7.99 ↗</a>
-                  <a class="m3-btn m3-btn-tonal" href="https://checkout.godparticle.dev/go/payhip/nIH1d" target="_blank" rel="noopener">Pro $14.99 ↗</a>
+                  <a class="m3-btn m3-btn-outlined" href="https://checkout.godparticle.dev/go/payhip/8UWlJ" target="_blank" rel="nofollow noopener">Basic $7.99 ↗</a>
+                  <a class="m3-btn m3-btn-tonal" href="https://checkout.godparticle.dev/go/payhip/nIH1d" target="_blank" rel="nofollow noopener">Pro $14.99 ↗</a>
                 </div>
               </div>
             </article>
@@ -1739,7 +1755,7 @@
               <h3 class="m3-title-l" style="margin: 0;">10-Pack Pro Pass</h3>
               <p class="m3-body-m" style="margin: 0; color: var(--md-sys-color-on-surface-variant);">All 10 flagship Pro Workpaper 2027 compliance packs bundled for 1 user in a SHA-256 verified Python stdlib archive.</p>
               <div class="gp-card-actions">
-                <a class="m3-btn m3-btn-filled" href="https://checkout.godparticle.dev/go/payhip/kwZar" target="_blank" rel="noopener">Get Pro Pass — $59 ↗</a>
+                <a class="m3-btn m3-btn-filled" href="https://checkout.godparticle.dev/go/payhip/kwZar" target="_blank" rel="nofollow noopener">Get Pro Pass — $59 ↗</a>
               </div>
             </article>
 
@@ -1749,7 +1765,7 @@
               <h3 class="m3-title-l" style="margin: 0;">5-Seat Team Pack</h3>
               <p class="m3-body-m" style="margin: 0; color: var(--md-sys-color-on-surface-variant);">Up to 5 team seats across all 10 Pro Workpaper packs + 7 license entitlements ($119 Payhip or $299 Polar MoR VAT invoice).</p>
               <div class="gp-card-actions">
-                <a class="m3-btn m3-btn-filled" href="https://checkout.godparticle.dev/go/payhip/zBwAQ" target="_blank" rel="noopener">Payhip $119 ↗</a>
+                <a class="m3-btn m3-btn-filled" href="https://checkout.godparticle.dev/go/payhip/zBwAQ" target="_blank" rel="nofollow noopener">Payhip $119 ↗</a>
                 <a class="m3-btn m3-btn-outlined" href="https://buy.polar.sh/polar_cl_R9mWjGaIgxE4mZVwkOIZgGTtsJwEElGrzOvmp4DKuj0" target="_blank" rel="noopener">Polar MoR $299 ↗</a>
               </div>
             </article>
@@ -1760,10 +1776,10 @@
               <h3 class="m3-title-l" style="margin: 0;">Curated Multi-Pack Bundles &amp; Domain Pro Suites</h3>
               <p class="m3-body-m" style="margin: 0; color: var(--md-sys-color-on-surface-variant);">Agensi bundles ($24–$39), itch.io Winter Sale Bundle ($14.99), ShopGuard Payhip ($14.99), and Domain Pro Polar MoR suites ($49–$249/yr) with full 51-state matrices and 40 adversarial 1099-DA vectors.</p>
               <ul class="kv-list">
-                <li><span>GodParticle Winter Sale 2026 (3-Item Bundle)</span><a href="https://checkout.godparticle.dev/go/itch/godparticle-winter-sale-2026" target="_blank" rel="noopener">itch.io $14.99 ↗</a></li>
-                <li><span>US/EU Compliance 5-Pack Bundle</span><a href="https://checkout.godparticle.dev/go/agensi/godparticle-2027-us-eu-compliance-5-pack-bundle" target="_blank" rel="noopener">Agensi $39 ↗</a></li>
-                <li><span>Developer CI Security 3-Pack Bundle</span><a href="https://checkout.godparticle.dev/go/agensi/godparticle-2027-developer-ci-security-3-pack-bundle" target="_blank" rel="noopener">Agensi $24 ↗</a></li>
-                <li><span>ShopGuard VS Code Pro (Payhip Lifetime)</span><a href="https://checkout.godparticle.dev/go/payhip/ewL8t" target="_blank" rel="noopener">Payhip $14.99 ↗</a></li>
+                <li><span>GodParticle Winter Sale 2026 (3-Item Bundle)</span><a href="https://checkout.godparticle.dev/go/itch/godparticle-winter-sale-2026" target="_blank" rel="nofollow noopener">itch.io $14.99 ↗</a></li>
+                <li><span>US/EU Compliance 5-Pack Bundle</span><a href="https://checkout.godparticle.dev/go/agensi/godparticle-2027-us-eu-compliance-5-pack-bundle" target="_blank" rel="nofollow noopener">Agensi $39 ↗</a></li>
+                <li><span>Developer CI Security 3-Pack Bundle</span><a href="https://checkout.godparticle.dev/go/agensi/godparticle-2027-developer-ci-security-3-pack-bundle" target="_blank" rel="nofollow noopener">Agensi $24 ↗</a></li>
+                <li><span>ShopGuard VS Code Pro (Payhip Lifetime)</span><a href="https://checkout.godparticle.dev/go/payhip/ewL8t" target="_blank" rel="nofollow noopener">Payhip $14.99 ↗</a></li>
                 <li><span>CertAirlock-100 Pro / Team / Org</span><span class="link-list"><a href="https://buy.polar.sh/polar_cl_KQGTQ8JO2nPjREZ4B990bMPeLZgVdDIQl71243HQw10" target="_blank" rel="noopener">Pro $49</a><a href="https://buy.polar.sh/polar_cl_A67FKIdvXK4HuZzjXoPMh9JAQpLzQ1FqSPe1F0Q1zAr" target="_blank" rel="noopener">Team $149/yr</a><a href="https://buy.polar.sh/polar_cl_dt2ivAiXeC2ndbyvtEeDFA1QZSDxvAbT3Zy3m1nqAak" target="_blank" rel="noopener">Org $249/yr</a></span></li>
                 <li><span>ShopGuard CI Org &amp; Team (Polar MoR)</span><span class="link-list"><a href="https://buy.polar.sh/polar_cl_SiC0WSswTPE6iMBmcb4iJEU5Q0h7LzfCLCPuV14vphh" target="_blank" rel="noopener">VS Code $19/mo</a><a href="https://buy.polar.sh/polar_cl_bvDmKzeX4StvPgnLHBBUElquVmM2W5SbQUVIQ0XWbAi" target="_blank" rel="noopener">Org $49/mo</a><a href="https://buy.polar.sh/polar_cl_2DyySWmQvYiNVvV6o360T5vN4phk43H6Ui6wY2ZWVCa" target="_blank" rel="noopener">Team $29/mo</a></span></li>
                 <li><span>Form 1099-DA 40-Vector Pro &amp; 51-State 1099-NEC</span><span class="link-list"><a href="https://buy.polar.sh/polar_cl_n4bVIJnOf8g3nLCsKUeEy60m3lHwzQAmL2IRG1QN5ur" target="_blank" rel="noopener">1099-DA $59</a><a href="https://buy.polar.sh/polar_cl_gsz9TMlxqXOV3wIUFpUNJKu8BcwPqm9dpYkft0GjCxO" target="_blank" rel="noopener">1099-NEC $49</a></span></li>
@@ -1852,7 +1868,7 @@ a00d3334a7087067381c03c4de66a9130375939261325fae1aa218c75940455a  google-cse-shu
               <span class="m3-label-m m3-mono" style="color: var(--md-sys-color-tertiary); display: block;">11 ITCH.IO TOOLS + $14.99 WINTER SALE (14 TOTAL · ENDS JAN 5)</span>
               <span class="m3-body-s" style="color: var(--md-sys-color-on-surface-variant);">11 dual-tier Basic ($5.99–$6.99) &amp; Pro Workpaper ($11.99–$12.99) tools plus the 3-Item GodParticle Winter Sale 2026 Bundle ($14.99).</span>
             </div>
-            <a class="m3-btn m3-btn-tonal" href="https://checkout.godparticle.dev/go/itch/godparticle-winter-sale-2026" target="_blank" rel="noopener">itch.io Winter Bundle ($14.99) ↗</a>
+            <a class="m3-btn m3-btn-tonal" href="https://checkout.godparticle.dev/go/itch/godparticle-winter-sale-2026" target="_blank" rel="nofollow noopener">itch.io Winter Bundle ($14.99) ↗</a>
           </div>
 
           <div class="gp-verified-banner">
