@@ -5,7 +5,7 @@
   <subtitle>Offline compliance validators, pure-stdlib packs, locked sample browser demos, and hosted MCP 2026-07-28 services.</subtitle>
   <link href="https://godparticle.dev/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://godparticle.dev/" rel="alternate" type="text/html"/>
-  <updated>2027-01-01T07:20:00Z</updated>
+  <updated>2027-01-02T04:05:00Z</updated>
   <author>
     <name>GodParticle</name>
     <email>support@godparticle.dev</email>
@@ -13,10 +13,18 @@
   </author>
 
   <entry>
+    <id>https://godparticle.dev/tools/eu-data-act.html</id>
+    <title>10 Offline Product Guides, 3 Sample HTML Workpapers, 11 itch.io Tools &amp; 33 Live Agensi Listings</title>
+    <link href="https://godparticle.dev/tools/eu-data-act.html"/>
+    <updated>2027-01-02T04:05:00Z</updated>
+    <summary>Shipped 10 dedicated offline product pages (/tools/*.html), 3 print-ready Sample HTML Audit Certificate previews (/samples/*.html), Wave 2 + Wave 3 itch.io Tools (11 dual-tier Basic/Pro tools + $14.99 Winter Sale bundle = 14 public itch.io listings), 5 newly live Agensi Batch 8/9 skills (31 skills + 2 bundles = 33 live Agensi listings), and our Jan 12 EU Data Act + FedRAMP 20x OSCAL technical walkthrough on Dev.to.</summary>
+  </entry>
+
+  <entry>
     <id>https://itch.io/s/245217/godparticle-winter-sale-2026</id>
     <title>5 Dual-Tier itch.io Tools ($5.99–$12.99) &amp; $14.99 3-Item Winter Sale Bundle Live</title>
     <link href="https://itch.io/s/245217/godparticle-winter-sale-2026"/>
-    <updated>2027-01-01T07:20:00Z</updated>
+    <updated>2027-01-02T04:05:00Z</updated>
     <summary>Launched 5 dual-tier Basic + Pro Workpaper tools on itch.io Tools (Game Release Preflight Airlock $5.99/$11.99, Play Billing 8/Xcode 27/Gradle 9 $6.99/$12.99, C2PA/AB 853 $6.99/$12.99, Webhook Replay &amp; Payload Diff $5.99/$11.99, Zebra ZPL Airlock $6.99/$12.99) plus the $14.99 3-Item GodParticle Winter Sale 2026 Bundle (260 UI SFX, Touch Gesture Recorder Pro, Camera QA &amp; Occlusion Pro) and zero-PII checkout.godparticle.dev/go/ click telemetry.</summary>
   </entry>
 

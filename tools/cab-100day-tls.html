@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="pro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; script-src 'none'; object-src 'none'; base-uri 'self';">
+  <title>CA/B SC-081v3 100-Day TLS &amp; ACME-ARI Checker · GodParticle</title>
+  <meta name="description" content="Deterministic offline auditor for CA/B Forum SC-081v3 100-day TLS certificate validity limits, ACME Renewal Information (ARI) schedules, Kubernetes cert-manager YAML, and PEM chains.">
+  <link rel="canonical" href="https://godparticle.dev/tools/cab-100day-tls.html">
+  <link rel="stylesheet" href="/m3-tokens.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "CA/B SC-081v3 100-Day TLS & ACME-ARI Checker",
+  "description": "Deterministic offline auditor for CA/B Forum SC-081v3 100-day TLS certificate validity limits, ACME Renewal Information (ARI) schedules, Kubernetes cert-manager YAML, and PEM chains.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Cross-platform (Python 3.10+)",
+  "url": "https://godparticle.dev/tools/cab-100day-tls.html",
+  "softwareVersion": "2.2.0",
+  "offers": {
+    "@type": "AggregateOffer",
+    "priceCurrency": "USD",
+    "lowPrice": "6.99",
+    "highPrice": "12.99",
+    "offerCount": 2,
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Basic Edition (Single-File Offline CLI + JSON)",
+        "price": "6.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://checkout.godparticle.dev/go/payhip/cab-sc081-100day-tls-acme-ari-pack-basic"
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro Workpaper Edition (Batch + SARIF 2.1.0 + HTML Certificate + CSV Matrix)",
+        "price": "12.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://checkout.godparticle.dev/go/payhip/cab-sc081-100day-tls-acme-ari-pack"
+      }
+    ]
+  }
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">G</span><span>GodParticle</span></a>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/#playgrounds">Playgrounds</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="mailto:support@godparticle.dev">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section class="hero" aria-labelledby="tool-title">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">2027-03-15 · CA/B Forum SC-081v3 TLS</p>
+          <h1 id="tool-title">CA/B SC-081v3 100-Day TLS &amp; ACME-ARI Checker</h1>
+          <p class="lead">Deterministic offline auditor for CA/B Forum SC-081v3 100-day TLS certificate validity limits, ACME Renewal Information (ARI) schedules, Kubernetes cert-manager YAML, and PEM chains.</p>
+          <div class="cta-row">
+            
+<a class="btn" href="https://checkout.godparticle.dev/go/payhip/cab-sc081-100day-tls-acme-ari-pack-basic" target="_blank" rel="noopener">Buy Basic ($6.99)</a>            <a class="btn primary" href="https://checkout.godparticle.dev/go/payhip/cab-sc081-100day-tls-acme-ari-pack" target="_blank" rel="noopener">Buy Pro Workpaper ($12.99)</a>            <a class="btn" href="https://checkout.godparticle.dev/go/agensi/ca-b-sc-081-100-day-tls-acme-ari-pack" target="_blank" rel="noopener">Agensi Storefront</a>            <a class="btn" href="https://checkout.godparticle.dev/go/itch/cab-100day-tls-acme-ari-certificate-checker" target="_blank" rel="noopener">itch.io Tools</a>            <a class="btn" href="https://checkout.godparticle.dev/go/payhip/pro-pass" target="_blank" rel="noopener">All-Access Pro Pass ($59)</a>
+            <a class="btn" href="../samples/fedramp-oscal-sample-workpaper.html">Sample HTML Audit Certificate</a>
+          </div>
+        </div>
+        <aside class="spec-pane" aria-label="Runtime specification">
+          <p class="spec-title">Deterministic Spec</p>
+          <dl class="spec-dl">
+            <div class="spec-row"><dt>Runtime</dt><dd>Python 3.10+ Stdlib Only</dd></div>
+            <div class="spec-row"><dt>Network</dt><dd>Zero Egress (100% Offline)</dd></div>
+            <div class="spec-row"><dt>Rules</dt><dd>14 TLS &amp; ACME-ARI Rules</dd></div>
+            <div class="spec-row"><dt>Pricing</dt><dd>$6.99 Single-File / $12.99 Batch+SARIF+HTML+CSV</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <main id="main">
+      <section aria-labelledby="h-tiers">
+        <div class="section-head">
+          <span class="label">01 · Tier Comparison</span>
+          <h2 id="h-tiers">Offline CLI vs. Pro Workpaper Edition</h2>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Basic Edition ($6.99)</h3>
+            <p>Single-file offline CLI checker for individual local artifacts and quick pre-flight checks.</p>
+            <pre><code>python scripts/audit_sc081_tls.py --rules
+python scripts/audit_sc081_tls.py --file samples/sample_k8s_certmanager.yaml</code></pre>
+          </article>
+          <article class="card">
+            <h3>Pro Workpaper Edition ($12.99)</h3>
+            <p>Recursive folder scanning, SARIF 2.1.0 CI export, print-ready HTML Audit Certificate, CSV Remediation Matrix, and SHA-256 input manifest.</p>
+            <pre><code>python scripts/audit_sc081_tls.py --batch-dir samples --format sarif --report-html audit_certificate.html --report-csv remediation_matrix.csv</code></pre>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-preview">
+        <div class="section-head">
+          <span class="label">02 · Fixed Sample CLI &amp; Workpaper Previews</span>
+          <h2 id="h-preview">Deterministic Offline Output</h2>
+        </div>
+        <div class="card">
+          <pre><code>{
+  &quot;status&quot;: &quot;FAIL&quot;,
+  &quot;rule_id&quot;: &quot;SC081-CERT-LIFETIME-100D&quot;,
+  &quot;severity&quot;: &quot;ERROR&quot;,
+  &quot;file&quot;: &quot;sample_k8s_certmanager.yaml&quot;,
+  &quot;remediation&quot;: &quot;Cap certificate duration &lt;= 2400h (100 days) and enable ACME ARI renewal window.&quot;
+}</code></pre>
+          <p class="muted">Interactive check: <a href="/playgrounds/cert-airlock-100/">Open browser playground</a></p>
+          <p class="muted">Sample HTML Audit Certificates:
+            <a href="../samples/eu-data-act-sample-workpaper.html">EU Data Act</a> ·
+            <a href="../samples/fedramp-oscal-sample-workpaper.html">FedRAMP OSCAL</a> ·
+            <a href="../samples/irs-1099-sample-workpaper.html">IRS 1099-IRIS</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>GodParticle · Deterministic Technical Validation Software Only · <a href="/privacy.html">Privacy</a> · <a href="mailto:support@godparticle.dev">support@godparticle.dev</a></p>
+    </footer>
+  </div>
+</body>
+</html>

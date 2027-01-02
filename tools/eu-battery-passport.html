@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="pro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; script-src 'none'; object-src 'none'; base-uri 'self';">
+  <title>EU Battery Passport 2027 Validator (Reg. EU 2023/1542) · GodParticle</title>
+  <meta name="description" content="Deterministic offline validator for EU Battery Regulation (EU) 2023/1542 digital battery passports, GS1 Digital Link QR URIs, carbon footprint classes, and due-diligence fields.">
+  <link rel="canonical" href="https://godparticle.dev/tools/eu-battery-passport.html">
+  <link rel="stylesheet" href="/m3-tokens.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "EU Battery Passport 2027 Validator (Reg. EU 2023/1542)",
+  "description": "Deterministic offline validator for EU Battery Regulation (EU) 2023/1542 digital battery passports, GS1 Digital Link QR URIs, carbon footprint classes, and due-diligence fields.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Cross-platform (Python 3.10+)",
+  "url": "https://godparticle.dev/tools/eu-battery-passport.html",
+  "softwareVersion": "2.2.0",
+  "offers": {
+    "@type": "AggregateOffer",
+    "priceCurrency": "USD",
+    "lowPrice": "14.99",
+    "highPrice": "59.00",
+    "offerCount": 2,
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Pro Workpaper Edition (Batch + SARIF 2.1.0 + HTML Certificate + CSV Matrix)",
+        "price": "14.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://checkout.godparticle.dev/go/payhip/eu-battery-passport-2027-pack"
+      },
+      {
+        "@type": "Offer",
+        "name": "All-Access Pro Pass (All 33 Pro Workpaper Packs)",
+        "price": "59.00",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://checkout.godparticle.dev/go/payhip/pro-pass"
+      }
+    ]
+  }
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">G</span><span>GodParticle</span></a>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/#playgrounds">Playgrounds</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="mailto:support@godparticle.dev">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section class="hero" aria-labelledby="tool-title">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">2027-02-18 · Reg. (EU) 2023/1542 JSON-LD</p>
+          <h1 id="tool-title">EU Battery Passport 2027 Validator (Reg. EU 2023/1542)</h1>
+          <p class="lead">Deterministic offline validator for EU Battery Regulation (EU) 2023/1542 digital battery passports, GS1 Digital Link QR URIs, carbon footprint classes, and due-diligence fields.</p>
+          <div class="cta-row">
+            
+<a class="btn primary" href="https://checkout.godparticle.dev/go/payhip/eu-battery-passport-2027-pack" target="_blank" rel="noopener">Buy Pro Workpaper ($14.99)</a>            <a class="btn" href="https://checkout.godparticle.dev/go/agensi/eu-battery-passport-2027-auditor" target="_blank" rel="noopener">Agensi Storefront</a>            <a class="btn" href="https://checkout.godparticle.dev/go/payhip/pro-pass" target="_blank" rel="noopener">All-Access Pro Pass ($59)</a>
+            <a class="btn" href="../samples/eu-data-act-sample-workpaper.html">Sample HTML Audit Certificate</a>
+          </div>
+        </div>
+        <aside class="spec-pane" aria-label="Runtime specification">
+          <p class="spec-title">Deterministic Spec</p>
+          <dl class="spec-dl">
+            <div class="spec-row"><dt>Runtime</dt><dd>Python 3.10+ Stdlib Only</dd></div>
+            <div class="spec-row"><dt>Network</dt><dd>Zero Egress (100% Offline)</dd></div>
+            <div class="spec-row"><dt>Rules</dt><dd>16 Battery Passport Rules</dd></div>
+            <div class="spec-row"><dt>Pricing</dt><dd>$14.99 Pro Workpaper / $59 All-Access Pass</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <main id="main">
+      <section aria-labelledby="h-tiers">
+        <div class="section-head">
+          <span class="label">01 · Tier Comparison</span>
+          <h2 id="h-tiers">Offline CLI vs. Pro Workpaper Edition</h2>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Standalone CLI Quickstart</h3>
+            <p>Run deterministic single-file or directory checks offline using Python 3.10+ standard library only.</p>
+            <pre><code>python scripts/audit_battery_passport.py --rules
+python scripts/audit_battery_passport.py --file samples/invalid_battery_passport.json</code></pre>
+          </article>
+          <article class="card">
+            <h3>Pro Workpaper Edition ($14.99)</h3>
+            <p>Recursive folder scanning, SARIF 2.1.0 CI export, print-ready HTML Audit Certificate, CSV Remediation Matrix, and SHA-256 input manifest.</p>
+            <pre><code>python scripts/audit_battery_passport.py --batch-dir samples --format sarif --report-html audit_certificate.html --report-csv remediation_matrix.csv</code></pre>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-preview">
+        <div class="section-head">
+          <span class="label">02 · Fixed Sample CLI &amp; Workpaper Previews</span>
+          <h2 id="h-preview">Deterministic Offline Output</h2>
+        </div>
+        <div class="card">
+          <pre><code>{
+  &quot;status&quot;: &quot;FAIL&quot;,
+  &quot;rule_id&quot;: &quot;BAT-GS1-DIGITAL-LINK&quot;,
+  &quot;severity&quot;: &quot;ERROR&quot;,
+  &quot;file&quot;: &quot;invalid_battery_passport.json&quot;,
+  &quot;remediation&quot;: &quot;Include valid GS1 GTIN-14 Digital Link URI and declared carbon footprint performance class.&quot;
+}</code></pre>
+          <p class="muted">Interactive check: <a href="/playgrounds/eu-battery-passport-2027.html">Open browser playground</a></p>
+          <p class="muted">Sample HTML Audit Certificates:
+            <a href="../samples/eu-data-act-sample-workpaper.html">EU Data Act</a> ·
+            <a href="../samples/fedramp-oscal-sample-workpaper.html">FedRAMP OSCAL</a> ·
+            <a href="../samples/irs-1099-sample-workpaper.html">IRS 1099-IRIS</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>GodParticle · Deterministic Technical Validation Software Only · <a href="/privacy.html">Privacy</a> · <a href="mailto:support@godparticle.dev">support@godparticle.dev</a></p>
+    </footer>
+  </div>
+</body>
+</html>

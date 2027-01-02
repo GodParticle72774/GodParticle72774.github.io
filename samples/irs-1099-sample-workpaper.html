@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>IRS 2027 1099-IRIS &amp; 1099-DA Migration Pack — Compliance Audit Certificate</title>
+<style>:root{--bg:#f8f9fc;--surface:#ffffff;--surface-2:#eef2f7;--ink:#111827;--muted:#4b5563;--border:#d1d5db;--primary:#1d4ed8;--pass-bg:#dcfce7;--pass-ink:#166534;--fail-bg:#fee2e2;--fail-ink:#991b1b;--warn-bg:#fef3c7;--warn-ink:#92400e;}*{box-sizing:border-box;}body{margin:0;padding:24px;background:var(--bg);color:var(--ink);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.45;font-size:13px;}.sheet{max-width:1120px;margin:0 auto;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;}.hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:2px solid var(--surface-2);padding-bottom:16px;margin-bottom:18px;flex-wrap:wrap;}.eyebrow{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);}h1{margin:4px 0 4px 0;font-size:21px;font-weight:700;}.meta{color:var(--muted);font-size:12px;}.badge-pass{background:var(--pass-bg);color:var(--pass-ink);border:1px solid #86efac;padding:8px 14px;border-radius:999px;font-weight:700;font-size:12px;white-space:nowrap;}.badge-fail{background:var(--fail-bg);color:var(--fail-ink);border:1px solid #fca5a5;padding:8px 14px;border-radius:999px;font-weight:700;font-size:12px;white-space:nowrap;}.kpis{display:grid;grid-template-columns:repeat(6,minmax(110px,1fr));gap:10px;margin-bottom:20px;}.kpi{background:var(--surface-2);border-radius:12px;padding:10px 12px;break-inside:avoid;}.kpi-lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;}.kpi-val{font-size:18px;font-weight:700;margin-top:2px;}h2{font-size:14px;font-weight:700;margin:18px 0 8px 0;}table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:14px;}th,td{border:1px solid var(--border);padding:7px 9px;text-align:left;vertical-align:top;}th{background:var(--surface-2);font-weight:700;}tr{break-inside:avoid;}.mono{font-family:Consolas,'Cascadia Mono','Courier New',monospace;font-size:11px;word-break:break-word;}.hash{font-size:10.5px;}.num{text-align:right;font-variant-numeric:tabular-nums;}.muted{color:var(--muted);}.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700;}.st-pass{background:var(--pass-bg);color:var(--pass-ink);}.st-fail{background:var(--fail-bg);color:var(--fail-ink);}.st-warn{background:var(--warn-bg);color:var(--warn-ink);}.ftr{margin-top:18px;padding-top:12px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);}@media print{@page{size:letter;margin:12mm;}body{background:#fff;padding:0;}.sheet{border:none;border-radius:0;padding:0;max-width:none;}.kpi,.pill,.badge-pass,.badge-fail{-webkit-print-color-adjust:exact;print-color-adjust:exact;}}</style>
+</head>
+<body>
+<main class="sheet">
+<header class="hdr">
+<div>
+<div class="eyebrow">Offline Compliance Audit Certificate &amp; Workpaper</div>
+<h1>IRS 2027 1099-IRIS &amp; 1099-DA Migration Pack</h1>
+<div class="meta">Pack: <span class="mono">irs-2027-1099-iris-da-migration-pack</span> &middot; Engine v2.1.0 &middot; Timestamp (UTC): <span class="mono">2027-01-01T07:42:03Z</span></div>
+</div>
+<div class="badge-pass">PASS — AUDIT VERIFIED</div>
+</header>
+<section class="kpis">
+<div class="kpi"><div class="kpi-lbl">Files Audited</div><div class="kpi-val">2</div></div>
+<div class="kpi"><div class="kpi-lbl">Passed Files</div><div class="kpi-val">2</div></div>
+<div class="kpi"><div class="kpi-lbl">Failed Files</div><div class="kpi-val">0</div></div>
+<div class="kpi"><div class="kpi-lbl">Errors</div><div class="kpi-val">0</div></div>
+<div class="kpi"><div class="kpi-lbl">Warnings</div><div class="kpi-val">6</div></div>
+<div class="kpi"><div class="kpi-lbl">Rules Covered</div><div class="kpi-val">51</div></div>
+</section>
+<section>
+<h2>Input Evidence Manifest (SHA-256)</h2>
+<table><thead><tr><th>File</th><th>SHA-256 Digest</th><th>Bytes</th><th>Status</th></tr></thead>
+<tbody><tr><td class="mono">sample_1099_batch.csv</td><td class="mono hash">b4951c4f5ef217520c0e37f8abdeccc11586ab208adbad14c7633b4d1f44b462</td><td class="num">1235</td><td><span class="pill st-pass">PASS</span></td></tr><tr><td class="mono">sample_1099_batch.json</td><td class="mono hash">8dc07e484f5b8197548c4ae5d45a98ee24565c9e8dd1c6ed151ccccb434fc541</td><td class="num">5084</td><td><span class="pill st-pass">PASS</span></td></tr></tbody></table>
+</section>
+<section>
+<h2>Findings &amp; Remediation Matrix</h2>
+<table><thead><tr><th>File</th><th>Rule ID</th><th>Severity</th><th>Status</th><th>Message</th><th>Remediation</th></tr></thead>
+<tbody><tr><td class="mono">sample_1099_batch.csv</td><td class="mono">CFSF-DEADZONE-001</td><td><span class="pill st-warn">WARNING</span></td><td>WARN</td><td>[state_code] OK requires direct portal filing (Oklahoma OkTAP) for $800.00 even though Federal 1099 is below $2,000.</td><td>Review CFSF-DEADZONE-001 in sample_1099_batch.csv and remediate to compliant state.</td></tr><tr><td class="mono">sample_1099_batch.csv</td><td class="mono">SEC-3406-WITHHOLDING-001</td><td><span class="pill st-warn">WARNING</span></td><td>WARN</td><td>[tin_status] Section 3406 24% withholding flag raised (3.04_crypto_for_crypto_liquidation_cap); expected_withholding=$2400.00.</td><td>Review SEC-3406-WITHHOLDING-001 in sample_1099_batch.csv and remediate to compliant state.</td></tr><tr><td class="mono">sample_1099_batch.csv</td><td class="mono">SEC-3406-WITHHOLDING-001</td><td><span class="pill st-warn">WARNING</span></td><td>WARN</td><td>[tin_status] Section 3406 24% withholding flag raised (3.01_expired_statutory_section_3406); expected_withholding=$960.00.</td><td>Review SEC-3406-WITHHOLDING-001 in sample_1099_batch.csv and remediate to compliant state.</td></tr><tr><td class="mono">sample_1099_batch.json</td><td class="mono">CFSF-DEADZONE-001</td><td><span class="pill st-warn">WARNING</span></td><td>WARN</td><td>[state_code] OK requires direct portal filing (Oklahoma OkTAP) for $800.00 even though Federal 1099 is below $2,000.</td><td>Review CFSF-DEADZONE-001 in sample_1099_batch.json and remediate to compliant state.</td></tr><tr><td class="mono">sample_1099_batch.json</td><td class="mono">SEC-3406-WITHHOLDING-001</td><td><span class="pill st-warn">WARNING</span></td><td>WARN</td><td>[tin_status] Section 3406 24% withholding flag raised (3.04_crypto_for_crypto_liquidation_cap); expected_withholding=$2400.00.</td><td>Review SEC-3406-WITHHOLDING-001 in sample_1099_batch.json and remediate to compliant state.</td></tr><tr><td class="mono">sample_1099_batch.json</td><td class="mono">SEC-3406-WITHHOLDING-001</td><td><span class="pill st-warn">WARNING</span></td><td>WARN</td><td>[tin_status] Section 3406 24% withholding flag raised (3.01_expired_statutory_section_3406); expected_withholding=$960.00.</td><td>Review SEC-3406-WITHHOLDING-001 in sample_1099_batch.json and remediate to compliant state.</td></tr></tbody></table>
+</section>
+<footer class="ftr">
+100% Offline Deterministic Verification &middot; Pure Python Stdlib &middot; Zero Network Calls. Technical validation workpaper only; not legal, tax, accounting, or medical advice.
+</footer>
+</main>
+</body>
+</html>

@@ -21,6 +21,8 @@
       basicLink: { label: "Buy Basic ($7.99)", url: "https://checkout.godparticle.dev/go/payhip/8UWlJ" },
       proLink: { label: "Buy Pro ($14.99)", url: "https://checkout.godparticle.dev/go/payhip/nIH1d" },
       links: [
+        { label: "Preview Sample Pro Workpaper", url: "/samples/eu-data-act-sample-workpaper.html" },
+        { label: "Product Guide", url: "/tools/eu-data-act.html" },
         { label: "Agensi ($15 MoR)", url: "https://checkout.godparticle.dev/go/agensi/eu-data-act-cloud-switching-auditor-eu-2023-2854" },
         { label: "PyPI MCP 1.0.1", url: "https://pypi.org/project/eu-data-act-jan12-switching-airlock/1.0.1/" },
         { label: "Glama Directory", url: "https://glama.ai/mcp/servers/GodParticle72774/eu-data-act-jan12-switching-airlock" },
@@ -41,6 +43,8 @@
       basicLink: { label: "TLS Basic ($6.99)", url: "https://checkout.godparticle.dev/go/payhip/5Vd0g" },
       proLink: { label: "P-256 Pro ($12.99)", url: "https://checkout.godparticle.dev/go/payhip/AL5PS" },
       links: [
+        { label: "Product Guide", url: "/tools/cab-100day-tls.html" },
+        { label: "itch.io ($6.99/$12.99)", url: "https://checkout.godparticle.dev/go/itch/cab-100day-tls-acme-ari-certificate-checker" },
         { label: "Agensi ($9 MoR)", url: "https://checkout.godparticle.dev/go/agensi/chrome-164-p-256-ca-gate" },
         { label: "TLS 100d Pro ($12.99)", url: "https://checkout.godparticle.dev/go/payhip/tSJU2" },
         { label: "cert-airlock-100 PyPI", url: "https://pypi.org/project/cert-airlock-100/1.2.0/" }
@@ -59,6 +63,8 @@
       basicLink: { label: "Buy Basic ($7.99)", url: "https://checkout.godparticle.dev/go/payhip/zt9Jv" },
       proLink: { label: "Buy Pro ($14.99)", url: "https://checkout.godparticle.dev/go/payhip/YjcMb" },
       links: [
+        { label: "Preview Sample Pro Workpaper", url: "/samples/irs-1099-sample-workpaper.html" },
+        { label: "Product Guide", url: "/tools/irs-1099-iris-da.html" },
         { label: "Agensi ($14 MoR)", url: "https://checkout.godparticle.dev/go/agensi/irs-2027-1099-iris-1099-da-migration-pack" },
         { label: "Polar Pro ($49 MoR)", url: "https://buy.polar.sh/polar_cl_gsz9TMlxqXOV3wIUFpUNJKu8BcwPqm9dpYkft0GjCxO" }
       ],
@@ -76,6 +82,8 @@
       basicLink: { label: "Buy Basic ($6.99)", url: "https://checkout.godparticle.dev/go/payhip/wvj8E" },
       proLink: { label: "Buy Pro ($12.99)", url: "https://checkout.godparticle.dev/go/payhip/6WOwU" },
       links: [
+        { label: "Product Guide", url: "/tools/gha-2027-sunset.html" },
+        { label: "itch.io ($6.99/$11.99)", url: "https://checkout.godparticle.dev/go/itch/github-actions-2027-ci-sunset-node-24-linter" },
         { label: "FleetGuard Agensi ($9)", url: "https://checkout.godparticle.dev/go/agensi/gha-fleetguard-2027-ci-sunset-pack" },
         { label: "Q1 Auth Pro ($11.99)", url: "https://checkout.godparticle.dev/go/payhip/dGDzJ" },
         { label: "Q1 Auth Agensi ($9)", url: "https://checkout.godparticle.dev/go/agensi/gha-q1-auth-cutover-2027-pack" }
@@ -94,6 +102,7 @@
       basicLink: { label: "Buy Basic ($7.99)", url: "https://checkout.godparticle.dev/go/payhip/ETt6F" },
       proLink: { label: "Buy Pro ($14.99)", url: "https://checkout.godparticle.dev/go/payhip/5i6Lx" },
       links: [
+        { label: "Product Guide", url: "/tools/ifrs18-esef.html" },
         { label: "Agensi ($14 MoR)", url: "https://checkout.godparticle.dev/go/agensi/ifrs-18-and-esef-2027-validator-pack" },
         { label: "SkillHQ MoR", url: "https://skillhq.dev/skills/godparticle72774/ifrs18-esef-2027-validator-pack" }
       ],
@@ -111,6 +120,7 @@
       basicLink: { label: "Buy Basic ($7.99)", url: "https://checkout.godparticle.dev/go/payhip/diQCA" },
       proLink: { label: "Buy Pro ($14.99)", url: "https://checkout.godparticle.dev/go/payhip/zkQU7" },
       links: [
+        { label: "Product Guide", url: "/tools/de-xrechnung-en16931.html" },
         { label: "Agensi ($14 MoR)", url: "https://checkout.godparticle.dev/go/agensi/germany-2027-xrechnung-zugferd-en-16931-pack" },
         { label: "Polar Pro ($49 MoR)", url: "https://buy.polar.sh/polar_cl_40m79tpISG59gkVHzXe90THQ1tIhiUhAtGfvm476Kk8" }
       ],
@@ -127,6 +137,7 @@
       playground: { label: "Open Zero-Egress Playground", url: "/playgrounds/eu-battery-passport-2027.html" },
       links: [
         { label: "Buy Pro ($14.99 Payhip)", url: "https://checkout.godparticle.dev/go/payhip/Gcho7", primary: true },
+        { label: "Product Guide", url: "/tools/eu-battery-passport.html" },
         { label: "Agensi ($14 MoR)", url: "https://checkout.godparticle.dev/go/agensi/eu-battery-passport-2027-auditor" },
         { label: "SkillHQ MoR", url: "https://skillhq.dev/skills/godparticle72774/eu-battery-passport-2027-pack" }
       ],
@@ -190,6 +201,7 @@
       playground: { label: "Open Zero-Egress Playground", url: "/playgrounds/w2-obbba-2027.html" },
       links: [
         { label: "Buy Pro ($14.99 Payhip)", url: "https://checkout.godparticle.dev/go/payhip/vWJuR", primary: true },
+        { label: "Agensi ($12 MoR)", url: "https://checkout.godparticle.dev/go/agensi/form-w-2-obbba-2027-payroll-filing-pack" },
         { label: "Polar Pro ($49 MoR)", url: "https://buy.polar.sh/polar_cl_OKqtpKZTQT5T0zOWenEMhztfdBYkpKKdfVqDt41tbuN" }
       ],
       snippetLabel: "Offline Python stdlib CLI (Pro Workpaper $14.99)",
@@ -206,6 +218,8 @@
       basicLink: { label: "Buy Basic ($7.99)", url: "https://checkout.godparticle.dev/go/payhip/zt9Jv" },
       proLink: { label: "Buy Pro ($14.99)", url: "https://checkout.godparticle.dev/go/payhip/YjcMb" },
       links: [
+        { label: "Preview Sample Pro Workpaper", url: "/samples/irs-1099-sample-workpaper.html" },
+        { label: "Product Guide", url: "/tools/irs-1099-iris-da.html" },
         { label: "Agensi ($14 MoR)", url: "https://checkout.godparticle.dev/go/agensi/irs-2027-1099-iris-1099-da-migration-pack" },
         { label: "SkillHQ MoR", url: "https://skillhq.dev/skills/godparticle72774/irs-2027-1099-iris-da-migration-pack" }
       ],
@@ -222,6 +236,7 @@
       playground: { label: "Open Zero-Egress Auditor", url: "/playgrounds/m365-smtp-basic-auth-2027.html" },
       links: [
         { label: "Buy Pro ($11.99 Payhip)", url: "https://checkout.godparticle.dev/go/payhip/zX5iC", primary: true },
+        { label: "Agensi ($10 MoR)", url: "https://checkout.godparticle.dev/go/agensi/microsoft-365-smtp-basic-auth-2027-auditor" },
         { label: "Microsoft Learn Exchange", url: "https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/deprecation-of-basic-authentication-exchange-online" }
       ],
       snippetLabel: "Offline Exchange telemetry classifier (Pro $11.99)",
@@ -302,6 +317,7 @@
       basicLink: { label: "Buy Basic ($7.99)", url: "https://checkout.godparticle.dev/go/payhip/diQCA" },
       proLink: { label: "Buy Pro ($14.99)", url: "https://checkout.godparticle.dev/go/payhip/zkQU7" },
       links: [
+        { label: "Product Guide", url: "/tools/de-xrechnung-en16931.html" },
         { label: "Agensi ($14 MoR)", url: "https://checkout.godparticle.dev/go/agensi/germany-2027-xrechnung-zugferd-en-16931-pack" },
         { label: "Polar Pro ($49 MoR)", url: "https://buy.polar.sh/polar_cl_40m79tpISG59gkVHzXe90THQ1tIhiUhAtGfvm476Kk8" }
       ],
@@ -319,6 +335,8 @@
       basicLink: { label: "Buy Basic ($7.99)", url: "https://checkout.godparticle.dev/go/payhip/zt9Jv" },
       proLink: { label: "Buy Pro ($14.99)", url: "https://checkout.godparticle.dev/go/payhip/YjcMb" },
       links: [
+        { label: "Preview Sample Pro Workpaper", url: "/samples/irs-1099-sample-workpaper.html" },
+        { label: "Product Guide", url: "/tools/irs-1099-iris-da.html" },
         { label: "Agensi ($14 MoR)", url: "https://checkout.godparticle.dev/go/agensi/irs-2027-1099-iris-1099-da-migration-pack" },
         { label: "Polar 51-State ($49)", url: "https://buy.polar.sh/polar_cl_gsz9TMlxqXOV3wIUFpUNJKu8BcwPqm9dpYkft0GjCxO" }
       ],
@@ -418,11 +436,16 @@
       badgeClass: "is-primary",
       scope: "Standalone pure-stdlib offline Python 3.10+ packs for FedRAMP 20x OSCAL validation, Terraform state secret scanning, Ed25519 receipt binding, and US HTS Chapter 99 tariff checks.",
       links: [
-        { label: "FedRAMP Basic ($7.99)", url: "https://checkout.godparticle.dev/go/payhip/HmP78", primary: true },
+        { label: "Preview Sample Pro Workpaper", url: "/samples/fedramp-oscal-sample-workpaper.html", primary: true },
+        { label: "FedRAMP Guide", url: "/tools/fedramp-oscal.html" },
+        { label: "FedRAMP Basic ($7.99)", url: "https://checkout.godparticle.dev/go/payhip/HmP78" },
         { label: "FedRAMP Pro ($14.99)", url: "https://checkout.godparticle.dev/go/payhip/9mAn3" },
         { label: "FedRAMP Agensi ($15)", url: "https://checkout.godparticle.dev/go/agensi/fedramp-20x-oscal-validator" },
+        { label: "Terraform Guide", url: "/tools/terraform-state-secret.html" },
+        { label: "Terraform itch.io ($6.99/$12.99)", url: "https://checkout.godparticle.dev/go/itch/terraform-state-secret-drift-validator" },
         { label: "Terraform Basic ($6.99)", url: "https://checkout.godparticle.dev/go/payhip/Vn5qW" },
         { label: "Terraform Pro ($12.99)", url: "https://checkout.godparticle.dev/go/payhip/qNLJr" },
+        { label: "US HTS Guide", url: "/tools/us-hts-chapter99.html" },
         { label: "US HTS Basic ($7.99)", url: "https://checkout.godparticle.dev/go/payhip/tUTGR" },
         { label: "US HTS Pro ($14.99)", url: "https://checkout.godparticle.dev/go/payhip/4lIGY" },
         { label: "Receipt Binder Pro ($11.99)", url: "https://checkout.godparticle.dev/go/payhip/O3ale" }
@@ -485,8 +508,11 @@
         { label: "C2PA Agensi ($12)", url: "https://checkout.godparticle.dev/go/agensi/california-ab-853-and-c2pa-content-credentials-validator" },
         { label: "FLSA 2027 Pro ($12.99)", url: "https://checkout.godparticle.dev/go/payhip/rW6BZ" },
         { label: "FLSA 2027 Agensi ($12)", url: "https://checkout.godparticle.dev/go/agensi/flsa-2027-independent-contractor-classification-auditor" },
+        { label: "CBP Importer Agensi ($12)", url: "https://checkout.godparticle.dev/go/agensi/cbp-foreign-importer-of-record-manifest-validator" },
         { label: "CBP Importer Pro ($12.99)", url: "https://checkout.godparticle.dev/go/payhip/9Me8n" },
+        { label: "Grafana 12 Agensi ($9)", url: "https://checkout.godparticle.dev/go/agensi/grafana-12-angularjs-removal-and-migration-linter" },
         { label: "Grafana 12 Pro ($11.99)", url: "https://checkout.godparticle.dev/go/payhip/zBV9H" },
+        { label: "MySQL to D1 Agensi ($9)", url: "https://checkout.godparticle.dev/go/agensi/mysql-to-cloudflare-d1-schema-migration-validator" },
         { label: "MySQL to D1 Pro ($11.99)", url: "https://checkout.godparticle.dev/go/payhip/fFVyD" }
       ],
       snippetLabel: "Run any offline pack locally",
@@ -539,17 +565,23 @@
     },
     "itch-tools": {
       id: "itch-tools",
-      title: "itch.io Tools (5 Dual-Tier Packs) & $14.99 Winter Sale",
-      badge: "Winter Sale · Ends Jan 5",
+      title: "itch.io Tools (11 Dual-Tier Packs) & $14.99 Winter Sale",
+      badge: "14 itch.io Listings · Winter Sale",
       badgeClass: "is-tertiary",
-      scope: "Five newly launched dual-tier Basic ($5.99–$6.99) & Pro Workpaper ($11.99–$12.99) offline tools on itch.io Tools plus the $14.99 3-Item GodParticle Winter Sale 2026 Bundle (260 UI SFX, Touch Gesture Recorder Pro, Camera QA & Occlusion Pro).",
+      scope: "Eleven dual-tier Basic ($5.99–$6.99) & Pro Workpaper ($11.99–$12.99) offline tools across Waves 1–3 on itch.io Tools plus the $14.99 3-Item GodParticle Winter Sale 2026 Bundle (260 UI SFX, Touch Gesture Recorder Pro, Camera QA & Occlusion Pro).",
       links: [
         { label: "Winter Sale 3-Pack ($14.99)", url: "https://checkout.godparticle.dev/go/itch/godparticle-winter-sale-2026", primary: true },
         { label: "Game Release Preflight ($5.99/$11.99)", url: "https://checkout.godparticle.dev/go/itch/game-release-preflight-airlock" },
         { label: "Play Billing 8 / Xcode 27 ($6.99/$12.99)", url: "https://checkout.godparticle.dev/go/itch/play-billing-8-xcode-27-gradle-9-store-validator" },
         { label: "C2PA & AB 853 ($6.99/$12.99)", url: "https://checkout.godparticle.dev/go/itch/c2pa-content-credentials-ab-853-media-validator" },
         { label: "Webhook Replay & Diff ($5.99/$11.99)", url: "https://checkout.godparticle.dev/go/itch/webhook-replay-payload-diff-checker" },
-        { label: "Zebra ZPL Airlock ($6.99/$12.99)", url: "https://checkout.godparticle.dev/go/itch/zebra-zpl-label-barcode-airlock" }
+        { label: "Zebra ZPL Airlock ($6.99/$12.99)", url: "https://checkout.godparticle.dev/go/itch/zebra-zpl-label-barcode-airlock" },
+        { label: "Electron ASAR Inspector ($5.99/$11.99)", url: "https://checkout.godparticle.dev/go/itch/electron-asar-bundle-secret-inspector" },
+        { label: "Unicode ICU MF 2.0 ($5.99/$11.99)", url: "https://checkout.godparticle.dev/go/itch/unicode-icu-messageformat-2-0-localization-linter" },
+        { label: "GHA 2027 CI Sunset ($6.99/$11.99)", url: "https://checkout.godparticle.dev/go/itch/github-actions-2027-ci-sunset-node-24-linter" },
+        { label: "Terraform State Secret ($6.99/$12.99)", url: "https://checkout.godparticle.dev/go/itch/terraform-state-secret-drift-validator" },
+        { label: "CA/B 100-Day TLS ($6.99/$12.99)", url: "https://checkout.godparticle.dev/go/itch/cab-100day-tls-acme-ari-certificate-checker" },
+        { label: "Tailwind v4 & Figma ($5.99/$11.99)", url: "https://checkout.godparticle.dev/go/itch/tailwind-v4-figma-design-token-validator" }
       ],
       snippetLabel: "Run any itch.io offline CLI tool locally",
       snippet: "python -m unittest discover -s tests && python *_offline.py --help",
@@ -568,6 +600,7 @@
         { label: "Godot Touch Pro (itch.io)", url: "https://checkout.godparticle.dev/go/itch/godparticle-godot-touch-gesture-recorder-pro" },
         { label: "Camera QA Pro (itch.io)", url: "https://checkout.godparticle.dev/go/itch/godparticle-camera-qa-occlusion-pro-godot-43-48" },
         { label: "Game Release Preflight ($5.99)", url: "https://checkout.godparticle.dev/go/itch/game-release-preflight-airlock" },
+        { label: "Tailwind v4 & Figma ($5.99)", url: "https://checkout.godparticle.dev/go/itch/tailwind-v4-figma-design-token-validator" },
         { label: "Godot Asset Store (Lite)", url: "https://store.godotengine.org/asset/godparticle/godparticle-touch-gesture-recorder-lite/" }
       ],
       snippetLabel: "Browse all storefronts & audio demos",

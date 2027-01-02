@@ -100,4 +100,56 @@
     <loc>https://godparticle.dev/playgrounds/cert-airlock-100/</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
+  <url>
+    <loc>https://godparticle.dev/tools/eu-data-act.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://godparticle.dev/tools/fedramp-oscal.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://godparticle.dev/tools/irs-1099-iris-da.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://godparticle.dev/tools/ifrs18-esef.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://godparticle.dev/tools/de-xrechnung-en16931.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://godparticle.dev/tools/eu-battery-passport.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://godparticle.dev/tools/us-hts-chapter99.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://godparticle.dev/tools/cab-100day-tls.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://godparticle.dev/tools/gha-2027-sunset.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://godparticle.dev/tools/terraform-state-secret.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://godparticle.dev/samples/eu-data-act-sample-workpaper.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://godparticle.dev/samples/fedramp-oscal-sample-workpaper.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://godparticle.dev/samples/irs-1099-sample-workpaper.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
 </urlset>

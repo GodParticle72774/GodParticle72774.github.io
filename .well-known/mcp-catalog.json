@@ -616,7 +616,12 @@
       "https://www.agensi.io/skills/windows-autopilot-and-update-compliance-auditor",
       "https://www.agensi.io/skills/manuscript-statistical-integrity-auditor",
       "https://www.agensi.io/skills/california-ab-853-and-c2pa-content-credentials-validator",
-      "https://www.agensi.io/skills/flsa-2027-independent-contractor-classification-auditor"
+      "https://www.agensi.io/skills/flsa-2027-independent-contractor-classification-auditor",
+      "https://www.agensi.io/skills/cbp-foreign-importer-of-record-manifest-validator",
+      "https://www.agensi.io/skills/grafana-12-angularjs-removal-and-migration-linter",
+      "https://www.agensi.io/skills/mysql-to-cloudflare-d1-schema-migration-validator",
+      "https://www.agensi.io/skills/form-w-2-obbba-2027-payroll-filing-pack",
+      "https://www.agensi.io/skills/microsoft-365-smtp-basic-auth-2027-auditor"
     ],
     "bundles": [
       "https://www.agensi.io/bundles/godparticle-2027-us-eu-compliance-5-pack-bundle",
@@ -683,8 +688,8 @@
     "agensi_5pack_bundle_usd": 39,
     "agensi_3pack_bundle_usd": 24,
     "active_payhip_skus": 46,
-    "live_agensi_listings": 28,
-    "itch_tools_dual_tier": 5,
+    "live_agensi_listings": 33,
+    "itch_tools_dual_tier": 11,
     "itch_winter_sale_bundle_usd": 14.99
   },
   "itch": {
@@ -745,6 +750,60 @@
         "devlog_url": "https://godparticle72774.itch.io/zebra-zpl-label-barcode-airlock/devlog/1949368/v100-release-dual-tier-basic-pro-workpaper-editions",
         "basic_usd": 6.99,
         "pro_usd": 12.99
+      },
+      {
+        "title": "Electron ASAR Bundle & Secret Inspector",
+        "slug": "electron-asar-bundle-secret-inspector",
+        "url": "https://godparticle72774.itch.io/electron-asar-bundle-secret-inspector",
+        "go_url": "https://checkout.godparticle.dev/go/itch/electron-asar-bundle-secret-inspector",
+        "devlog_url": "https://godparticle72774.itch.io/electron-asar-bundle-secret-inspector/devlog/1949725/v100-release-dual-tier-basic-pro-workpaper-editions",
+        "basic_usd": 5.99,
+        "pro_usd": 11.99
+      },
+      {
+        "title": "Unicode ICU MessageFormat 2.0 Localization Linter",
+        "slug": "unicode-icu-messageformat-2-0-localization-linter",
+        "url": "https://godparticle72774.itch.io/unicode-icu-messageformat-2-0-localization-linter",
+        "go_url": "https://checkout.godparticle.dev/go/itch/unicode-icu-messageformat-2-0-localization-linter",
+        "devlog_url": "https://godparticle72774.itch.io/unicode-icu-messageformat-2-0-localization-linter/devlog/1949736/v100-release-dual-tier-basic-pro-workpaper-editions",
+        "basic_usd": 5.99,
+        "pro_usd": 11.99
+      },
+      {
+        "title": "GitHub Actions 2027 CI Sunset & Node 24 Linter",
+        "slug": "github-actions-2027-ci-sunset-node-24-linter",
+        "url": "https://godparticle72774.itch.io/github-actions-2027-ci-sunset-node-24-linter",
+        "go_url": "https://checkout.godparticle.dev/go/itch/github-actions-2027-ci-sunset-node-24-linter",
+        "devlog_url": "https://godparticle72774.itch.io/github-actions-2027-ci-sunset-node-24-linter/devlog/1949749/v100-release-dual-tier-basic-pro-workpaper-editions",
+        "basic_usd": 6.99,
+        "pro_usd": 11.99
+      },
+      {
+        "title": "Terraform State Secret & Drift Validator",
+        "slug": "terraform-state-secret-drift-validator",
+        "url": "https://godparticle72774.itch.io/terraform-state-secret-drift-validator",
+        "go_url": "https://checkout.godparticle.dev/go/itch/terraform-state-secret-drift-validator",
+        "devlog_url": "https://godparticle72774.itch.io/terraform-state-secret-drift-validator/devlog/1955186/v100-release-dual-tier-basic-pro-workpaper-editions",
+        "basic_usd": 6.99,
+        "pro_usd": 12.99
+      },
+      {
+        "title": "CA/B 100-Day TLS & ACME-ARI Certificate Checker",
+        "slug": "cab-100day-tls-acme-ari-certificate-checker",
+        "url": "https://godparticle72774.itch.io/cab-100day-tls-acme-ari-certificate-checker",
+        "go_url": "https://checkout.godparticle.dev/go/itch/cab-100day-tls-acme-ari-certificate-checker",
+        "devlog_url": "https://godparticle72774.itch.io/cab-100day-tls-acme-ari-certificate-checker/devlog/1955196/v210-release-dual-tier-basic-pro-workpaper-editions",
+        "basic_usd": 6.99,
+        "pro_usd": 12.99
+      },
+      {
+        "title": "Tailwind v4 & Figma Design Token Validator",
+        "slug": "tailwind-v4-figma-design-token-validator",
+        "url": "https://godparticle72774.itch.io/tailwind-v4-figma-design-token-validator",
+        "go_url": "https://checkout.godparticle.dev/go/itch/tailwind-v4-figma-design-token-validator",
+        "devlog_url": "https://godparticle72774.itch.io/tailwind-v4-figma-design-token-validator/devlog/1955208/v100-release-dual-tier-basic-pro-workpaper-editions",
+        "basic_usd": 5.99,
+        "pro_usd": 11.99
       }
     ],
     "godot_and_audio": [
@@ -797,6 +856,27 @@
       "https://www.tensorblock.co/mcp/servers/github-godparticle72774-eu-data-act-jan12-switching-airlock-b0a1fc79"
     ],
     "mcp_shelf_queued": "8/8 Free queue (>= 2027-01-25/26)"
+  },
+  "tools": [
+    "https://godparticle.dev/tools/eu-data-act.html",
+    "https://godparticle.dev/tools/fedramp-oscal.html",
+    "https://godparticle.dev/tools/irs-1099-iris-da.html",
+    "https://godparticle.dev/tools/ifrs18-esef.html",
+    "https://godparticle.dev/tools/de-xrechnung-en16931.html",
+    "https://godparticle.dev/tools/eu-battery-passport.html",
+    "https://godparticle.dev/tools/us-hts-chapter99.html",
+    "https://godparticle.dev/tools/cab-100day-tls.html",
+    "https://godparticle.dev/tools/gha-2027-sunset.html",
+    "https://godparticle.dev/tools/terraform-state-secret.html"
+  ],
+  "samples": [
+    "https://godparticle.dev/samples/eu-data-act-sample-workpaper.html",
+    "https://godparticle.dev/samples/fedramp-oscal-sample-workpaper.html",
+    "https://godparticle.dev/samples/irs-1099-sample-workpaper.html"
+  ],
+  "publications": {
+    "devto_latest": "https://dev.to/godparticle72774/jan-12-eu-data-act-switching-cutoff-fedramp-20x-oscal-checks-and-q1-2027-deterministic-audits-6hh",
+    "bluesky_latest": "https://bsky.app/profile/godparticle.dev/post/3n63sacepj72l"
   },
   "skills": {
     "storefront": "https://www.agensi.io/creators/godparticle",

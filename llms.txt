@@ -6,7 +6,7 @@ https://github.com/GodParticle72774
 Contact: support@godparticle.dev
 Machine-readable catalog: https://godparticle.dev/.well-known/mcp-catalog.json
 100% Deterministic · Zero LLM · Zero Cloud Upload · Pay Once for 2027 Ruleset
-Tiers: Locked Browser Sample Demos / Basic ($6.99–$7.99) / Pro Workpaper Edition ($11.99–$14.99) / itch.io Tools ($5.99–$12.99) & $14.99 Winter Sale Bundle / ShopGuard ($14.99 Payhip) / $59 Pro Pass (10 Pro Packs) / $119 5-Seat Team Pack (Payhip) / $24–$39 Agensi Bundles / $49–$59 Domain Pro & $299 5-Seat Team Pack (Polar MoR)
+Tiers: Locked Browser Sample Demos / Basic ($5.99–$7.99) / Pro Workpaper Edition ($11.99–$14.99) / 11 itch.io Dual-Tier Tools ($5.99–$12.99) & $14.99 Winter Sale Bundle / ShopGuard ($14.99 Payhip) / $59 Pro Pass (10 Pro Packs) / $119 5-Seat Team Pack (Payhip) / $24–$39 Agensi Bundles / $49–$59 Domain Pro & $299 5-Seat Team Pack (Polar MoR)
 Click Attribution Gateway: https://checkout.godparticle.dev/go/<channel>/<sku> (zero-PII HTTP 302 redirect)
 Browser demos run locked sample fixtures locally with CSP connect-src 'none'. Hosted MCP services process requests remotely. Use synthetic test data.
 
@@ -55,13 +55,38 @@ https://api.godparticle.dev/mcp
 - Tactile Branching UI SFX · https://godparticle72774.itch.io/tactile-branching-ui-sfx-260-procedural-48khz-sounds
 - Tactile & Branching UI SFX Pack (Epic Games Fab) · https://www.fab.com/listings/13aa2d65-eb6a-4ae8-affd-4f243baca012
 
-## itch.io Tools (Dual-Tier Basic/Pro) & $14.99 Winter Sale Bundle
+## Offline Product Guides (/tools/) & Sample Audit Certificates (/samples/)
+- EU Data Act Jan 12 Guide · https://godparticle.dev/tools/eu-data-act.html
+- FedRAMP 20x OSCAL Guide · https://godparticle.dev/tools/fedramp-oscal.html
+- IRS 1099-IRIS & 1099-DA Guide · https://godparticle.dev/tools/irs-1099-iris-da.html
+- IFRS 18 & ESEF 2027 Guide · https://godparticle.dev/tools/ifrs18-esef.html
+- Germany 2027 XRechnung / EN 16931 Guide · https://godparticle.dev/tools/de-xrechnung-en16931.html
+- EU Battery Passport 2027 Guide · https://godparticle.dev/tools/eu-battery-passport.html
+- US HTS Chapter 99 Tariff Guide · https://godparticle.dev/tools/us-hts-chapter99.html
+- CA/B 100-Day TLS & ACME-ARI Guide · https://godparticle.dev/tools/cab-100day-tls.html
+- GitHub Actions 2027 CI Sunset Guide · https://godparticle.dev/tools/gha-2027-sunset.html
+- Terraform State Secret Validator Guide · https://godparticle.dev/tools/terraform-state-secret.html
+- Sample EU Data Act HTML Audit Certificate · https://godparticle.dev/samples/eu-data-act-sample-workpaper.html
+- Sample FedRAMP OSCAL HTML Audit Certificate · https://godparticle.dev/samples/fedramp-oscal-sample-workpaper.html
+- Sample IRS 1099-IRIS HTML Audit Certificate · https://godparticle.dev/samples/irs-1099-sample-workpaper.html
+
+## Technical Articles & Social Updates
+- Dev.to: Jan 12 EU Data Act Switching Cutoff, FedRAMP 20x OSCAL Checks & Q1 2027 Deterministic Audits · https://dev.to/godparticle72774/jan-12-eu-data-act-switching-cutoff-fedramp-20x-oscal-checks-and-q1-2027-deterministic-audits-6hh
+- Bluesky (@godparticle.dev) · https://bsky.app/profile/godparticle.dev/post/3n63sacepj72l
+
+## itch.io Tools (11 Dual-Tier Basic/Pro Tools) & $14.99 Winter Sale Bundle (14 Total Listings)
 - GodParticle Winter Sale 2026 (3-Item Bundle $14.99) · https://itch.io/s/245217/godparticle-winter-sale-2026
 - Game Release Preflight Airlock ($5.99 Basic / $11.99 Pro) · https://godparticle72774.itch.io/game-release-preflight-airlock · Devlog: https://godparticle72774.itch.io/game-release-preflight-airlock/devlog/1949253/v100-release-dual-tier-basic-pro-workpaper-editions
 - Play Billing 8, Xcode 27 & Gradle 9 Store Validator ($6.99 Basic / $12.99 Pro) · https://godparticle72774.itch.io/play-billing-8-xcode-27-gradle-9-store-validator · Devlog: https://godparticle72774.itch.io/play-billing-8-xcode-27-gradle-9-store-validator/devlog/1949299/v100-release-dual-tier-basic-pro-workpaper-editions
 - C2PA Content Credentials & AB 853 Media Validator ($6.99 Basic / $12.99 Pro) · https://godparticle72774.itch.io/c2pa-content-credentials-ab-853-media-validator · Devlog: https://godparticle72774.itch.io/c2pa-content-credentials-ab-853-media-validator/devlog/1949325/v100-release-dual-tier-basic-pro-workpaper-editions
 - Webhook Replay & Payload Diff Checker ($5.99 Basic / $11.99 Pro) · https://godparticle72774.itch.io/webhook-replay-payload-diff-checker · Devlog: https://godparticle72774.itch.io/webhook-replay-payload-diff-checker/devlog/1949346/v100-release-dual-tier-basic-pro-workpaper-editions
 - Zebra ZPL Label & Barcode Airlock ($6.99 Basic / $12.99 Pro) · https://godparticle72774.itch.io/zebra-zpl-label-barcode-airlock · Devlog: https://godparticle72774.itch.io/zebra-zpl-label-barcode-airlock/devlog/1949368/v100-release-dual-tier-basic-pro-workpaper-editions
+- Electron ASAR Bundle & Secret Inspector ($5.99 Basic / $11.99 Pro) · https://godparticle72774.itch.io/electron-asar-bundle-secret-inspector · Devlog: https://godparticle72774.itch.io/electron-asar-bundle-secret-inspector/devlog/1949725/v100-release-dual-tier-basic-pro-workpaper-editions
+- Unicode ICU MessageFormat 2.0 Localization Linter ($5.99 Basic / $11.99 Pro) · https://godparticle72774.itch.io/unicode-icu-messageformat-2-0-localization-linter · Devlog: https://godparticle72774.itch.io/unicode-icu-messageformat-2-0-localization-linter/devlog/1949736/v100-release-dual-tier-basic-pro-workpaper-editions
+- GitHub Actions 2027 CI Sunset & Node 24 Linter ($6.99 Basic / $11.99 Pro) · https://godparticle72774.itch.io/github-actions-2027-ci-sunset-node-24-linter · Devlog: https://godparticle72774.itch.io/github-actions-2027-ci-sunset-node-24-linter/devlog/1949749/v100-release-dual-tier-basic-pro-workpaper-editions
+- Terraform State Secret & Drift Validator ($6.99 Basic / $12.99 Pro) · https://godparticle72774.itch.io/terraform-state-secret-drift-validator · Devlog: https://godparticle72774.itch.io/terraform-state-secret-drift-validator/devlog/1955186/v100-release-dual-tier-basic-pro-workpaper-editions
+- CA/B 100-Day TLS & ACME-ARI Certificate Checker ($6.99 Basic / $12.99 Pro) · https://godparticle72774.itch.io/cab-100day-tls-acme-ari-certificate-checker · Devlog: https://godparticle72774.itch.io/cab-100day-tls-acme-ari-certificate-checker/devlog/1955196/v210-release-dual-tier-basic-pro-workpaper-editions
+- Tailwind v4 & Figma Design Token Validator ($5.99 Basic / $11.99 Pro) · https://godparticle72774.itch.io/tailwind-v4-figma-design-token-validator · Devlog: https://godparticle72774.itch.io/tailwind-v4-figma-design-token-validator/devlog/1955208/v100-release-dual-tier-basic-pro-workpaper-editions
 
 ## Apify Server Actors · OpenAPI 3.1
 Use the catalog standby_mcp field for authenticated /mcp calls.
@@ -121,7 +146,7 @@ https://godparticle.dev/playgrounds/cert-airlock-100/
 - cert-airlock-100-org ($249/yr) · https://buy.polar.sh/polar_cl_dt2ivAiXeC2ndbyvtEeDFA1QZSDxvAbT3Zy3m1nqAak
 - 2027-compliance-5seat-team-pack ($299) · https://buy.polar.sh/polar_cl_R9mWjGaIgxE4mZVwkOIZgGTtsJwEElGrzOvmp4DKuj0
 
-## SkillHQ & Agensi MoR Packs & Bundles (26 Live Skills + 2 Bundles on Agensi)
+## SkillHQ & Agensi MoR Packs & Bundles (31 Live Skills + 2 Bundles on Agensi)
 - SkillHQ IRS 1099 IRIS/DA · https://skillhq.dev/skills/godparticle72774/irs-2027-1099-iris-da-migration-pack
 - SkillHQ DE XRechnung / EN 16931 · https://skillhq.dev/skills/godparticle72774/de-2027-xrechnung-zugferd-en16931-pack
 - SkillHQ CA/B SC-081 TLS · https://skillhq.dev/skills/godparticle72774/cab-sc081-100day-tls-acme-ari-pack
@@ -153,6 +178,11 @@ https://godparticle.dev/playgrounds/cert-airlock-100/
 - Agensi Manuscript Statistical Integrity Auditor ($14) · https://www.agensi.io/skills/manuscript-statistical-integrity-auditor
 - Agensi California AB 853 and C2PA Content Credentials Validator ($12) · https://www.agensi.io/skills/california-ab-853-and-c2pa-content-credentials-validator
 - Agensi FLSA 2027 Independent Contractor Classification Auditor ($12) · https://www.agensi.io/skills/flsa-2027-independent-contractor-classification-auditor
+- Agensi CBP Foreign Importer of Record Manifest Validator ($12) · https://www.agensi.io/skills/cbp-foreign-importer-of-record-manifest-validator
+- Agensi Grafana 12 AngularJS Removal and Migration Linter ($9) · https://www.agensi.io/skills/grafana-12-angularjs-removal-and-migration-linter
+- Agensi MySQL to Cloudflare D1 Schema Migration Validator ($9) · https://www.agensi.io/skills/mysql-to-cloudflare-d1-schema-migration-validator
+- Agensi Form W-2 OBBBA 2027 Payroll Filing Pack ($12) · https://www.agensi.io/skills/form-w-2-obbba-2027-payroll-filing-pack
+- Agensi Microsoft 365 SMTP Basic Auth 2027 Auditor ($10) · https://www.agensi.io/skills/microsoft-365-smtp-basic-auth-2027-auditor
 - Agensi 2027 US & EU Compliance 5-Pack Bundle ($39) · https://www.agensi.io/bundles/godparticle-2027-us-eu-compliance-5-pack-bundle
 - Agensi 2027 Developer & CI Security 3-Pack Bundle ($24) · https://www.agensi.io/bundles/godparticle-2027-developer-ci-security-3-pack-bundle
 
